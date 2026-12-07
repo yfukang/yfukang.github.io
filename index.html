@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杨福康 · 作品集</title>
+  <meta name="description" content="杨福康的个人作品集：多模态研究、全栈工程与 Agent 落地。" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <meta property="og:title" content="杨福康 · 作品集" />
+  <meta property="og:description" content="多模态研究、全栈工程与 Agent 落地。" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5d52'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fffdfa' font-family='Georgia,serif'%3EY%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">杨福康<span>.</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#work" data-nav="work">项目</a>
+      <a href="#research" data-nav="research">科研</a>
+      <a href="#engineering" data-nav="engineering">工程</a>
+      <a href="#experience" data-nav="experience">经历</a>
+      <a href="#contact" data-nav="contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">2027 届春招 · 人工智能与自动化 硕士</div>
+        <h1 class="name">杨福康</h1>
+        <p class="hero-role">多模态研究 <em>·</em> 全栈工程 <em>·</em> Agent 落地</p>
+        <p class="hero-intro">
+          华中科技大学人工智能与自动化硕士。一作在投 CVPR 2027 三篇，做多模态视觉绑定、视频编辑与推理加速；
+          同时把研究落到生产系统——舞会运营平台、试卷审核助手、量化研究与供应链 Agent。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">查看项目</a>
+          <a class="btn btn-ghost" href="#research">科研成果</a>
+          <a class="btn btn-ghost" href="mailto:M202373774@hust.edu.cn">邮件联系</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="关键数据">
+        <h3>Key Numbers</h3>
+        <div id="hero-stats"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">01</span>
+        <h2 class="section-title">精选项目</h2>
+        <span class="section-desc">研究、工程与生产系统的代表作</span>
+      </div>
+      <div class="cards" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2 class="section-title">科研与论文</h2>
+        <span class="section-desc">一作 5 篇，三篇 CVPR 2027 在投</span>
+      </div>
+      <div class="rows" id="publications"></div>
+    </div>
+  </section>
+
+  <section class="block" id="engineering">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">03</span>
+        <h2 class="section-title">工程与平台</h2>
+        <span class="section-desc">不只是写代码，也对线上结果负责</span>
+      </div>
+      <div class="rows" id="engineering-list"></div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">04</span>
+        <h2 class="section-title">实习经历</h2>
+        <span class="section-desc">大模型平台与 Agent 应用</span>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">05</span>
+        <h2 class="section-title">技能与荣誉</h2>
+        <span class="section-desc">从底层服务到模型训练</span>
+      </div>
+      <div class="split">
+        <div class="skill-groups reveal" id="skills-list"></div>
+        <div class="reveal">
+          <ul class="honors" id="honors-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>聊聊有意思的问题。</h2>
+        <p>如果你在做多模态、Agent 或需要能把系统真正跑起来的人，欢迎联系。</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:M202373774@hust.edu.cn">M202373774@hust.edu.cn</a>
+        <span style="color: var(--faint); font-size: 13px;">武汉 · 可远程</span>
+      </div>
+    </div>
+    <div class="copyright">© 2026 杨福康 · 本页由作品集仓库自动生成</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
