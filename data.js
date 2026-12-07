@@ -1,6 +1,6 @@
 window.PORTFOLIO_DATA = {
   "schema_version": 1,
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-07",
   "owner": {
     "name": "杨福康",
     "school": "华中科技大学",
@@ -242,7 +242,17 @@ window.PORTFOLIO_DATA = {
         "可审计",
         "论文"
       ],
-      "links": []
+      "links": [],
+      "resources": [
+        {
+          "path": "papers/bibm2026/README.md",
+          "label": "BIBM 2026 paper and source"
+        },
+        {
+          "path": "papers/bdimed2026/README.md",
+          "label": "BDIMed 2026 paper and source"
+        }
+      ]
     },
     {
       "id": "iterup",
