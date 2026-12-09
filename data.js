@@ -156,7 +156,7 @@ window.PORTFOLIO_DATA = {
       "id": "singseq-quant",
       "name": "奇点量化平台",
       "category": "engineering",
-      "featured": true,
+      "featured": false,
       "role": "负责人（创业团队）",
       "period": "2026",
       "one_liner": "本地优先的 A 股全栈量化研究平台：因子研究、事件驱动回测、组合风控与研究报告。",
@@ -330,37 +330,48 @@ window.PORTFOLIO_DATA = {
       "id": "ominiflow",
       "name": "OminiFlow",
       "category": "engineering",
-      "featured": false,
-      "role": "负责人（创业团队）",
+      "featured": true,
+      "role": "联合创始人 & 技术负责人",
       "period": "2026",
-      "one_liner": "以 ERPNext 为业务底座、以 Flow 为员工 Agent 入口的生鲜供应链工作台。",
+      "one_liner": "面向生鲜与团餐供应链的生产级 AI Agent 交易系统：ERPNext 单事实源 + 单 Agent + 受控能力网关。",
       "highlights": [
-        "订单照片识别 + 人工核对后生成原生草稿，Agent 不能绕过确认直接过账",
-        "按公司、项目、成本中心、用户和会计维度路由审批",
-        "批次、FEFO、保质期与召回等食品制造扩展"
+        "独立交付 13.5 万行自研代码，83 项受控能力、366 个服务端接口、198 个边界测试",
+        "SHA-256 预览指纹 + 乐观锁 + savepoint + 持久回执，并发零重复建单；Decimal 内核禁止成本补零",
+        "视觉直连替代 OCR 并做 untrusted 隔离；13.8 秒构建、27.23 秒零中断发布"
       ],
       "metrics": [
         {
-          "label": "业务底座",
-          "value": "ERPNext v16"
+          "label": "自研代码",
+          "value": "13.5 万行"
         },
         {
-          "label": "团队提交",
-          "value": "2400+"
+          "label": "Git 提交",
+          "value": "2,610"
+        },
+        {
+          "label": "受控能力",
+          "value": "83 项"
+        },
+        {
+          "label": "零中断发布",
+          "value": "27.23s"
         }
       ],
       "stack": [
         "ERPNext/Frappe",
         "Python",
-        "Agent/Flow",
-        "PostgreSQL",
-        "k3d"
+        "MariaDB",
+        "Redis",
+        "k3d/K8s",
+        "Capacitor 8",
+        "BuildKit"
       ],
       "tags": [
+        "Agent",
         "企业软件",
         "ERP",
-        "Agent",
         "供应链",
+        "云原生",
         "生产运维"
       ],
       "links": [
@@ -465,9 +476,9 @@ window.PORTFOLIO_DATA = {
       "unit": "万次"
     },
     {
-      "label": "团队项目",
-      "value": "33",
-      "unit": "个"
+      "label": "自研代码",
+      "value": "13.5",
+      "unit": "万行"
     }
   ],
   "publications": [
