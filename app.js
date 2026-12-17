@@ -26,7 +26,26 @@
     { key: "ecosystem", label: "生态与技术储备" },
   ];
 
-  /* ---------- detail drawer ---------- */
+  const perspectives = {
+    all: {
+      label: "全景模式",
+      hint: "展示全部 6 大代表作与 15 项全量矩阵",
+      order: ["ominiflow", "singseq-quant", "guanxiang-vocal", "cvpr2027", "hbdc-dance-assistant", "grad-exam-ra"],
+    },
+    recruiter: {
+      label: "面试官视角",
+      hint: "前置 CVPR 2027、个人主导全栈与 OminiFlow 网关工程",
+      order: ["cvpr2027", "ominiflow", "hbdc-dance-assistant", "grad-exam-ra", "singseq-quant", "guanxiang-vocal"],
+    },
+    investor: {
+      label: "投资人 / 合作方视角",
+      hint: "前置三大商业与科研支柱及苏州双实体矩阵",
+      order: ["ominiflow", "singseq-quant", "guanxiang-vocal", "hbdc-dance-assistant", "cvpr2027", "grad-exam-ra"],
+    },
+  };
+  let activePerspective = "all";
+
+  /* ---------- detail drawer & lightbox ---------- */
   const drawer = $("#project-drawer");
   const drawerMeta = $("#drawer-meta");
   const drawerTitle = $("#drawer-title");
@@ -35,7 +54,18 @@
   const drawerMetrics = $("#drawer-metrics");
   const drawerBody = $("#drawer-body");
   const drawerCloseBtn = $("#drawer-close");
+  const drawerCopyBtn = $("#drawer-copy-btn");
+  const drawerCopyStatus = $("#drawer-copy-status");
+  const drawerDiagramWrap = $("#drawer-diagram-wrap");
+  const drawerDiagramBtn = $("#drawer-diagram-btn");
+  const drawerDiagramImg = $("#drawer-diagram-img");
+
+  const lightbox = $("#diagram-lightbox");
+  const lightboxImg = $("#lightbox-img");
+  const lightboxCloseBtn = $("#lightbox-close");
+
   let lastTrigger = null;
+  let currentProject = null;
 
   function addDrawerSection(titleText, items, isList) {
     if (!items || !items.length) return;
@@ -51,8 +81,26 @@
     drawerBody.append(sec);
   }
 
+  function formatProjectMarkdown(p) {
+    const lines = [
+      `### ${p.name}｜${p.role || ""}（${p.period || ""}）`,
+      `- 定位：${p.one_liner || ""}`,
+    ];
+    if (p.detail && p.detail.role_note) {
+      lines.push(`- 归属说明：${p.detail.role_note}`);
+    }
+    (p.highlights || []).forEach((h) => lines.push(`- ${h}`));
+    if (p.stack && p.stack.length) {
+      lines.push(`- 技术栈：${p.stack.join(" · ")}`);
+    }
+    return lines.join("\n");
+  }
+
   function openDrawer(p, triggerEl) {
+    currentProject = p;
     lastTrigger = triggerEl || document.activeElement;
+    drawerCopyStatus.textContent = "";
+
     drawerMeta.replaceChildren();
     const scope = scopeMeta[p.team_scope];
     if (scope) drawerMeta.append(el("span", "chip " + scope.cls, scope.label));
@@ -66,6 +114,15 @@
 
     const roleNote = (p.detail && p.detail.role_note) || p.role || "";
     drawerRoleNote.textContent = "归属与角色：" + roleNote;
+
+    if (p.diagram) {
+      drawerDiagramImg.src = p.diagram;
+      drawerDiagramImg.alt = p.name + " 架构图";
+      drawerDiagramWrap.hidden = false;
+    } else {
+      drawerDiagramImg.removeAttribute("src");
+      drawerDiagramWrap.hidden = true;
+    }
 
     drawerMetrics.replaceChildren();
     if (p.metrics && p.metrics.length) {
@@ -125,12 +182,48 @@
     }
   }
 
+  function openLightbox() {
+    if (!currentProject || !currentProject.diagram) return;
+    lightboxImg.src = currentProject.diagram;
+    lightboxImg.alt = currentProject.name + " 架构大图";
+    lightbox.hidden = false;
+    lightboxCloseBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    if (drawerDiagramBtn && !drawer.hidden) drawerDiagramBtn.focus();
+  }
+
   drawerCloseBtn.addEventListener("click", closeDrawer);
   drawer.addEventListener("click", (e) => {
     if (e.target === drawer) closeDrawer();
   });
+  drawerDiagramBtn.addEventListener("click", openLightbox);
+  lightboxCloseBtn.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  drawerCopyBtn.addEventListener("click", async () => {
+    if (!currentProject) return;
+    const text = formatProjectMarkdown(currentProject);
+    try {
+      await navigator.clipboard.writeText(text);
+      drawerCopyStatus.textContent = "已复制到剪贴板";
+    } catch (_err) {
+      drawerCopyStatus.textContent = "当前环境不支持自动复制";
+    }
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !drawer.hidden) closeDrawer();
+    if (e.key !== "Escape") return;
+    if (!lightbox.hidden) {
+      closeLightbox();
+    } else if (!drawer.hidden) {
+      closeDrawer();
+    }
   });
 
   /* ---------- hero stats ---------- */
@@ -139,75 +232,110 @@
     const row = el("div", "stat-row");
     row.append(el("span", "stat-label", s.label));
     const value = el("span", "stat-value", s.value);
-    if (s.unit) {
-      value.append(el("small", null, s.unit));
-    }
+    if (s.unit) value.append(el("small", null, s.unit));
     row.append(value);
     statsBox.append(row);
   });
 
-  /* ---------- featured cards ---------- */
+  /* ---------- perspective switcher & featured cards ---------- */
   const featured = $("#featured");
-  projects.filter((p) => p.featured).forEach((p) => {
-    const card = el("article", "card reveal");
+  const perspectivePills = $("#perspective-pills");
+  const perspectiveHint = $("#perspective-hint");
 
-    const top = el("div", "card-top");
-    const badges = el("div", "card-badges");
-    badges.append(
-      el("span", "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""), categoryLabel[p.category] || p.category)
-    );
-    const scope = scopeMeta[p.team_scope];
-    if (scope) badges.append(el("span", "chip " + scope.cls, scope.label));
-    top.append(badges);
-    top.append(el("span", "card-period", p.period || ""));
-    card.append(top);
-
-    card.append(el("h3", null, p.name));
-    card.append(el("p", null, p.one_liner));
-
-    if (p.metrics && p.metrics.length) {
-      const metrics = el("div", "metrics");
-      p.metrics.slice(0, 4).forEach((m) => {
-        const box = el("div", "metric");
-        box.append(el("span", "metric-value", m.value));
-        box.append(el("span", "metric-label", m.label));
-        metrics.append(box);
+  function renderFeatured() {
+    featured.replaceChildren();
+    const order = perspectives[activePerspective].order;
+    const list = projects
+      .filter((p) => p.featured)
+      .sort((a, b) => {
+        const ia = order.indexOf(a.id);
+        const ib = order.indexOf(b.id);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
       });
-      card.append(metrics);
-    }
 
-    if (p.highlights && p.highlights.length) {
-      const ul = el("ul");
-      p.highlights.slice(0, 3).forEach((h) => ul.append(el("li", null, h)));
-      card.append(ul);
-    }
+    list.forEach((p) => {
+      const card = el("article", "card");
 
-    if (p.tags && p.tags.length) {
-      const tags = el("div", "tags");
-      p.tags.slice(0, 5).forEach((t) => tags.append(el("span", "tag", t)));
-      card.append(tags);
-    }
+      const top = el("div", "card-top");
+      const badges = el("div", "card-badges");
+      badges.append(
+        el("span", "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""), categoryLabel[p.category] || p.category)
+      );
+      const scope = scopeMeta[p.team_scope];
+      if (scope) badges.append(el("span", "chip " + scope.cls, scope.label));
+      if (p.diagram) badges.append(el("span", "chip has-diagram", "含架构图"));
+      top.append(badges);
+      top.append(el("span", "card-period", p.period || ""));
+      card.append(top);
 
-    const footer = el("div", "card-footer");
-    if (p.links && p.links.length) {
-      const links = el("div", "card-links");
-      p.links.slice(0, 2).forEach((l) => {
-        const a = el("a", null, l.label + " ↗");
-        a.href = l.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        links.append(a);
+      card.append(el("h3", null, p.name));
+      card.append(el("p", null, p.one_liner));
+
+      if (p.metrics && p.metrics.length) {
+        const metrics = el("div", "metrics");
+        p.metrics.slice(0, 4).forEach((m) => {
+          const box = el("div", "metric");
+          box.append(el("span", "metric-value", m.value));
+          box.append(el("span", "metric-label", m.label));
+          metrics.append(box);
+        });
+        card.append(metrics);
+      }
+
+      if (p.highlights && p.highlights.length) {
+        const ul = el("ul");
+        p.highlights.slice(0, 3).forEach((h) => ul.append(el("li", null, h)));
+        card.append(ul);
+      }
+
+      if (p.tags && p.tags.length) {
+        const tags = el("div", "tags");
+        p.tags.slice(0, 5).forEach((t) => tags.append(el("span", "tag", t)));
+        card.append(tags);
+      }
+
+      const footer = el("div", "card-footer");
+      if (p.links && p.links.length) {
+        const links = el("div", "card-links");
+        p.links.slice(0, 2).forEach((l) => {
+          const a = el("a", null, l.label + " ↗");
+          a.href = l.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          links.append(a);
+        });
+        footer.append(links);
+      }
+      const detailBtn = el("button", "card-action-btn", p.diagram ? "架构图与深度详情 →" : "查看深度详情 →");
+      detailBtn.type = "button";
+      detailBtn.addEventListener("click", () => openDrawer(p, detailBtn));
+      footer.append(detailBtn);
+      card.append(footer);
+
+      featured.append(card);
+    });
+  }
+
+  Object.keys(perspectives).forEach((key) => {
+    const cfg = perspectives[key];
+    const btn = el("button", "perspective-pill" + (key === activePerspective ? " active" : ""), cfg.label);
+    btn.type = "button";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", key === activePerspective ? "true" : "false");
+    btn.addEventListener("click", () => {
+      activePerspective = key;
+      perspectiveHint.textContent = cfg.hint;
+      perspectivePills.querySelectorAll(".perspective-pill").forEach((b, i) => {
+        const isAct = Object.keys(perspectives)[i] === activePerspective;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-selected", isAct ? "true" : "false");
       });
-      footer.append(links);
-    }
-    const detailBtn = el("button", "card-action-btn", "查看深度详情 →");
-    detailBtn.type = "button";
-    detailBtn.addEventListener("click", () => openDrawer(p, detailBtn));
-    footer.append(detailBtn);
-    card.append(footer);
-
-    featured.append(card);
+      renderFeatured();
+    });
+    perspectivePills.append(btn);
   });
+  perspectiveHint.textContent = perspectives[activePerspective].hint;
+  renderFeatured();
 
   /* ---------- catalog filter + rows ---------- */
   const filterBar = $("#catalog-filters");
@@ -237,6 +365,7 @@
         title.append(document.createTextNode(p.name));
         const scope = scopeMeta[p.team_scope];
         if (scope) title.append(el("span", "chip " + scope.cls, scope.label));
+        if (p.diagram) title.append(el("span", "chip has-diagram", "含架构图"));
         main.append(title);
         main.append(el("p", null, p.one_liner));
 
@@ -281,6 +410,30 @@
     filterBar.append(btn);
   });
   renderCatalog();
+
+  /* ---------- ventures & milestones ---------- */
+  const ventureGrid = $("#venture-grid");
+  (DATA.ventures || []).forEach((v) => {
+    const card = el("article", "venture-card");
+    const top = el("div", "venture-top");
+    top.append(el("span", "chip " + (v.tag === "法定实体" ? "scope-personal" : v.tag === "品牌矩阵" ? "scope-cofounder" : "scope-team"), v.tag || "实体"));
+    top.append(el("span", "card-period", v.founded || ""));
+    card.append(top);
+    card.append(el("h3", null, v.name));
+    card.append(el("div", "venture-meta", v.role + (v.capital ? " · " + v.capital : "")));
+    card.append(el("p", null, v.focus));
+    card.append(el("div", "venture-loc", v.location || ""));
+    ventureGrid.append(card);
+  });
+
+  const milestoneStrip = $("#milestone-strip");
+  (DATA.timeline || []).forEach((m) => {
+    const node = el("div", "milestone-node");
+    node.append(el("div", "milestone-year", m.year));
+    node.append(el("div", "milestone-title", m.title));
+    node.append(el("div", "milestone-desc", m.desc));
+    milestoneStrip.append(node);
+  });
 
   /* ---------- publications ---------- */
   const pubs = $("#publications");

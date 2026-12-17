@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-label="研究生自命题试卷审核系统 RA 双通道隔离架构图">
+  <defs>
+    <marker id="r-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b5d52"/>
+    </marker>
+  </defs>
+  <rect width="880" height="340" rx="8" fill="#f5f3ee"/>
+  <text x="28" y="34" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0b5d52" letter-spacing="1.2">EXAM AUDIT RA · DUAL-CHANNEL ISOLATED LOCAL WORKBENCH</text>
+  <text x="852" y="34" text-anchor="end" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#61666e">v1.1.6 · Single PyInstaller EXE · 339 Automated Tests</text>
+  <line x1="28" y1="46" x2="852" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Left: Document Parsing -->
+  <rect x="28" y="72" width="186" height="184" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="28" y="72" width="186" height="28" rx="6" fill="#17191c"/>
+  <text x="121" y="91" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#fffdfa">1. 试卷版面解析</text>
+  <text x="44" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">DOCX / PDF 批量导入</text>
+  <text x="44" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">Poppler 页面渲染切片</text>
+  <line x1="44" y1="156" x2="198" y2="156" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="44" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">跨页续题几何绑定</text>
+  <text x="44" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">题干锚点 · 选择题答案表</text>
+  <rect x="44" y="210" width="154" height="32" rx="4" fill="#e6efec"/>
+  <text x="121" y="230" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#0b5d52">100% 内网离线运行</text>
+
+  <line x1="214" y1="120" x2="252" y2="120" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#r-arr)"/>
+  <line x1="214" y1="210" x2="252" y2="210" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#r-arr)"/>
+
+  <!-- Middle: Isolated Dual Channels -->
+  <rect x="258" y="72" width="310" height="84" rx="6" fill="#fffdfa" stroke="#0b5d52" stroke-width="1.4"/>
+  <text x="274" y="96" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0b5d52">通道 A：确定性规则引擎正式审核</text>
+  <text x="274" y="116" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#17191c">分值加总校验 · 题号连续性 · 格式与答题卡一致性核验</text>
+  <text x="274" y="136" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">输出精确题号、页码与原文截图证据</text>
+
+  <rect x="258" y="172" width="310" height="84" rx="6" fill="#fffdfa" stroke="#b23a1e" stroke-width="1.3"/>
+  <text x="274" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#b23a1e">通道 B：独立试做通道（答案严格隔离）</text>
+  <text x="274" y="216" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#17191c">内网多模态大模型逐题独立试做 PDF，严禁参考答案泄漏</text>
+  <text x="274" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">保留模型推理耗时、重试状态与调用诊断轨迹</text>
+
+  <line x1="568" y1="114" x2="606" y2="144" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#r-arr)"/>
+  <line x1="568" y1="214" x2="606" y2="184" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#r-arr)"/>
+
+  <!-- Right: Reports & Packaging -->
+  <rect x="612" y="72" width="240" height="184" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="612" y="72" width="240" height="28" rx="6" fill="#e6efec"/>
+  <text x="732" y="91" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0b5d52">3. 可追溯交付输出</text>
+  <text x="628" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">4 种标准化审计报告</text>
+  <text x="628" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">HTML 交互台 · XLSX · MD · JSON</text>
+  <line x1="628" y1="156" x2="836" y2="156" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="628" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">冻结 EXE 单文件交付</text>
+  <text x="628" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">免环境开箱即用 + ZIP 完整性校验</text>
+  <rect x="626" y="210" width="212" height="32" rx="4" fill="#f5f3ee" stroke="#c9c2b3"/>
+  <text x="732" y="230" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#17191c">339 项单测 + EXE 冒烟门禁</text>
+
+  <!-- Bottom Strip -->
+  <rect x="28" y="276" width="824" height="44" rx="6" fill="#fffdfa" stroke="#ddd7cb"/>
+  <text x="48" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0b5d52">涉密隔离原则</text>
+  <text x="156" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#61666e">命题教师本机工作台，无公网上传 · 每条缺陷提示均可一键定位原文证据与模型诊断日志</text>
+</svg>

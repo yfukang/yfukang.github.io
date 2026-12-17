@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-label="HBDC 舞会助手 TypeScript 单仓架构图">
+  <defs>
+    <marker id="h-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b5d52"/>
+    </marker>
+  </defs>
+  <rect width="880" height="340" rx="8" fill="#f5f3ee"/>
+  <text x="28" y="34" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0b5d52" letter-spacing="1.2">HBDC · TYPESCRIPT MONOREPO &amp; UNIFIED CONTRACT</text>
+  <text x="852" y="34" text-anchor="end" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#61666e">32k LOC · 58 Migrations · 36 Test Files · 168/286 Commits</text>
+  <line x1="28" y1="46" x2="852" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Left: Shared Contracts -->
+  <rect x="28" y="72" width="194" height="184" rx="6" fill="#fffdfa" stroke="#0b5d52" stroke-width="1.4"/>
+  <rect x="28" y="72" width="194" height="28" rx="6" fill="#0b5d52"/>
+  <text x="125" y="91" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#fffdfa">packages/contracts</text>
+  <text x="44" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">全端共享单一契约</text>
+  <text x="44" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">DTO · 权限枚举 · 状态码</text>
+  <text x="44" y="160" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">业务规则绝不落前端</text>
+  <rect x="44" y="182" width="162" height="54" rx="4" fill="#e6efec"/>
+  <text x="125" y="203" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#0b5d52">78 篇架构 / ADR 文档</text>
+  <text x="125" y="220" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#61666e">架构约束自动校验脚本</text>
+
+  <line x1="222" y1="164" x2="262" y2="164" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#h-arr)"/>
+
+  <!-- Middle: Modular Backend -->
+  <rect x="268" y="72" width="290" height="184" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="268" y="72" width="290" height="28" rx="6" fill="#17191c"/>
+  <text x="413" y="91" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#fffdfa">Node.js / SQLite 核心后端状态机</text>
+  <text x="284" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">事务化舞会运营核心</text>
+  <text x="284" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">名额锁 · 候补自动递补 · 换班 · 现场签到 · 隐私脱敏</text>
+  <line x1="284" y1="154" x2="542" y2="154" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="284" y="174" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">攻略内容协作 CMS</text>
+  <text x="284" y="192" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">编辑锁 · 版本并排 Diff · 定时发布 · 全文检索 · CLI v2</text>
+  <rect x="284" y="206" width="258" height="34" rx="4" fill="#f5f3ee" stroke="#c9c2b3"/>
+  <text x="413" y="227" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="600" fill="#0b5d52">58 个可回滚迁移 · 36 测试文件 · Docker 部署校验</text>
+
+  <line x1="558" y1="116" x2="598" y2="116" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#h-arr)"/>
+  <line x1="558" y1="164" x2="598" y2="164" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#h-arr)"/>
+  <line x1="558" y1="212" x2="598" y2="212" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#h-arr)"/>
+
+  <!-- Right: Clients & External Integration -->
+  <rect x="604" y="72" width="248" height="54" rx="5" fill="#fffdfa" stroke="#c9c2b3"/>
+  <text x="620" y="96" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">React 协会管理后台</text>
+  <text x="620" y="114" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">黑名单作用域修复 · 攻略审核 · 会话校验</text>
+
+  <rect x="604" y="137" width="248" height="54" rx="5" fill="#fffdfa" stroke="#c9c2b3"/>
+  <text x="620" y="161" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">原生微信小程序（hbdcdance.cn）</text>
+  <text x="620" y="179" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">扫码签到 · 候补推送 · 隐私合规授权入口</text>
+
+  <rect x="604" y="202" width="248" height="54" rx="5" fill="#f6e9e4" stroke="#b23a1e" stroke-opacity="0.35"/>
+  <text x="620" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#b23a1e">SongList 排曲系统 OpenAPI 联调</text>
+  <text x="620" y="244" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">扫码统一身份 · 舞会快照 · 换班 Webhook</text>
+
+  <!-- Bottom Strip -->
+  <rect x="28" y="276" width="824" height="44" rx="6" fill="#fffdfa" stroke="#ddd7cb"/>
+  <text x="48" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0b5d52">生产可观测</text>
+  <text x="136" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#61666e">真实协会舞会活动上线运行 · 香港与国内验证环境脚本 · 端到端状态检查（production-verification）</text>
+</svg>

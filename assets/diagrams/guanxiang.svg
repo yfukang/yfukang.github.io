@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-label="观象发声科学与医疗声学 AI 架构图">
+  <defs>
+    <marker id="g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b5d52"/>
+    </marker>
+  </defs>
+  <rect width="880" height="340" rx="8" fill="#f5f3ee"/>
+  <text x="28" y="34" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#b23a1e" letter-spacing="1.2">GUANXIANG · VOCAL SCIENCE &amp; CLINICAL ACOUSTIC MATRIX</text>
+  <text x="852" y="34" text-anchor="end" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#61666e">40ms Causal Window · 28D VTL · 50Hz/16D Reference · Local Clinic</text>
+  <line x1="28" y1="46" x2="852" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Input Column -->
+  <rect x="28" y="68" width="166" height="190" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="28" y="68" width="166" height="28" rx="6" fill="#17191c"/>
+  <text x="111" y="87" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#fffdfa">多模态发声输入</text>
+  <text x="44" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">实时声学流 / 临床录音</text>
+  <text x="44" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">麦克风 · 采集质量门控</text>
+  <line x1="44" y1="160" x2="178" y2="160" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="44" y="182" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">文本 / 歌词 / 乐谱</text>
+  <text x="44" y="200" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">MIDI · MusicXML · G2P</text>
+  <rect x="42" y="216" width="138" height="28" rx="4" fill="#f6e9e4"/>
+  <text x="111" y="234" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#b23a1e">Fail-Closed 门控校验</text>
+
+  <!-- Two parallel pipes -->
+  <line x1="194" y1="120" x2="232" y2="120" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#g-arr)"/>
+  <line x1="194" y1="210" x2="232" y2="210" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#g-arr)"/>
+
+  <!-- Top Pipe: StreamingInverse PINNs -->
+  <rect x="238" y="68" width="320" height="88" rx="6" fill="#fffdfa" stroke="#0b5d52" stroke-width="1.3"/>
+  <text x="254" y="92" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0b5d52">实时发音逆推理 · StreamingInverse (PINNs + GRU)</text>
+  <text x="254" y="114" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#17191c">40 ms 因果窗 / 10 ms 步进 · observation-v2 抗噪隔离隐状态</text>
+  <text x="254" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">输出固定 VTL 28 维参数（19 声道 + 9 声源）与误差区间</text>
+
+  <!-- Bottom Pipe: Sequence SaaS -->
+  <rect x="238" y="170" width="320" height="88" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <text x="254" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#b23a1e">观象 Sequence SaaS · 上气道参考轨迹合成</text>
+  <text x="254" y="216" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#17191c">G2P/乐谱对齐 → IPA/F0 → VTL GesturalScore (5 ms)</text>
+  <text x="254" y="236" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">输出 50 Hz / 16D 标准上气道 reference（非硬件执行命令）</text>
+
+  <line x1="558" y1="112" x2="596" y2="112" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#g-arr)"/>
+  <line x1="558" y1="214" x2="596" y2="214" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#g-arr)"/>
+
+  <!-- Right Column: Workstations & Clinical -->
+  <rect x="602" y="68" width="250" height="190" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="602" y="68" width="250" height="28" rx="6" fill="#e6efec"/>
+  <text x="727" y="87" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0b5d52">产品工作站 &amp; 院内闭环</text>
+  <text x="618" y="116" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">观象 6 大固定工作区</text>
+  <text x="618" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">Lab / Coach / Clinic / Sequence / Analysis / System</text>
+  <line x1="618" y1="148" x2="836" y2="148" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="618" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">声诊助手 · 院内筛查工作站</text>
+  <text x="618" y="186" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">Electron + 本机 127.0.0.1:8099 · 数据不出院</text>
+  <rect x="616" y="202" width="222" height="40" rx="4" fill="#f5f3ee" stroke="#c9c2b3"/>
+  <text x="727" y="219" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#0b5d52">严格科学诚实边界</text>
+  <text x="727" y="234" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#61666e">区分固定 VTL 空间与患者解剖测量</text>
+
+  <!-- Bottom Research Strip -->
+  <rect x="28" y="276" width="824" height="44" rx="6" fill="#fffdfa" stroke="#ddd7cb"/>
+  <text x="48" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0b5d52">底层仿真与开源审计</text>
+  <text x="200" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#61666e">声带病理流固耦合仿真 FEM v2（CUDA/C++ 研究原型） · voice-threshold-transport-audit（三语料 LOCO 排序 vs 阈值迁移开源审计）</text>
+</svg>

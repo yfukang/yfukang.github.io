@@ -16,7 +16,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "label": "核心与生态项目",
-      "value": "14",
+      "value": "15",
       "unit": "项"
     },
     {
@@ -42,8 +42,8 @@ window.PORTFOLIO_DATA = {
       "period": "2026 至今",
       "one_liner": "面向生鲜与团餐供应链的生产级 AI Agent 交易系统：ERPNext 单事实源 + 单 Agent + 受控能力网关。",
       "highlights": [
-        "团队累计交付 13.5 万行自研代码，83 项受控能力、366 个服务端接口、198 个边界测试",
-        "SHA-256 预览指纹 + 乐观锁 + savepoint + 持久回执，并发零重单；Decimal 内核禁止成本补零",
+        "团队累计交付 13.5 万行自研代码，83 项受控能力、366 个服务端接口、878 项测试全通（含 841 条 Bridge 单测）",
+        "SHA-256 预览指纹 + 乐观锁 + savepoint + 持久回执，并发零重单；Decimal 内核与多单位唯一事实源严防算账误差",
         "视觉直连替代 OCR 并做 untrusted 隔离；13.8 秒构建、27.23 秒零中断发布"
       ],
       "metrics": [
@@ -56,14 +56,15 @@ window.PORTFOLIO_DATA = {
           "value": "3,468"
         },
         {
-          "label": "受控能力",
-          "value": "83 项"
+          "label": "自动化测试",
+          "value": "878 项"
         },
         {
           "label": "零中断发布",
           "value": "27.23s"
         }
       ],
+      "diagram": "assets/diagrams/ominiflow.svg",
       "stack": [
         "ERPNext/Frappe",
         "Python",
@@ -101,8 +102,8 @@ window.PORTFOLIO_DATA = {
           "解决 OverlayFS 层溢出与热更新掉线：采用 BuildKit RUN --mount=type=bind 单层叠加与 @sha256 不可变镜像，构建上下文 352MB 压至 3.17MB，并用 cgroup v2 memory.min=12G 保护工作集。"
         ],
         "outcomes": [
-          "主仓库演进至 Wave 96（3,468 次提交），覆盖客户、财务、报表与 Flow Agent 工具去重/缓存/压缩收口。",
-          "暖缓存构建 + 推送 + 预热 13.8 秒，Web RollingUpdate 零中断发布实测 27.23 秒。"
+          "主仓库演进至 Wave 98（3,468 次提交），完成十模块收口、657 个多单位商品唯一事实源对齐与 878 项自动化测试全通。",
+          "暖缓存构建 + 推送 + 预热 13.8 秒，Web RollingUpdate 零中断发布实测 27.23 秒，线上 Error Log 归零。"
         ]
       }
     },
@@ -150,6 +151,7 @@ window.PORTFOLIO_DATA = {
         "Qlib",
         "Ed25519"
       ],
+      "diagram": "assets/diagrams/quantstudio.svg",
       "tags": [
         "核心创业",
         "量化",
@@ -238,6 +240,7 @@ window.PORTFOLIO_DATA = {
         "TypeScript",
         "Semi Design"
       ],
+      "diagram": "assets/diagrams/guanxiang.svg",
       "tags": [
         "核心创业",
         "发声科学",
@@ -377,6 +380,7 @@ window.PORTFOLIO_DATA = {
         "SQLite",
         "Docker"
       ],
+      "diagram": "assets/diagrams/hbdc.svg",
       "tags": [
         "个人主导",
         "全栈",
@@ -444,6 +448,7 @@ window.PORTFOLIO_DATA = {
         "规则引擎",
         "Poppler"
       ],
+      "diagram": "assets/diagrams/grad-exam-ra.svg",
       "tags": [
         "个人主导",
         "AI 应用",
@@ -941,6 +946,117 @@ window.PORTFOLIO_DATA = {
           "5 个核心底层/工具项目已全面开源，覆盖 AI 算子、无线电、招采 MCP 与科学计算基准。"
         ]
       }
+    },
+    {
+      "id": "crux-video",
+      "name": "Crux 视频创作平台",
+      "category": "engineering",
+      "pillar": "engineering",
+      "team_scope": "personal",
+      "featured": false,
+      "role": "主导开发",
+      "period": "2025-03 至 2025-12",
+      "one_liner": "基于 LangGraph 的多智能体端到端 AIGC 视频创作平台，支持一键成片与分镜级单步编辑。",
+      "highlights": [
+        "LangGraph 编排 Planning、故事、分镜、生图、生视频与剪辑六阶段流水线",
+        "决策 Agent 按创作意图动态拆解任务并路由选择 API / MCP 工具",
+        "支持端到端一键生成与分镜粒度的精细化局部重绘"
+      ],
+      "metrics": [
+        {
+          "label": "编排阶段",
+          "value": "6 阶段"
+        },
+        {
+          "label": "编辑粒度",
+          "value": "分镜级"
+        }
+      ],
+      "stack": [
+        "Python",
+        "LangGraph",
+        "MCP",
+        "AIGC 视频流",
+        "Vue"
+      ],
+      "tags": [
+        "个人主导",
+        "Agent",
+        "LangGraph",
+        "AIGC",
+        "视频生成"
+      ],
+      "links": [],
+      "detail": {
+        "summary": "多智能体端到端 AIGC 视频创作工作流，兼顾一键成片效率与创作者对单分镜的精细控制能力。",
+        "role_note": "个人在团队/雇主项目中的主导开发经历；严守知识产权边界，仅基于本人有权披露的公开经历与框架架构描述。",
+        "architecture": [
+          "LangGraph 有向图编排 Planning → 故事 → 分镜 → 图片生成 → 视频生成 → 剪辑合成。",
+          "决策 Agent 依据任务复杂度动态选择调用生图/生视频 API 或 MCP 工具。"
+        ],
+        "challenges": [
+          "长视频多阶段一致性与分镜级局部重生成的状态同步。"
+        ],
+        "outcomes": [
+          "沉淀多智能体视频生成工程实践，并支撑 2 项相关发明专利申报。"
+        ]
+      }
+    }
+  ],
+  "ventures": [
+    {
+      "name": "苏州洛清智能科技有限公司",
+      "role": "法定代表人",
+      "founded": "2026-12-10",
+      "location": "苏州太湖科创中心",
+      "capital": "120 万元",
+      "focus": "人工智能应用与基础软件开发、行业应用系统集成、数据处理与存储支持、第二类增值电信业务",
+      "tag": "法定实体"
+    },
+    {
+      "name": "苏州度规重整智能科技有限公司",
+      "role": "联合创始团队",
+      "founded": "2026-12-10",
+      "location": "苏州太湖科创中心",
+      "capital": "120 万元",
+      "focus": "人工智能理论与算法软件开发、通用应用系统、集成电路芯片设计及服务、工业互联网数据服务",
+      "tag": "关联实体"
+    },
+    {
+      "name": "奇点序列（Singularity Sequence）",
+      "role": "联合创始人 / 核心技术团队",
+      "founded": "2026",
+      "location": "武汉 · 苏州",
+      "capital": "三大支柱产品线",
+      "focus": "幻流 OminiFlow（供应链 Agent）· 天枢量化 QuantStudio（Local-First 投研实盘）· 观象发声科学 · 胜天半子/知几排盘生态",
+      "tag": "品牌矩阵"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "2019–2023",
+      "title": "华中科技大学 · 本科",
+      "desc": "人工智能与自动化专业，获国家节能减排二等奖、实用专利授权及团支书/优秀学生干部荣誉"
+    },
+    {
+      "year": "2023–2027",
+      "title": "华中科技大学 · 硕士",
+      "desc": "人工智能与自动化在读（2027 届），一作 5 篇论文（含 CVPR 2027 三篇在投、BIBM/BDIMed 2026）"
+    },
+    {
+      "year": "2024",
+      "title": "视唱达人上线运营",
+      "desc": "主导 Spring + gRPC + 容器化模型多端平台，累计 115 万次打分、服务 4 万+ 用户"
+    },
+    {
+      "year": "2025",
+      "title": "阿里云百炼 & 海洋无限",
+      "desc": "深耕 SSE MCP 鉴权、AutoAgent 视频解析（GAIA +10%）、记忆策略与 AIGC 投流 Agent"
+    },
+    {
+      "year": "2026",
+      "title": "三大引擎与苏州双实体落地",
+      "desc": "联合推进幻流 OminiFlow、天枢 QuantStudio、观象发声科学，主导 HBDC/试卷审核 RA，并成立苏州双实体"
     }
   ],
   "publications": [

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-label="幻流 OminiFlow 受控单 Agent 交易架构图">
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b5d52"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b23a1e"/>
+    </marker>
+  </defs>
+  <rect width="880" height="340" rx="8" fill="#f5f3ee"/>
+  <text x="28" y="34" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0b5d52" letter-spacing="1.2">OMINIFLOW · SINGLE-SOURCE &amp; GUARDED AGENT ARCHITECTURE</text>
+  <text x="852" y="34" text-anchor="end" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#61666e">Wave 98 · 878 Tests · 27.23s Zero-Downtime</text>
+  <line x1="28" y1="46" x2="852" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Column 1: Multimodal Intake -->
+  <rect x="28" y="68" width="176" height="190" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="28" y="68" width="176" height="28" rx="6" fill="#e6efec"/>
+  <text x="116" y="87" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0b5d52">1. 多端与视觉输入</text>
+  <text x="44" y="116" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">Capacitor 8 双端 + PWA</text>
+  <text x="44" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">IndexedDB 离线 · 证据先入库</text>
+  <line x1="44" y1="148" x2="188" y2="148" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="44" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">DeepSeek Vision 直连</text>
+  <text x="44" y="186" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">EXIF 纠偏 + 1600px 缩图</text>
+  <rect x="42" y="202" width="148" height="40" rx="4" fill="#f6e9e4" stroke="#b23a1e" stroke-opacity="0.35"/>
+  <text x="116" y="219" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#b23a1e">untrusted="true" 隔离</text>
+  <text x="116" y="234" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#61666e">别名库 + 0.92 阈值消歧</text>
+
+  <line x1="204" y1="163" x2="236" y2="163" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Column 2: Single Flow Agent -->
+  <rect x="242" y="68" width="170" height="190" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="242" y="68" width="170" height="28" rx="6" fill="#e6efec"/>
+  <text x="327" y="87" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0b5d52">2. 单一 Flow Agent</text>
+  <text x="258" y="116" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">RBAC 动态能力投影</text>
+  <text x="258" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">83 项登记能力 · 56 @tool</text>
+  <line x1="258" y1="148" x2="396" y2="148" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="258" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">只读语义路由与解释</text>
+  <text x="258" y="186" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">禁止任意 SQL / 通用 CRUD</text>
+  <rect x="256" y="202" width="142" height="40" rx="4" fill="#f5f3ee" stroke="#c9c2b3"/>
+  <text x="327" y="219" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#17191c">隔离 LLM 与账务写入</text>
+  <text x="327" y="234" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#61666e">25 核心诊断工具收口</text>
+
+  <line x1="412" y1="163" x2="444" y2="163" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Column 3: Guarded Gateway & Deterministic Kernel -->
+  <rect x="450" y="68" width="194" height="190" rx="6" fill="#fffdfa" stroke="#0b5d52" stroke-width="1.4"/>
+  <rect x="450" y="68" width="194" height="28" rx="6" fill="#0b5d52"/>
+  <text x="547" y="87" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#fffdfa">3. 受控网关与确定性内核</text>
+  <text x="464" y="116" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">四阶段写操作状态机</text>
+  <text x="464" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">鉴权 → validate → 指纹 → 回执</text>
+  <text x="464" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#0b5d52">SHA-256 + 乐观锁 + savepoint</text>
+  <line x1="464" y1="164" x2="630" y2="164" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="464" y="184" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">Python Decimal 算账内核</text>
+  <text x="464" y="202" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">缺失成本显式阻断 · 禁补零</text>
+  <rect x="464" y="214" width="166" height="28" rx="4" fill="#e6efec"/>
+  <text x="547" y="232" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#0b5d52">657 商品多单位唯一事实源</text>
+
+  <line x1="644" y1="163" x2="676" y2="163" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+  <!-- Column 4: ERPNext Single Source of Truth -->
+  <rect x="682" y="68" width="170" height="190" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="682" y="68" width="170" height="28" rx="6" fill="#17191c"/>
+  <text x="767" y="87" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#fffdfa">4. ERPNext v16 事实源</text>
+  <text x="698" y="116" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">原生草稿 / 审批 / 总账</text>
+  <text x="698" y="134" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">MariaDB + Redis 幂等重放</text>
+  <line x1="698" y1="148" x2="836" y2="148" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+  <text x="698" y="168" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600" fill="#17191c">Batchwell + Workflow</text>
+  <text x="698" y="186" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">FEFO 批次追溯 + 10 模块对齐</text>
+  <rect x="696" y="202" width="142" height="40" rx="4" fill="#f5f3ee" stroke="#c9c2b3"/>
+  <text x="767" y="219" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="700" fill="#17191c">控制台 22 → 7 收敛</text>
+  <text x="767" y="234" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#61666e">百万级锁单零差错入账</text>
+
+  <!-- Bottom Infra Strip -->
+  <rect x="28" y="276" width="824" height="44" rx="6" fill="#fffdfa" stroke="#ddd7cb"/>
+  <text x="48" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#b23a1e">不可变交付底座</text>
+  <text x="166" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" fill="#61666e">BuildKit 单层挂载（上下文 352MB → 3.17MB） · 暖缓存构建 13.8s · @sha256 RollingUpdate 27.23s · cgroup v2 memory.min=12G</text>
+</svg>

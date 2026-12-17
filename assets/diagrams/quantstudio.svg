@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-label="天枢量化 QuantStudio v3.0 三层解耦架构图">
+  <defs>
+    <marker id="q-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b5d52"/>
+    </marker>
+  </defs>
+  <rect width="880" height="340" rx="8" fill="#f5f3ee"/>
+  <text x="28" y="34" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#0b5d52" letter-spacing="1.2">QUANTSTUDIO v3.0 · LOCAL-FIRST THREE-TIER ARCHITECTURE</text>
+  <text x="852" y="34" text-anchor="end" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill="#61666e">6,400 Zero-Lookahead Factors · 49+ MCP Tools · Ed25519 Verify</text>
+  <line x1="28" y1="46" x2="852" y2="46" stroke="#ddd7cb" stroke-width="1"/>
+
+  <!-- Left Zone: Local Workspace (100% Sovereignty) -->
+  <rect x="28" y="64" width="356" height="256" rx="6" fill="#fffdfa" stroke="#0b5d52" stroke-width="1.5"/>
+  <rect x="28" y="64" width="356" height="30" rx="6" fill="#0b5d52"/>
+  <text x="206" y="84" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#fffdfa">本机研究主权区（源码 / 因子 / 券商凭据不出本机）</text>
+
+  <rect x="44" y="108" width="154" height="72" rx="5" fill="#f5f3ee" stroke="#ddd7cb"/>
+  <text x="56" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">Electron 44 桌面</text>
+  <text x="56" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">React 19 · 15 面板</text>
+  <text x="56" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#0b5d52">Ctrl+K · AI Copilot</text>
+
+  <rect x="214" y="108" width="154" height="72" rx="5" fill="#f5f3ee" stroke="#ddd7cb"/>
+  <text x="226" y="128" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">Python + Rust 引擎</text>
+  <text x="226" y="146" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">DuckDB + Polars + HiGHS</text>
+  <text x="226" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#0b5d52">Qlib + Nautilus 双回放</text>
+
+  <rect x="44" y="194" width="324" height="54" rx="5" fill="#e6efec"/>
+  <text x="56" y="215" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0b5d52">Alpha Research · 6,400 零前视因子 &amp; Barra CNE6</text>
+  <text x="56" y="233" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#17191c">3 截断 max_diff==0.0 · DSR 0.9802 / PBO 0.0000 · N_SR 1.4050</text>
+
+  <rect x="44" y="260" width="324" height="46" rx="5" fill="#f6e9e4" stroke="#b23a1e" stroke-opacity="0.35"/>
+  <text x="56" y="280" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#b23a1e">风控 &amp; iQuant 直连：8 门预检 · BLAKE3 审计链</text>
+  <text x="56" y="296" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#61666e">up_queue_xtquant 共享内存逆向 · 查询热路径 0.07 ms (p50)</text>
+
+  <!-- Center Zone: Distribution & Agent Bridge -->
+  <line x1="384" y1="150" x2="424" y2="150" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#q-arr)"/>
+  <line x1="424" y1="230" x2="384" y2="230" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#q-arr)"/>
+
+  <rect x="430" y="64" width="186" height="256" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="430" y="64" width="186" height="30" rx="6" fill="#e6efec"/>
+  <text x="523" y="84" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#0b5d52">P2P 分发与 MCP 桥</text>
+
+  <text x="444" y="118" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">Rust Iroh QUIC + AEAD</text>
+  <text x="444" y="136" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">加密分片 + 短效 DEK</text>
+  <text x="444" y="152" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">ts_available ≤ ts_event</text>
+  <line x1="444" y1="168" x2="602" y2="168" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+
+  <text x="444" y="188" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">49+ Stdio/HTTP MCP</text>
+  <text x="444" y="206" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">盘后 DAG · 赛马 · 远端 GPU</text>
+  <line x1="444" y1="222" x2="602" y2="222" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+
+  <text x="444" y="244" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">.qspkg 安全封包</text>
+  <text x="444" y="262" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">AST 安全扫描 + 路径剥离</text>
+  <text x="444" y="278" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#0b5d52">Ed25519 签名回执 (22+)</text>
+
+  <!-- Right Zone: Cloud Portal & Verification -->
+  <line x1="616" y1="192" x2="646" y2="192" stroke="#0b5d52" stroke-width="1.6" marker-end="url(#q-arr)"/>
+
+  <rect x="652" y="64" width="200" height="256" rx="6" fill="#fffdfa" stroke="#c9c2b3"/>
+  <rect x="652" y="64" width="200" height="30" rx="6" fill="#17191c"/>
+  <text x="752" y="84" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#fffdfa">云端协作与零上传验真</text>
+
+  <text x="668" y="120" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">quant.singseq.com</text>
+  <text x="668" y="138" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">标准化数据湖与脱敏特征流</text>
+  <line x1="668" y1="154" x2="836" y2="154" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+
+  <text x="668" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#17191c">独立四门过拟合复核</text>
+  <text x="668" y="194" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">30 日前瞻信号市场与天梯</text>
+  <line x1="668" y1="210" x2="836" y2="210" stroke="#ddd7cb" stroke-dasharray="3 3"/>
+
+  <rect x="666" y="226" width="172" height="76" rx="5" fill="#e6efec"/>
+  <text x="752" y="248" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#0b5d52">/verify 本地零上传验签</text>
+  <text x="752" y="266" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#17191c">浏览器端直接校验 Ed25519</text>
+  <text x="752" y="282" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" fill="#61666e">含开源研究套件 v0.4.0</text>
+</svg>

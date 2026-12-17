@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>杨福康 · 作品集与团队全栈矩阵</title>
-  <meta name="description" content="杨福康作品集：CVPR 2027 一作在投多模态研究、奇点序列核心创业项目（幻流 OminiFlow · 天枢量化 QuantStudio · 观象发声科学）及全栈工程交付。" />
+  <title>杨福康 · 个人与奇点序列全景作品集</title>
+  <meta name="description" content="杨福康作品集：CVPR 2027 一作在投多模态研究、奇点序列核心创业项目（幻流 OminiFlow · 天枢量化 QuantStudio · 观象发声科学）、苏州双实体与全栈工程交付。" />
   <meta name="theme-color" content="#f5f3ee" />
-  <meta property="og:title" content="杨福康 · 作品集与团队全栈矩阵" />
-  <meta property="og:description" content="多模态研究 · AI Agent 系统 · 量化基础设施 · 全栈工程与云原生运维。" />
+  <meta property="og:title" content="杨福康 · 个人与奇点序列全景作品集" />
+  <meta property="og:description" content="多模态研究 · AI Agent 网关 · 量化基础设施 · 声学物理建模 · 全栈与云原生运维。" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5d52'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fffdfa' font-family='Georgia,serif'%3EY%3C/text%3E%3C/svg%3E" />
@@ -21,6 +21,7 @@
     <nav class="nav-links" aria-label="主导航">
       <a href="#work" data-nav="work">代表作</a>
       <a href="#catalog" data-nav="catalog">全景库</a>
+      <a href="#ventures" data-nav="ventures">实体与脉络</a>
       <a href="#research" data-nav="research">科研</a>
       <a href="#experience" data-nav="experience">经历</a>
       <a href="#contact" data-nav="contact">联系</a>
@@ -37,12 +38,13 @@
         <p class="hero-role">多模态研究 <em>·</em> AI Agent 架构 <em>·</em> 奇点序列联合创业</p>
         <p class="hero-intro">
           一作在投 CVPR 2027 三篇，主攻多模态视觉绑定、可控视频编辑与前缀复用推理加速；
-          同时作为奇点序列联合创业团队核心，参与推进<strong>幻流 OminiFlow</strong>、<strong>天枢量化 QuantStudio</strong>、<strong>观象发声科学</strong>三大核心引擎，以及 HBDC 舞会助手、本地试卷审核助手 RA 等全栈生产系统落地。
+          同时作为奇点序列联合创业团队核心与苏州洛清智能科技有限公司法定代表人，推进<strong>幻流 OminiFlow</strong>、<strong>天枢量化 QuantStudio</strong>、<strong>观象发声科学</strong>三大核心引擎，以及 HBDC 舞会助手、本地试卷审核助手 RA 等全栈生产系统落地。
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#work">查看核心代表作</a>
-          <a class="btn btn-ghost" href="#catalog">浏览 14 项全景库</a>
-          <a class="btn btn-ghost" href="assets/resume-2027-spring.pdf" download>下载简历</a>
+          <a class="btn btn-ghost" href="assets/resume-2027-spring.pdf" download>下载 Agent/全栈简历</a>
+          <a class="btn btn-ghost" href="assets/resume-2027-research-public.pdf" download>算法研究版 PDF</a>
+          <a class="btn btn-ghost" href="assets/resume-2027-investor-public.pdf" download>创业/合作简介 PDF</a>
           <a class="btn btn-ghost" href="mailto:M202373774@hust.edu.cn">邮件联系</a>
         </div>
       </div>
@@ -51,6 +53,12 @@
         <div id="hero-stats"></div>
       </aside>
     </div>
+
+    <div class="perspective-bar" role="region" aria-label="浏览视角切换">
+      <span class="perspective-label">切换浏览视角：</span>
+      <div class="perspective-pills" id="perspective-pills" role="tablist"></div>
+      <span class="perspective-hint" id="perspective-hint"></span>
+    </div>
   </section>
 
   <section class="block" id="work">
@@ -58,7 +66,7 @@
       <div class="section-head reveal">
         <span class="section-num">01</span>
         <h2 class="section-title">核心代表作</h2>
-        <span class="section-desc">三大创业支柱 · 个人科研与主导工程（点击卡片查看深度详情）</span>
+        <span class="section-desc">三大创业支柱 · 个人科研与主导工程（支持按视角自动重排，点击查看架构图与详情）</span>
       </div>
       <div class="cards" id="featured"></div>
     </div>
@@ -76,10 +84,22 @@
     </div>
   </section>
 
-  <section class="block" id="research">
+  <section class="block" id="ventures">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="section-num">03</span>
+        <h2 class="section-title">创业实体与成长脉络</h2>
+        <span class="section-desc">苏州双主体 · 奇点序列品牌 · 2019–2026 演进轨迹</span>
+      </div>
+      <div class="venture-grid reveal" id="venture-grid"></div>
+      <div class="milestone-strip reveal" id="milestone-strip"></div>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">04</span>
         <h2 class="section-title">科研与论文</h2>
         <span class="section-desc">一作 5 篇（含在投），兼顾评测协议与可信工程链路</span>
       </div>
@@ -90,7 +110,7 @@
   <section class="block" id="experience">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="section-num">04</span>
+        <span class="section-num">05</span>
         <h2 class="section-title">实习经历</h2>
         <span class="section-desc">大模型平台与 Agent 应用</span>
       </div>
@@ -101,7 +121,7 @@
   <section class="block" id="skills">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="section-num">05</span>
+        <span class="section-num">06</span>
         <h2 class="section-title">技能与荣誉</h2>
         <span class="section-desc">从多模态研究、Agent 网关到云原生与量化底座</span>
       </div>
@@ -120,11 +140,11 @@
     <div class="footer-grid">
       <div>
         <h2>聊聊有意思的问题。</h2>
-        <p>如果你在做多模态、Agent 系统、量化/科学计算基础设施，或需要把复杂系统真正跑起来，欢迎联系。</p>
+        <p>如果你在做多模态、Agent 系统、量化/科学计算基础设施，或寻找联合创业与技术合作，欢迎联系。</p>
       </div>
       <div class="contact">
         <a href="mailto:M202373774@hust.edu.cn">M202373774@hust.edu.cn</a>
-        <span style="color: var(--faint); font-size: 13px;">武汉 · 华中科技大学 · 可远程/现场交流</span>
+        <span style="color: var(--faint); font-size: 13px;">武汉 · 苏州 · 华中科技大学 · 可远程/现场交流</span>
       </div>
     </div>
     <div class="copyright">© 2026 杨福康 · 个人与奇点序列团队实证档案自动构建</div>
@@ -140,8 +160,27 @@
     <h2 class="drawer-title" id="drawer-title"></h2>
     <p class="drawer-one-liner" id="drawer-one-liner"></p>
     <div class="drawer-role-note" id="drawer-role-note"></div>
+    <div class="drawer-actions-bar">
+      <button type="button" class="drawer-copy-btn" id="drawer-copy-btn">复制该项目简历要点</button>
+      <span class="drawer-copy-status" id="drawer-copy-status" aria-live="polite"></span>
+    </div>
+    <div class="drawer-diagram-wrap" id="drawer-diagram-wrap" hidden>
+      <div class="drawer-diagram-head">
+        <span>系统架构图（点击放大）</span>
+      </div>
+      <button type="button" class="drawer-diagram-btn" id="drawer-diagram-btn" aria-label="放大查看架构图">
+        <img id="drawer-diagram-img" alt="系统架构图" />
+      </button>
+    </div>
     <div class="drawer-metrics" id="drawer-metrics"></div>
     <div class="drawer-body" id="drawer-body"></div>
+  </div>
+</div>
+
+<div class="lightbox-backdrop" id="diagram-lightbox" hidden>
+  <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="架构图放大预览">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭放大预览">✕</button>
+    <img id="lightbox-img" alt="架构图放大视图" />
   </div>
 </div>
 
