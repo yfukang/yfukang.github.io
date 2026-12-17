@@ -1,6 +1,7 @@
-/* 作品集渲染：数据来自 data.js（由 ../registry.json 脱敏生成） */
+/* 作品集渲染：数据与内联架构图来自 data.js（面向 HR 与技术面试官） */
 (function () {
   const DATA = window.PORTFOLIO_DATA || {};
+  const DIAGRAMS = window.PORTFOLIO_DIAGRAMS || {};
   const projects = DATA.projects || [];
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -12,60 +13,45 @@
     return node;
   }
 
-  const categoryLabel = { engineering: "工程", research: "科研", ops: "运维" };
-  const scopeMeta = {
-    personal: { label: "个人主导", cls: "scope-personal" },
-    "co-founder": { label: "联合创立", cls: "scope-cofounder" },
-    team: { label: "团队核心", cls: "scope-team" },
-  };
-  const pillarFilters = [
-    { key: "all", label: "全部项目" },
-    { key: "core-venture", label: "核心创业 · 奇点序列" },
-    { key: "research", label: "个人科研" },
-    { key: "personal-flagship", label: "个人主导工程" },
-    { key: "ecosystem", label: "生态与技术储备" },
+  function renderInlineSvg(slotEl, diagramKey) {
+    slotEl.replaceChildren();
+    const raw = DIAGRAMS[diagramKey];
+    if (!raw) return false;
+    const doc = new DOMParser().parseFromString(raw, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (!svg || svg.nodeName.toLowerCase() !== "svg") return false;
+    slotEl.append(document.importNode(svg, true));
+    return true;
+  }
+
+  const categoryLabel = { engineering: "工程与系统", research: "算法与科研", ops: "云原生平台" };
+  const catalogFilters = [
+    { key: "all", label: "全部延伸工程" },
+    { key: "ai", label: "AI / 算法 / 算子" },
+    { key: "infra", label: "全栈 / 后端 / 云原生" },
+    { key: "oss", label: "开源工具与基准" },
   ];
 
-  const perspectives = {
-    all: {
-      label: "全景模式",
-      hint: "展示全部 6 大代表作与 15 项全量矩阵",
-      order: ["ominiflow", "singseq-quant", "guanxiang-vocal", "cvpr2027", "hbdc-dance-assistant", "grad-exam-ra"],
-    },
-    recruiter: {
-      label: "面试官视角",
-      hint: "前置 CVPR 2027、个人主导全栈与 OminiFlow 网关工程",
-      order: ["cvpr2027", "ominiflow", "hbdc-dance-assistant", "grad-exam-ra", "singseq-quant", "guanxiang-vocal"],
-    },
-    investor: {
-      label: "投资人 / 合作方视角",
-      hint: "前置三大商业与科研支柱及苏州双实体矩阵",
-      order: ["ominiflow", "singseq-quant", "guanxiang-vocal", "hbdc-dance-assistant", "cvpr2027", "grad-exam-ra"],
-    },
-  };
-  let activePerspective = "all";
-
-  /* ---------- detail drawer & lightbox ---------- */
+  /* ---------- detail drawer & inline SVG lightbox ---------- */
   const drawer = $("#project-drawer");
+  const drawerPanel = $(".drawer-panel", drawer);
   const drawerMeta = $("#drawer-meta");
   const drawerTitle = $("#drawer-title");
   const drawerOneLiner = $("#drawer-one-liner");
-  const drawerRoleNote = $("#drawer-role-note");
   const drawerMetrics = $("#drawer-metrics");
   const drawerBody = $("#drawer-body");
   const drawerCloseBtn = $("#drawer-close");
-  const drawerCopyBtn = $("#drawer-copy-btn");
-  const drawerCopyStatus = $("#drawer-copy-status");
   const drawerDiagramWrap = $("#drawer-diagram-wrap");
   const drawerDiagramBtn = $("#drawer-diagram-btn");
-  const drawerDiagramImg = $("#drawer-diagram-img");
+  const drawerDiagramSlot = $("#drawer-diagram-slot");
 
   const lightbox = $("#diagram-lightbox");
-  const lightboxImg = $("#lightbox-img");
+  const lightboxSlot = $("#lightbox-slot");
   const lightboxCloseBtn = $("#lightbox-close");
 
   let lastTrigger = null;
   let currentProject = null;
+  let backdropPointerDown = false;
 
   function addDrawerSection(titleText, items, isList) {
     if (!items || !items.length) return;
@@ -81,46 +67,27 @@
     drawerBody.append(sec);
   }
 
-  function formatProjectMarkdown(p) {
-    const lines = [
-      `### ${p.name}｜${p.role || ""}（${p.period || ""}）`,
-      `- 定位：${p.one_liner || ""}`,
-    ];
-    if (p.detail && p.detail.role_note) {
-      lines.push(`- 归属说明：${p.detail.role_note}`);
-    }
-    (p.highlights || []).forEach((h) => lines.push(`- ${h}`));
-    if (p.stack && p.stack.length) {
-      lines.push(`- 技术栈：${p.stack.join(" · ")}`);
-    }
-    return lines.join("\n");
-  }
-
   function openDrawer(p, triggerEl) {
     currentProject = p;
     lastTrigger = triggerEl || document.activeElement;
-    drawerCopyStatus.textContent = "";
 
     drawerMeta.replaceChildren();
-    const scope = scopeMeta[p.team_scope];
-    if (scope) drawerMeta.append(el("span", "chip " + scope.cls, scope.label));
     drawerMeta.append(
-      el("span", "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""), categoryLabel[p.category] || p.category)
+      el(
+        "span",
+        "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""),
+        p.domain_label || categoryLabel[p.category] || p.category
+      )
     );
     if (p.period) drawerMeta.append(el("span", "card-period", p.period));
 
     drawerTitle.textContent = p.name || "";
     drawerOneLiner.textContent = p.one_liner || "";
 
-    const roleNote = (p.detail && p.detail.role_note) || p.role || "";
-    drawerRoleNote.textContent = "归属与角色：" + roleNote;
-
-    if (p.diagram) {
-      drawerDiagramImg.src = p.diagram;
-      drawerDiagramImg.alt = p.name + " 架构图";
+    if (p.diagram && renderInlineSvg(drawerDiagramSlot, p.diagram)) {
       drawerDiagramWrap.hidden = false;
     } else {
-      drawerDiagramImg.removeAttribute("src");
+      drawerDiagramSlot.replaceChildren();
       drawerDiagramWrap.hidden = true;
     }
 
@@ -139,10 +106,10 @@
 
     drawerBody.replaceChildren();
     const detail = p.detail || {};
-    if (detail.summary) addDrawerSection("项目概览", detail.summary, false);
-    addDrawerSection("系统架构与实现", detail.architecture || p.highlights, true);
-    addDrawerSection("核心难点与工程边界", detail.challenges, true);
-    addDrawerSection("验证与交付成果", detail.outcomes, true);
+    if (detail.summary) addDrawerSection("核心亮点与方法论", detail.summary, false);
+    addDrawerSection("技术难点与破局方案", detail.challenges, true);
+    addDrawerSection("系统架构与核心能力", detail.architecture || p.highlights, true);
+    addDrawerSection("可验证成果与专利沉淀", detail.outcomes, true);
 
     if (p.stack && p.stack.length) {
       const stackSec = el("div", "drawer-section");
@@ -155,7 +122,7 @@
 
     if (p.links && p.links.length) {
       const linkSec = el("div", "drawer-section");
-      linkSec.append(el("h4", null, "公开验证入口"));
+      linkSec.append(el("h4", null, "在线体验与开源地址"));
       const links = el("div", "drawer-links");
       p.links.forEach((l) => {
         const a = el("a", null, l.label + " ↗");
@@ -184,8 +151,7 @@
 
   function openLightbox() {
     if (!currentProject || !currentProject.diagram) return;
-    lightboxImg.src = currentProject.diagram;
-    lightboxImg.alt = currentProject.name + " 架构大图";
+    if (!renderInlineSvg(lightboxSlot, currentProject.diagram)) return;
     lightbox.hidden = false;
     lightboxCloseBtn.focus();
   }
@@ -195,9 +161,6 @@
     lightbox.hidden = true;
     if (drawerDiagramBtn && !drawer.hidden) drawerDiagramBtn.focus();
   }
-
-  const drawerPanel = $(".drawer-panel", drawer);
-  let backdropPointerDown = false;
 
   drawerPanel.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -226,17 +189,6 @@
     if (e.target === lightbox) closeLightbox();
   });
 
-  drawerCopyBtn.addEventListener("click", async () => {
-    if (!currentProject) return;
-    const text = formatProjectMarkdown(currentProject);
-    try {
-      await navigator.clipboard.writeText(text);
-      drawerCopyStatus.textContent = "已复制到剪贴板";
-    } catch (_err) {
-      drawerCopyStatus.textContent = "当前环境不支持自动复制";
-    }
-  });
-
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (!lightbox.hidden) {
@@ -257,33 +209,25 @@
     statsBox.append(row);
   });
 
-  /* ---------- perspective switcher & featured cards ---------- */
+  /* ---------- featured cards ---------- */
   const featured = $("#featured");
-  const perspectivePills = $("#perspective-pills");
-  const perspectiveHint = $("#perspective-hint");
-
-  function renderFeatured() {
-    featured.replaceChildren();
-    const order = perspectives[activePerspective].order;
-    const list = projects
-      .filter((p) => p.featured)
-      .sort((a, b) => {
-        const ia = order.indexOf(a.id);
-        const ib = order.indexOf(b.id);
-        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      });
-
-    list.forEach((p) => {
-      const card = el("article", "card");
+  projects
+    .filter((p) => p.featured)
+    .forEach((p) => {
+      const card = el("article", "card reveal");
 
       const top = el("div", "card-top");
       const badges = el("div", "card-badges");
       badges.append(
-        el("span", "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""), categoryLabel[p.category] || p.category)
+        el(
+          "span",
+          "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""),
+          p.domain_label || categoryLabel[p.category] || p.category
+        )
       );
-      const scope = scopeMeta[p.team_scope];
-      if (scope) badges.append(el("span", "chip " + scope.cls, scope.label));
-      if (p.diagram) badges.append(el("span", "chip has-diagram", "含架构图"));
+      if (p.diagram && DIAGRAMS[p.diagram]) {
+        badges.append(el("span", "chip has-diagram", "含架构图"));
+      }
       top.append(badges);
       top.append(el("span", "card-period", p.period || ""));
       card.append(top);
@@ -308,9 +252,9 @@
         card.append(ul);
       }
 
-      if (p.tags && p.tags.length) {
+      if (p.stack && p.stack.length) {
         const tags = el("div", "tags");
-        p.tags.slice(0, 5).forEach((t) => tags.append(el("span", "tag", t)));
+        p.stack.slice(0, 5).forEach((s) => tags.append(el("span", "tag", s)));
         card.append(tags);
       }
 
@@ -326,7 +270,11 @@
         });
         footer.append(links);
       }
-      const detailBtn = el("button", "card-action-btn", p.diagram ? "架构图与深度详情 →" : "查看深度详情 →");
+      const detailBtn = el(
+        "button",
+        "card-action-btn",
+        p.diagram && DIAGRAMS[p.diagram] ? "架构图与难点详情 →" : "技术难点与成果 →"
+      );
       detailBtn.type = "button";
       detailBtn.addEventListener("click", () => openDrawer(p, detailBtn));
       footer.append(detailBtn);
@@ -334,44 +282,32 @@
 
       featured.append(card);
     });
-  }
 
-  Object.keys(perspectives).forEach((key) => {
-    const cfg = perspectives[key];
-    const btn = el("button", "perspective-pill" + (key === activePerspective ? " active" : ""), cfg.label);
-    btn.type = "button";
-    btn.setAttribute("role", "tab");
-    btn.setAttribute("aria-selected", key === activePerspective ? "true" : "false");
-    btn.addEventListener("click", () => {
-      activePerspective = key;
-      perspectiveHint.textContent = cfg.hint;
-      perspectivePills.querySelectorAll(".perspective-pill").forEach((b, i) => {
-        const isAct = Object.keys(perspectives)[i] === activePerspective;
-        b.classList.toggle("active", isAct);
-        b.setAttribute("aria-selected", isAct ? "true" : "false");
-      });
-      renderFeatured();
-    });
-    perspectivePills.append(btn);
-  });
-  perspectiveHint.textContent = perspectives[activePerspective].hint;
-  renderFeatured();
-
-  /* ---------- catalog filter + rows ---------- */
+  /* ---------- secondary catalog (non-featured) ---------- */
+  const secondaryProjects = projects.filter((p) => !p.featured);
   const filterBar = $("#catalog-filters");
   const catalogList = $("#catalog-list");
   let activeFilter = "all";
 
-  function matchesFilter(p, key) {
+  function matchesCatalog(p, key) {
     if (key === "all") return true;
-    if (key === "ecosystem") return p.pillar === "ecosystem" || p.pillar === "engineering";
-    return p.pillar === key;
+    const text = [p.name, p.domain_label, ...(p.tags || []), ...(p.stack || [])].join(" ").toLowerCase();
+    if (key === "ai") {
+      return p.category === "research" || /hip|triton|rocm|sglang|langgraph|aigc|vlm/.test(text);
+    }
+    if (key === "oss") {
+      return (p.links && p.links.some((l) => l.url.includes("github.com"))) || /开源/.test(text);
+    }
+    if (key === "infra") {
+      return p.category === "ops" || /spring|next\.js|k3s|argo|grpc|docker|后端/.test(text);
+    }
+    return true;
   }
 
   function renderCatalog() {
     catalogList.replaceChildren();
-    projects
-      .filter((p) => matchesFilter(p, activeFilter))
+    secondaryProjects
+      .filter((p) => matchesCatalog(p, activeFilter))
       .forEach((p) => {
         const row = el("div", "row is-clickable");
         row.tabIndex = 0;
@@ -383,9 +319,7 @@
         const main = el("div", "row-main");
         const title = el("h3");
         title.append(document.createTextNode(p.name));
-        const scope = scopeMeta[p.team_scope];
-        if (scope) title.append(el("span", "chip " + scope.cls, scope.label));
-        if (p.diagram) title.append(el("span", "chip has-diagram", "含架构图"));
+        if (p.domain_label) title.append(el("span", "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""), p.domain_label));
         main.append(title);
         main.append(el("p", null, p.one_liner));
 
@@ -397,8 +331,9 @@
         row.append(main);
 
         const right = el("div", "row-result");
-        right.append(document.createTextNode(p.role || ""));
-        right.append(el("span", "row-more", "点击展开详情 →"));
+        const highlightMetric = p.metrics && p.metrics.length ? p.metrics[0].value + " · " + p.metrics[0].label : "";
+        right.append(document.createTextNode(highlightMetric));
+        right.append(el("span", "row-more", "查看难点与成果 →"));
         row.append(right);
 
         row.addEventListener("click", () => openDrawer(p, row));
@@ -412,8 +347,8 @@
       });
   }
 
-  pillarFilters.forEach((f) => {
-    const count = projects.filter((p) => matchesFilter(p, f.key)).length;
+  catalogFilters.forEach((f) => {
+    const count = secondaryProjects.filter((p) => matchesCatalog(p, f.key)).length;
     const btn = el("button", "filter-tab" + (f.key === activeFilter ? " active" : ""), f.label + " (" + count + ")");
     btn.type = "button";
     btn.setAttribute("role", "tab");
@@ -421,7 +356,7 @@
     btn.addEventListener("click", () => {
       activeFilter = f.key;
       filterBar.querySelectorAll(".filter-tab").forEach((b, idx) => {
-        const active = pillarFilters[idx].key === activeFilter;
+        const active = catalogFilters[idx].key === activeFilter;
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
@@ -430,30 +365,6 @@
     filterBar.append(btn);
   });
   renderCatalog();
-
-  /* ---------- ventures & milestones ---------- */
-  const ventureGrid = $("#venture-grid");
-  (DATA.ventures || []).forEach((v) => {
-    const card = el("article", "venture-card");
-    const top = el("div", "venture-top");
-    top.append(el("span", "chip " + (v.tag === "法定实体" ? "scope-personal" : v.tag === "品牌矩阵" ? "scope-cofounder" : "scope-team"), v.tag || "实体"));
-    top.append(el("span", "card-period", v.founded || ""));
-    card.append(top);
-    card.append(el("h3", null, v.name));
-    card.append(el("div", "venture-meta", v.role + (v.capital ? " · " + v.capital : "")));
-    card.append(el("p", null, v.focus));
-    card.append(el("div", "venture-loc", v.location || ""));
-    ventureGrid.append(card);
-  });
-
-  const milestoneStrip = $("#milestone-strip");
-  (DATA.timeline || []).forEach((m) => {
-    const node = el("div", "milestone-node");
-    node.append(el("div", "milestone-year", m.year));
-    node.append(el("div", "milestone-title", m.title));
-    node.append(el("div", "milestone-desc", m.desc));
-    milestoneStrip.append(node);
-  });
 
   /* ---------- publications ---------- */
   const pubs = $("#publications");
@@ -506,7 +417,7 @@
   const honors = $("#honors-list");
   (DATA.honors || []).forEach((h) => honors.append(el("li", null, h)));
 
-  /* ---------- header + nav ---------- */
+  /* ---------- header + nav + scroll reveal ---------- */
   const header = $(".site-header");
   const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
   const revealNodes = Array.from(document.querySelectorAll(".reveal"));
