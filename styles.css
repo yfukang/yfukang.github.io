@@ -628,7 +628,7 @@ footer p { margin: 0; color: var(--muted); font-size: 14px; }
   .wrap { padding: 0 20px; }
   .hero { padding: 52px 0 42px; }
   .hero.wrap { padding-left: 20px; padding-right: 20px; }
-  .nav { height: auto; padding: 10px 0; flex-wrap: wrap; gap: 6px 12px; }
+  .nav { height: auto; padding: 10px 20px; flex-wrap: wrap; gap: 6px 12px; }
   .brand { flex-shrink: 0; }
   .nav-links { gap: 8px 14px; font-size: 12.5px; flex-wrap: wrap; }
   section.block { padding: 52px 0; }
