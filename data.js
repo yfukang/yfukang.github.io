@@ -1,18 +1,347 @@
 window.PORTFOLIO_DATA = {
-  "schema_version": 1,
-  "updated_at": "2026-12-07",
+  "schema_version": 2,
+  "updated_at": "2026-12-17",
   "owner": {
     "name": "杨福康",
     "school": "华中科技大学",
     "degree": "人工智能与自动化 硕士（2023.09–2027.06）",
-    "target": "2027 届春招",
+    "target": "2027 届春招 · 大模型 / Agent 系统 · 全栈与创业合作",
     "email": "M202373774@hust.edu.cn"
   },
+  "heroStats": [
+    {
+      "label": "一作论文（含在投）",
+      "value": "5",
+      "unit": "篇"
+    },
+    {
+      "label": "核心与生态项目",
+      "value": "14",
+      "unit": "项"
+    },
+    {
+      "label": "视唱累计打分",
+      "value": "115",
+      "unit": "万次"
+    },
+    {
+      "label": "OminiFlow 自研",
+      "value": "13.5",
+      "unit": "万行"
+    }
+  ],
   "projects": [
+    {
+      "id": "ominiflow",
+      "name": "幻流 · OminiFlow",
+      "category": "engineering",
+      "pillar": "core-venture",
+      "team_scope": "co-founder",
+      "featured": true,
+      "role": "联合创始人 & 技术负责人",
+      "period": "2026 至今",
+      "one_liner": "面向生鲜与团餐供应链的生产级 AI Agent 交易系统：ERPNext 单事实源 + 单 Agent + 受控能力网关。",
+      "highlights": [
+        "团队累计交付 13.5 万行自研代码，83 项受控能力、366 个服务端接口、198 个边界测试",
+        "SHA-256 预览指纹 + 乐观锁 + savepoint + 持久回执，并发零重单；Decimal 内核禁止成本补零",
+        "视觉直连替代 OCR 并做 untrusted 隔离；13.8 秒构建、27.23 秒零中断发布"
+      ],
+      "metrics": [
+        {
+          "label": "自研代码",
+          "value": "13.5 万行"
+        },
+        {
+          "label": "Git 提交",
+          "value": "3,468"
+        },
+        {
+          "label": "受控能力",
+          "value": "83 项"
+        },
+        {
+          "label": "零中断发布",
+          "value": "27.23s"
+        }
+      ],
+      "stack": [
+        "ERPNext/Frappe",
+        "Python",
+        "MariaDB",
+        "Redis",
+        "k3d/K8s",
+        "Capacitor 8",
+        "BuildKit",
+        "DeepSeek Vision"
+      ],
+      "tags": [
+        "核心创业",
+        "Agent",
+        "ERP",
+        "供应链",
+        "云原生",
+        "生产运维"
+      ],
+      "links": [
+        {
+          "label": "线上入口",
+          "url": "https://www.axiomoa.com"
+        }
+      ],
+      "detail": {
+        "summary": "不卖能聊天的套壳 ERP，而是把「ERPNext v16 唯一交易事实源 + 零编码多模态单 Agent 交互 + 确定性交易网关」落到实体供应链一线，支撑万级 SKU 与单月百万级锁单稳定入账。",
+        "role_note": "联合创始人 & 技术负责人（团队合作项目，与魏浩阳并行推进架构、网关、移动端与 K8s 运维）。",
+        "architecture": [
+          "连续三次做减法：退役 React/FastAPI 第二控制面、Dify、n8n 与 Weaviate，收敛为单一事实源 + 同站点唯一 Flow Agent + ominiflow_bridge 受控网关，自研控制台从 22 个精简至 7 个。",
+          "写操作四阶段状态机：权限校验 → 内存 validate → SHA-256 预览指纹绑定 Redis → savepoint + 唯一键回执 + 乐观锁，重试直接返回 replayed 与原单链接。",
+          "单一移动 Web 源码驱动 Capacitor 8 客户 App 与外勤离线 PWA（IndexedDB 排队 + 证据先于交易落库），Lighthouse 可访问性/最佳实践/SEO 均达 100。"
+        ],
+        "challenges": [
+          "防止单据内 Prompt 注入与算账幻觉：强制将识别文本包入 <recognized_business_document untrusted=\"true\"> 隔离，金额与三层利润计算完全交由 Python Decimal 内核，缺成本禁补零。",
+          "解决 OverlayFS 层溢出与热更新掉线：采用 BuildKit RUN --mount=type=bind 单层叠加与 @sha256 不可变镜像，构建上下文 352MB 压至 3.17MB，并用 cgroup v2 memory.min=12G 保护工作集。"
+        ],
+        "outcomes": [
+          "主仓库演进至 Wave 96（3,468 次提交），覆盖客户、财务、报表与 Flow Agent 工具去重/缓存/压缩收口。",
+          "暖缓存构建 + 推送 + 预热 13.8 秒，Web RollingUpdate 零中断发布实测 27.23 秒。"
+        ]
+      }
+    },
+    {
+      "id": "singseq-quant",
+      "name": "天枢量化 · QuantStudio v3.0",
+      "category": "engineering",
+      "pillar": "core-venture",
+      "team_scope": "team",
+      "featured": true,
+      "role": "联合创始人 / 团队核心（奇点序列）",
+      "period": "2026 至今",
+      "one_liner": "Local-First 三层解耦机构级量化投研与多通道实盘底座：策略源码与凭据不出本机，原生集成 49+ Agent MCP 工具。",
+      "highlights": [
+        "Electron 44 + React 19 15 面板工作台；Python 3.12 + DuckDB + Polars + HiGHS + Qlib + Nautilus 双引擎",
+        "Rust Iroh QUIC + AEAD 分级 P2P 分发；6,400 零前视因子库 + Barra CNE6 + Clean-Room 四门审计",
+        "iQuant 共享内存环形队列协议逆向（0.07ms p50）与开源科研套件 v0.4.0"
+      ],
+      "metrics": [
+        {
+          "label": "平台版本",
+          "value": "v3.0.0"
+        },
+        {
+          "label": "零前视因子",
+          "value": "6,400"
+        },
+        {
+          "label": "Agent 工具",
+          "value": "49+ MCP"
+        },
+        {
+          "label": "协议逆向延迟",
+          "value": "0.07 ms"
+        }
+      ],
+      "stack": [
+        "Python 3.12",
+        "Electron 44",
+        "React 19",
+        "Rust/Nautilus",
+        "Iroh QUIC",
+        "DuckDB/Polars",
+        "LightGBM",
+        "Qlib",
+        "Ed25519"
+      ],
+      "tags": [
+        "核心创业",
+        "量化",
+        "回测",
+        "MCP",
+        "风控",
+        "P2P",
+        "全栈"
+      ],
+      "links": [
+        {
+          "label": "线上门户",
+          "url": "https://quant.singseq.com"
+        },
+        {
+          "label": "Ed25519 验签",
+          "url": "https://quant.singseq.com/verify"
+        },
+        {
+          "label": "开源研究套件",
+          "url": "https://github.com/weihaoyang/singseq-quant-research"
+        },
+        {
+          "label": "iQuant 协议逆向",
+          "url": "https://github.com/weihaoyang/iquant-miniqmt-public"
+        }
+      ],
+      "detail": {
+        "summary": "从开源研究套件发展到机构级 Local-First 三层解耦量化投研与实盘平台（QuantStudio v3.0.0 + Alpha Research），确保因子表达式、模型权重与券商实盘凭据 100% 留在本机，同时提供标准数据湖、P2P 分发与密码学零上传验签。",
+        "role_note": "团队协同成果（奇点序列 · 天枢量化团队）：魏浩阳主导核心量化引擎、因子研究与实盘实验，杨福康参与平台研发、产品化推进与多机部署运维。",
+        "architecture": [
+          "三层物理隔离：Layer 1 公开引擎（零公式泄露单测守护）→ Layer 2 插件系统 v2（券商/数据源/衍生品/GPU 算力五类 Hook）→ Layer 3 私有研究与 .qspkg 安全封包（AST 扫描 + Ed25519 验签）。",
+          "数据与研究链路：Rust iroh-sync QUIC P2P + AEAD 加密分片、ts_available <= ts_event 反向 ASOF 对齐、Barra CNE6 正交归因（identity_gap = 0.0）与 Qlib + Nautilus 双引擎事件回放。",
+          "实盘与智能体：qs arb SQLite WAL 幂等引擎 + 8 门放行预检 + BLAKE3 防篡改风控审计链；Stdio/HTTP MCP（49+ Tools）与飞书双向交互机器人打通盘后全链路。"
+        ],
+        "challenges": [
+          "杜绝回测美化与前视偏差：强制执行 3 历史截断零前视校验（max_diff = 0.0）与 Clean-Room 打包版 DSR / CSCV PBO / OOS / 相关性四门审计，CSI 1000 V3 旗舰策略实测 N_SR = 1.4050、DSR = 0.9802、PBO = 0.0000。",
+          "打通国内券商终端下单瓶颈：逆向国信 iQuant 共享内存环形队列 up_queue_xtquant（131,072 槽位），实现外部进程无桥接直连调用，查询热路径低至 0.07 ms（p50）。"
+        ],
+        "outcomes": [
+          "已沉淀 QuantStudio v3.0.0、私有投研仓 Alpha Research（22 份 Ed25519 回执）、开源研究套件 v0.4.0（含 jq2quant AST 编译器）与 iQuant 协议逆向四大成果。",
+          "云端门户 quant.singseq.com 与本地零上传验签页 /verify 稳定运行。"
+        ]
+      }
+    },
+    {
+      "id": "guanxiang-vocal",
+      "name": "观象 · 发声科学与医疗声学 AI",
+      "category": "research",
+      "pillar": "core-venture",
+      "team_scope": "team",
+      "featured": true,
+      "role": "核心团队成员（奇点序列 · 观象团队）",
+      "period": "2026 至今",
+      "one_liner": "实时因果发声动作反推（PINNs/GRU）、上气道参考合成（Sequence SaaS）与医院内网纯本地嗓音筛查工作站。",
+      "highlights": [
+        "StreamingInverse：40 ms 因果声学窗口 / 10 ms 步进，实时反推 28 维 VTL 发声动作参数（19 声道 + 9 声源）",
+        "Sequence SaaS：中英文/乐谱 → 确定性 G2P 与 VTL GesturalScore → 50 Hz / 16D 上气道参考轨迹",
+        "声诊助手医院端（Electron + 本地推理）与声学阈值迁移 LOCO 开源审计"
+      ],
+      "metrics": [
+        {
+          "label": "因果窗口",
+          "value": "40 ms"
+        },
+        {
+          "label": "动作维度",
+          "value": "28 维"
+        },
+        {
+          "label": "参考序列",
+          "value": "50Hz / 16D"
+        },
+        {
+          "label": "核心子系统",
+          "value": "6 套"
+        }
+      ],
+      "stack": [
+        "PyTorch",
+        "PINNs",
+        "GRU",
+        "VocalTractLab (C++)",
+        "CUDA",
+        "Electron",
+        "TypeScript",
+        "Semi Design"
+      ],
+      "tags": [
+        "核心创业",
+        "发声科学",
+        "医疗 AI",
+        "物理建模",
+        "时序模型",
+        "开源审计"
+      ],
+      "links": [
+        {
+          "label": "阈值迁移开源审计",
+          "url": "https://github.com/weihaoyang/voice-threshold-transport-audit"
+        }
+      ],
+      "detail": {
+        "summary": "围绕发声物理与临床嗓音康复打造的垂直智能平台矩阵，把不可见的上气道发声运动变成实时可反推、可合成为参考轨迹、可在医院内网闭环筛查的可验证工程系统。",
+        "role_note": "团队协同成果（奇点序列 · 观象团队）：由魏浩阳等联合推进底层物理建模与反推研究，杨福康参与工程谱系梳理、产品化协同与线上部署运维。",
+        "architecture": [
+          "观象产品工作站：固定 Lab / Coach / Clinic / Sequence / Analysis / System 六大工作区，统一反推入口仅接受 PINNs 与 Physical 且严格 fail-closed。",
+          "实时逆推理与物理参考合成：StreamingInverse（40ms 窗口 / 10ms 步进，observation-v2 抗噪隔离隐状态）+ Sequence SaaS（G2P/MusicXML 对齐 → VTL 5ms 原生状态 → 50Hz/16D 参考轨迹）。",
+          "院内筛查与声带仿真：声诊助手桌面端（Electron + 本机 127.0.0.1:8099 分析服务，数据不出医院）+ 声带流固耦合（FEM v2 研究原型）+ 跨语料 LOCO 阈值迁移开源审计。"
+        ],
+        "challenges": [
+          "低延迟因果流式稳定性：拒绝噪声帧污染有状态 GRU 隐状态，并在 40ms 因果窗口下输出动作点估计与误差区间。",
+          "严格学术与工程边界诚实：明确区分固定 VTL speaker 参数空间与患者个体解剖测量，明确 Sequence 仅输出 reference 而不输出硬件控制命令。"
+        ],
+        "outcomes": [
+          "形成产品工作站、Sequence SaaS、医院筛查桌面端（含公开发布仓）、实时 PINNs 逆推理、FEM v2 研究运行时与阈值迁移开源审计 6 套协同体系。"
+        ]
+      }
+    },
+    {
+      "id": "cvpr2027",
+      "name": "CVPR 2027 · 三篇一作在投",
+      "category": "research",
+      "pillar": "research",
+      "team_scope": "personal",
+      "featured": true,
+      "role": "第一作者",
+      "period": "2026",
+      "one_liner": "GUI 多查询视觉绑定、VACE 视频编辑支撑预测、多模态前缀复用安全——三篇独立一作工作。",
+      "highlights": [
+        "GUI：四条件干预协议，120 页密封测试，合法共指配对准确率 21.67% → 71.67%",
+        "VACE：预测式编辑支撑，旁观者跟踪误差 199.4px → 1.04px，支撑外 Pres@10 0.003 → 0.984",
+        "BranchSafe：80/80 精确 token 对齐，fanout=8 时 3B 省 65.2%、7B 省 70.8%"
+      ],
+      "metrics": [
+        {
+          "label": "在投论文",
+          "value": "3 篇"
+        },
+        {
+          "label": "配对准确率",
+          "value": "71.67%"
+        },
+        {
+          "label": "旁观者误差",
+          "value": "1.04px"
+        },
+        {
+          "label": "分支隔离",
+          "value": "80/80"
+        }
+      ],
+      "stack": [
+        "PyTorch",
+        "多模态 LLM",
+        "Qwen2.5-VL",
+        "视频编辑",
+        "KV Cache",
+        "评测协议"
+      ],
+      "tags": [
+        "个人科研",
+        "多模态",
+        "视觉语言模型",
+        "推理加速",
+        "评测设计",
+        "论文"
+      ],
+      "links": [],
+      "detail": {
+        "summary": "聚焦多模态大模型在 GUI 细粒度定位、可控视频编辑与推理侧 KV 前缀安全复用三个关键瓶颈的三篇第一作者研究工作（当前状态均为在投 / 投稿准备）。",
+        "role_note": "个人第一作者工作，全部论文稿、补充材料、LaTeX 源码与实验图表已完整归档。",
+        "architecture": [
+          "GUI 多查询视觉绑定（Query-Local Training）：设计四条件干预评测协议，在 120 页密封测试集上验证多查询共指消歧与删除查询拒答能力。",
+          "VACE 因果视频编辑（Support Is Not Event Creation）：显式建模编辑支撑范围与真实事件生成的区别，避免编辑扩散误伤旁观者区域。",
+          "BranchSafe-VSC 多模态前缀复用：构建不可变多模态 capsule 机制，保证多分支并行推理时的状态合法性与严格分支隔离。"
+        ],
+        "challenges": [
+          "干预下的伪相关性排查：GUI 删除目标查询后传统模型仍盲目输出框，经 Query-Local 训练将拒答率从 0% 提升至 43.33%，配对准确率从 21.67% 升至 71.67%。",
+          "前缀复用的隐状态串扰：实现 80/80 精确 token 对齐，并在 fanout=8 场景下于 3B / 7B 模型分别节省 65.2% 与 70.8% 端到端开销。"
+        ],
+        "outcomes": [
+          "3 篇一作稿件及补充材料已完成归档，形成可复现评测协议与基线对比数据。"
+        ]
+      }
+    },
     {
       "id": "hbdc-dance-assistant",
       "name": "HBDC 舞会助手",
       "category": "engineering",
+      "pillar": "personal-flagship",
+      "team_scope": "personal",
       "featured": true,
       "role": "主导开发",
       "period": "2026-07 至今",
@@ -49,6 +378,7 @@ window.PORTFOLIO_DATA = {
         "Docker"
       ],
       "tags": [
+        "个人主导",
         "全栈",
         "后端",
         "小程序",
@@ -60,59 +390,30 @@ window.PORTFOLIO_DATA = {
           "label": "线上系统",
           "url": "https://hbdcdance.cn"
         }
-      ]
-    },
-    {
-      "id": "cvpr2027",
-      "name": "CVPR 2027 · 三篇一作在投",
-      "category": "research",
-      "featured": true,
-      "role": "第一作者",
-      "period": "2026",
-      "one_liner": "GUI 多查询视觉绑定、VACE 视频编辑支撑预测、多模态前缀复用安全——三篇独立工作。",
-      "highlights": [
-        "GUI：四条件干预协议，120 页密封测试，合法共指配对准确率 21.67% → 71.67%",
-        "VACE：预测式编辑支撑，旁观者跟踪误差 199.4px → 1.04px，支撑外 Pres@10 0.003 → 0.984",
-        "BranchSafe：80/80 精确 token 对齐，fanout=8 时 3B 省 65.2%、7B 省 70.8%"
       ],
-      "metrics": [
-        {
-          "label": "在投论文",
-          "value": "3 篇"
-        },
-        {
-          "label": "配对准确率",
-          "value": "71.67%"
-        },
-        {
-          "label": "旁观者误差",
-          "value": "1.04px"
-        },
-        {
-          "label": "分支隔离",
-          "value": "80/80"
-        }
-      ],
-      "stack": [
-        "PyTorch",
-        "多模态 LLM",
-        "Qwen2.5-VL",
-        "视频编辑",
-        "评测协议"
-      ],
-      "tags": [
-        "科研",
-        "多模态",
-        "视觉语言模型",
-        "评测设计",
-        "论文"
-      ],
-      "links": []
+      "detail": {
+        "summary": "从零主导架构并上线生产的协会级多端运营系统，以单一 TypeScript Monorepo 共享领域契约，承载舞会报名、候补递补、换班签到、内容协作与外部排曲系统联动。",
+        "role_note": "个人主导开发，286 次提交中本人提交 168 次，已部署至线上域名 hbdcdance.cn 稳定服务真实用户。",
+        "architecture": [
+          "packages/contracts 统一前后端与微信小程序 DTO 契约，名额校验、候补自动递补、换班与权限控制全部收口在后端状态机。",
+          "内置协作攻略 CMS：编辑锁、历史版本并排 Diff 与一键回滚、定时发布、全文检索、媒体库及运维 CLI v2。",
+          "开放 OpenAPI 契约与 Webhook 联调 SongList 排曲系统，打通扫码登录、舞会快照与报名签到状态。"
+        ],
+        "challenges": [
+          "高频并发抢位与候补一致性：通过 SQLite 事务边界与 58 个可回滚迁移保障名额不超发、候补递补可审计。",
+          "多端迭代不漂移：沉淀 36 个测试文件、78 篇架构/ADR 文档及生产状态校验脚本，支撑灰度和秒级回退。"
+        ],
+        "outcomes": [
+          "累计交付 32,022 行 TypeScript，线上稳定服务真实协会舞会活动与小程序日常运营。"
+        ]
+      }
     },
     {
       "id": "grad-exam-ra",
       "name": "研究生自命题试卷审核系统 RA",
       "category": "engineering",
+      "pillar": "personal-flagship",
+      "team_scope": "personal",
       "featured": true,
       "role": "主导开发",
       "period": "2026-10 至今",
@@ -144,75 +445,45 @@ window.PORTFOLIO_DATA = {
         "Poppler"
       ],
       "tags": [
+        "个人主导",
         "AI 应用",
         "Agent",
         "本地部署",
         "教育",
         "测试工程"
       ],
-      "links": []
-    },
-    {
-      "id": "singseq-quant",
-      "name": "奇点量化平台",
-      "category": "engineering",
-      "featured": false,
-      "role": "负责人（创业团队）",
-      "period": "2026",
-      "one_liner": "本地优先的 A 股全栈量化研究平台：因子研究、事件驱动回测、组合风控与研究报告。",
-      "highlights": [
-        "Nautilus Trader 事件驱动回测 + A 股日频摩擦引擎，策略与数据全部在本地沙箱",
-        "Alphalens-Reloaded 因子评价、PyPortfolioOpt 资产配置、LightGBM 时序切分训练",
-        "Electron + React 桌面端，CLI/MCP 开放给 Agent 接入"
-      ],
-      "metrics": [
-        {
-          "label": "代码规模",
-          "value": "2.7 GB"
-        },
-        {
-          "label": "回测引擎",
-          "value": "Nautilus"
-        },
-        {
-          "label": "下游任务",
-          "value": "6 类"
-        }
-      ],
-      "stack": [
-        "Python",
-        "Rust/Nautilus",
-        "Electron",
-        "React",
-        "LightGBM",
-        "Qlib"
-      ],
-      "tags": [
-        "量化",
-        "回测",
-        "全栈",
-        "数据工程",
-        "Agent 工具"
-      ],
-      "links": [
-        {
-          "label": "线上入口",
-          "url": "https://quant.singseq.com"
-        }
-      ]
+      "links": [],
+      "detail": {
+        "summary": "满足涉密/半涉密内网环境的本地桌面端试卷审核与独立试做系统，将确定性格式规则与内网多模态大模型推理融合，杜绝答案泄露并保证每条风险提示可追溯至原文页码与题号。",
+        "role_note": "个人主导开发，维护完整测试与冻结 EXE 打包验收流程，当前迭代至 v1.1.6。",
+        "architecture": [
+          "双通道隔离设计：正式格式/答案一致性审核通道与独立试做通道完全解耦，避免参考答案污染模型试做判断。",
+          "版面结构解析：支持 DOCX/PDF 批量导入、Poppler 渲染切片、跨页续题自动绑定与选择题答题卡/答案表双向核验。",
+          "单一 PyInstaller EXE + 本地浏览器工作台，零公网依赖即可输出 HTML / XLSX / Markdown / JSON 四种审计报告。"
+        ],
+        "challenges": [
+          "跨页公式、图表与续题断裂：通过版面几何规则与题干锚点绑定解决跨页题上下文丢失问题。",
+          "内网模型调用稳定性：记录每道题目的调用耗费、重试状态与原文截图证据，实现一键复核与冻结包冒烟验证。"
+        ],
+        "outcomes": [
+          "累计通过 339 项本地自动化测试，通过冻结 EXE 冒烟与分发 ZIP 完整性校验。"
+        ]
+      }
     },
     {
       "id": "medical-papers",
       "name": "BDIMed 2026 / BIBM 2026",
       "category": "research",
+      "pillar": "research",
+      "team_scope": "personal",
       "featured": false,
       "role": "第一作者",
       "period": "2026",
       "one_liner": "皮肤病局部证据识别与可审计 PDAI 评分：前者做识别，后者做从证据到分数的可信链路。",
       "highlights": [
-        "BDIMed：融合皮肤病基础模型、SAM 区域约束和 Patch 级分类头，七类证据准确率 93.12%",
+        "BDIMed：融合皮肤病基础模型、SAM 区域约束和 Patch 级分类头，647 张标注图像分类准确率 93.12%",
         "BIBM：Evidence-to-Score Agent + PDAI Score Contract + RuleGuard，算术违规 21/31 → 0/31",
-        "BIBM：对三医生共识评分 MAE 0.68，Pearson 0.989"
+        "BIBM：对三医生共识评分 MAE 0.68，Pearson 0.989；93 例队列 ICC(A,1) = 0.921"
       ],
       "metrics": [
         {
@@ -233,31 +504,38 @@ window.PORTFOLIO_DATA = {
         "SAM",
         "Qwen3-VL",
         "Medical VLM",
-        "Agent"
+        "Agent",
+        "RuleGuard"
       ],
       "tags": [
-        "科研",
+        "个人科研",
         "医疗 AI",
         "多模态",
         "可审计",
         "论文"
       ],
       "links": [],
-      "resources": [
-        {
-          "path": "papers/bibm2026/README.md",
-          "label": "BIBM 2026 paper and source"
-        },
-        {
-          "path": "papers/bdimed2026/README.md",
-          "label": "BDIMed 2026 paper and source"
-        }
-      ]
+      "detail": {
+        "summary": "针对天疱疮（Pemphigus）PDAI 临床评分的系列可信医学 AI 研究：先解决皮肤病局部病灶证据的精准定位与分类，再通过确定性契约 Agent 消除大模型临床打分的算术与规则幻觉。",
+        "role_note": "第一作者研究工作；论文稿、LaTeX/Word 源稿及出版级图表已归档，正式录用/发表状态以会议官方通知为准。",
+        "architecture": [
+          "BDIMed 2026：结合皮肤病学基础模型、SAM 解剖区域约束与局部 Patch 分类头，输出空间可解释的七类病灶证据。",
+          "BIBM 2026：构建 Evidence-to-Score Agent，引入 PDAI Score Contract 与确定性 RuleGuard 校验层约束分项与总分逻辑。"
+        ],
+        "challenges": [
+          "消除临床评分幻觉：纯 VLM 存在严重分项加总违规（21/31），通过 RuleGuard 降至 0/31，与三位皮肤科医生共识评分达到 MAE 0.68、Pearson 0.989。"
+        ],
+        "outcomes": [
+          "两篇一作论文稿、源工程与图表完整归档，并支撑「基于深度学习的自身免疫性疱病诊疗系统」专利申报。"
+        ]
+      }
     },
     {
       "id": "iterup",
       "name": "AAAI 2027 · IterUp",
       "category": "research",
+      "pillar": "research",
+      "team_scope": "personal",
       "featured": false,
       "role": "第一作者",
       "period": "2026",
@@ -285,17 +563,211 @@ window.PORTFOLIO_DATA = {
         "Hydra"
       ],
       "tags": [
-        "科研",
+        "个人科研",
         "计算机视觉",
         "特征上采样",
         "可复现实验"
       ],
-      "links": []
+      "links": [],
+      "detail": {
+        "summary": "研究视觉基础模型（DINOv3）特征在任意目标分辨率下的高保真上采样问题，提出不增加额外分阶段参数的渐进式执行框架 IterUp。",
+        "role_note": "第一作者工作，完整基准评测与 Hydra 复现实验工程已归档，正文处于整理阶段。",
+        "architecture": [
+          "将任意倍率上采样分解为尺度路径序列并复用共享上采样算子，天然支持非 2 的幂分辨率输出。",
+          "配套前向/反向显存、吞吐与 FLOPs 自动化基准脚本。"
+        ],
+        "challenges": [
+          "在保持参数量恒定的前提下对比直接预测、朴素迭代与均衡尺度路径的误差累积控制。"
+        ],
+        "outcomes": [
+          "完成深度估计、表面法线、语义分割等 6 类下游任务的完整可复现实验代码。"
+        ]
+      }
+    },
+    {
+      "id": "shengtian-banzi",
+      "name": "胜天半子（STBZ）",
+      "category": "engineering",
+      "pillar": "ecosystem",
+      "team_scope": "team",
+      "featured": false,
+      "role": "团队产品（奇点序列创业团队）",
+      "period": "2026",
+      "one_liner": "现实决策推演产品：盘清事实、资源、约束与时间窗口，把策略拆成可验证行动并在执行后复盘。",
+      "highlights": [
+        "严格定义产品边界：战局、事实、资源、策略、行动、风险断路器与复盘闭环",
+        "预构建「上帝之眼」态势视图，自动探测多档地图瓦片源并做无头浏览器端到端回归",
+        "与排盘仓库物理隔离，直连 SingSeq Platform 统一账户、订阅与 AI 结算"
+      ],
+      "metrics": [
+        {
+          "label": "产品定位",
+          "value": "决策推演"
+        },
+        {
+          "label": "端到端守护",
+          "value": "E2E 回归"
+        }
+      ],
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "SingSeq SDK",
+        "Headless E2E"
+      ],
+      "tags": [
+        "生态产品",
+        "决策推演",
+        "Next.js",
+        "全栈"
+      ],
+      "links": [],
+      "detail": {
+        "summary": "奇点序列面向复杂商业与战略推演的独立 SaaS 产品，聚焦事实盘点、约束建模、风险断路器与行动复盘，拒绝将 AI 输出或术数包装成现实保证。",
+        "role_note": "奇点序列创业团队产品，杨福康参与产品边界梳理、统一账户体系接入与部署运维。",
+        "architecture": [
+          "Next.js 全栈工程与严格产品宪法（PRODUCT_BOUNDARY.md），与知几排盘保持独立仓库与独立服务。",
+          "上帝之眼（/gods-eye-view）内置 predev 瓦片源可达性探测与浏览器侧自动切源兜底。"
+        ],
+        "challenges": [
+          "防范「单测全绿但浏览器底图失效」事故，建立无头浏览器端到端回归闸门。"
+        ],
+        "outcomes": [
+          "完成 Next.js 新版重构与 SingSeq Platform 统一身份/计量计费集成。"
+        ]
+      }
+    },
+    {
+      "id": "qimen-llm-chart",
+      "name": "知几排盘（QMDJ）开源引擎矩阵",
+      "category": "engineering",
+      "pillar": "ecosystem",
+      "team_scope": "team",
+      "featured": false,
+      "role": "团队开源项目（奇点序列创业团队）",
+      "period": "2026",
+      "one_liner": "把传统排盘规则、古籍异文对照和 Vitest 可复算测试放在同一个开源工作台（qmdj.singseq.com）。",
+      "highlights": [
+        "覆盖奇门、八字、紫微、太乙、大六壬、七政等体系，盘面支持结构化 JSON 导出",
+        "拆分为 22 个独立 TypeScript *-core 开源引擎 + 2 个底层历法/排盘修补库",
+        "记录原书版本与异文分歧（如奇门六仪击刑两法、七政牛宿距星 10′ 差异）并落入单元测试"
+      ],
+      "metrics": [
+        {
+          "label": "开源引擎",
+          "value": "25 仓库"
+        },
+        {
+          "label": "测试护栏",
+          "value": "Vitest"
+        }
+      ],
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Vitest",
+        "PostgreSQL"
+      ],
+      "tags": [
+        "生态产品",
+        "开源矩阵",
+        "TypeScript",
+        "规则引擎",
+        "测试工程"
+      ],
+      "links": [
+        {
+          "label": "在线体验",
+          "url": "https://qmdj.singseq.com/paipan"
+        },
+        {
+          "label": "开源主仓",
+          "url": "https://github.com/weihaoyang/qimen-llm-chart"
+        }
+      ],
+      "detail": {
+        "summary": "以现代软件工程与文献校勘标准重构古典数术排盘规则，每条规则均可溯源至古籍版本、书目页码与可复算测试用例。",
+        "role_note": "奇点序列团队开源项目矩阵，杨福康参与产品谱系对账与线上运维支撑。",
+        "architecture": [
+          "主工作台 qimen-llm-chart 与 bazi-core、qimen-core、taiyi-core、ziwei-core、daliuren-core、qizheng-core 等 22 个核心包解耦。",
+          "配套 lunar-patched 与 3meta-patched 开源修补包，修正交节时刻与起局边界。"
+        ],
+        "challenges": [
+          "将古籍版本分歧显式结构化，避免不同流派规则混算却不提示。"
+        ],
+        "outcomes": [
+          "完整开源 25 个仓库并发布在线体验版 https://qmdj.singseq.com/paipan。"
+        ]
+      }
+    },
+    {
+      "id": "singseq-platform",
+      "name": "奇点序列中台与云原生运维",
+      "category": "ops",
+      "pillar": "ecosystem",
+      "team_scope": "team",
+      "featured": false,
+      "role": "负责人 / 联合团队运维",
+      "period": "2026",
+      "one_liner": "33 个项目的谱系治理、统一身份计费中台（Casdoor + Kill Bill）与单节点 k3s/ArgoCD GitOps 底座。",
+      "highlights": [
+        "统一平台：Next.js + 唯一 @singseq/platform-sdk + Casdoor 身份 + Kill Bill 账务/支付宝收银台",
+        "基础设施：单节点 k3s + Argo CD app-of-apps + Traefik + Headscale 内网算力桥",
+        "把 33 个项目精准拆分为公网产品、研究原型、桌面工具与工程组件，隔离故障域"
+      ],
+      "metrics": [
+        {
+          "label": "统筹项目",
+          "value": "33 个"
+        },
+        {
+          "label": "平台后端提交",
+          "value": "516"
+        },
+        {
+          "label": "公网产品",
+          "value": "10 个"
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "Casdoor",
+        "Kill Bill",
+        "k3s",
+        "Argo CD",
+        "Traefik",
+        "Headscale",
+        "Ansible"
+      ],
+      "tags": [
+        "平台中台",
+        "运维",
+        "架构",
+        "GitOps",
+        "云原生"
+      ],
+      "links": [],
+      "detail": {
+        "summary": "支撑奇点序列多条业务线协同运转的公共底座与运维治理体系，解决多产品统一账号计费、多机异构网络路由与 GitOps 可回滚上线问题。",
+        "role_note": "负责 33 个项目的产品谱系梳理、线上入口对账与部署运维文档维护。",
+        "architecture": [
+          "账户与计费边界分离：官网仅展示与代理登录，Platform 前端锁定 @singseq/platform-sdk 同源代理 /api/v1，后端集成 Casdoor + Kill Bill + Kaui。",
+          "GitOps 唯一上线入口（ship.py + products.json）：统一管理 Argo CD Application 与工作负载清单，算力节点通过 Headscale 内网安全接入。"
+        ],
+        "challenges": [
+          "跨业务共用算力机器与 Tailscale/NetBird 网段冲突排查，建立清晰配额与故障域边界。"
+        ],
+        "outcomes": [
+          "保障 10 个公网入口与多个后台服务稳定运行及加密异地备份恢复能力。"
+        ]
+      }
     },
     {
       "id": "songlist-gen2",
       "name": "SongList 舞曲排曲系统",
       "category": "engineering",
+      "pillar": "engineering",
+      "team_scope": "personal",
       "featured": false,
       "role": "参与 / 分支维护",
       "period": "2026-10 至今",
@@ -324,109 +796,31 @@ window.PORTFOLIO_DATA = {
         "服务端",
         "跨系统集成"
       ],
-      "links": []
-    },
-    {
-      "id": "ominiflow",
-      "name": "OminiFlow",
-      "category": "engineering",
-      "featured": true,
-      "role": "联合创始人 & 技术负责人",
-      "period": "2026",
-      "one_liner": "面向生鲜与团餐供应链的生产级 AI Agent 交易系统：ERPNext 单事实源 + 单 Agent + 受控能力网关。",
-      "highlights": [
-        "主导交付 13.5 万行自研代码，83 项受控能力、366 个服务端接口、198 个边界测试",
-        "SHA-256 预览指纹 + 乐观锁 + savepoint + 持久回执，并发零重复建单；Decimal 内核禁止成本补零",
-        "视觉直连替代 OCR 并做 untrusted 隔离；13.8 秒构建、27.23 秒零中断发布"
-      ],
-      "metrics": [
-        {
-          "label": "自研代码",
-          "value": "13.5 万行"
-        },
-        {
-          "label": "Git 提交",
-          "value": "2,610"
-        },
-        {
-          "label": "受控能力",
-          "value": "83 项"
-        },
-        {
-          "label": "零中断发布",
-          "value": "27.23s"
-        }
-      ],
-      "stack": [
-        "ERPNext/Frappe",
-        "Python",
-        "MariaDB",
-        "Redis",
-        "k3d/K8s",
-        "Capacitor 8",
-        "BuildKit"
-      ],
-      "tags": [
-        "Agent",
-        "企业软件",
-        "ERP",
-        "供应链",
-        "云原生",
-        "生产运维"
-      ],
-      "links": [
-        {
-          "label": "线上入口",
-          "url": "https://www.axiomoa.com"
-        }
-      ]
-    },
-    {
-      "id": "singseq-platform",
-      "name": "奇点序列项目集与运维",
-      "category": "ops",
-      "featured": false,
-      "role": "负责人（创业团队）",
-      "period": "2026",
-      "one_liner": "33 个项目的谱系梳理、线上对账与部署运维，覆盖发声科学、量化、文化计算三条业务线。",
-      "highlights": [
-        "把 33 个项目拆成 10 个公网产品、研究原型、桌面工具和工程组件四类",
-        "梳理 VPS、GPU 机、Windows/QMT、香港入口四台机器的职责与两条网络桥",
-        "区隔跨业务租户与故障域，维护多机多网部署文档"
-      ],
-      "metrics": [
-        {
-          "label": "项目",
-          "value": "33 个"
-        },
-        {
-          "label": "公网产品",
-          "value": "10 个"
-        }
-      ],
-      "stack": [
-        "Traefik",
-        "k3s/Tailscale",
-        "Argo CD",
-        "Casdoor",
-        "Halo"
-      ],
-      "tags": [
-        "运维",
-        "架构",
-        "技术管理",
-        "文档"
-      ],
-      "links": []
+      "links": [],
+      "detail": {
+        "summary": "交谊舞会的专业排曲与现场控台系统，本人主要负责对接分支维护及与 HBDC 舞会助手的跨系统联调。",
+        "role_note": "上游 902 次提交中本人贡献 8 次，如实标注「参与 / 分支维护」。",
+        "architecture": [
+          "桌面端本地处理音频，服务端承载多用户曲库、查重与审核，并通过 OpenAPI 与 HBDC 扫码登录/快照互通。"
+        ],
+        "challenges": [
+          "多端认证状态同步与舞会场次排曲快照一致性对接。"
+        ],
+        "outcomes": [
+          "支撑服务端 v1.2.16 与 HBDC 生产舞会现场平滑联动。"
+        ]
+      }
     },
     {
       "id": "singing-tutor",
       "name": "视唱达人",
       "category": "engineering",
+      "pillar": "engineering",
+      "team_scope": "personal",
       "featured": false,
       "role": "主导开发",
       "period": "2024-06 至 2024-10",
-      "one_liner": "多端上线的在线视唱评测系统，微信小程序、H5、iOS，学生练视唱、教师用课堂模式。",
+      "one_liner": "多端上线的在线视唱评测系统（微信小程序 / H5 / iOS），学生练视唱、教师用课堂模式。",
       "highlights": [
         "Spring + MySQL + Redis + gRPC + Nginx 负载均衡 + Docker Compose 多模型实例",
         "算法端基于异步 I/O 提高 CPU 利用率，模型容器化部署",
@@ -451,34 +845,102 @@ window.PORTFOLIO_DATA = {
         "Python"
       ],
       "tags": [
+        "个人主导",
         "后端",
         "高并发",
         "多端",
         "深度学习部署"
       ],
-      "links": []
-    }
-  ],
-  "heroStats": [
-    {
-      "label": "一作论文（含在投）",
-      "value": "5",
-      "unit": "篇"
+      "links": [],
+      "detail": {
+        "summary": "早年主导开发并长期稳定运营的多端在线视唱练耳评分系统，打通 Java 业务后端与 Python 音频模型推理服务。",
+        "role_note": "个人主导开发，系统已服务超过 4 万名用户并累计完成 115 万次视唱评测。",
+        "architecture": [
+          "Java/Spring 业务网关 + MySQL/Redis 状态存储，经 gRPC 调用容器化 Python 异步 I/O 音高与节奏评分模型。"
+        ],
+        "challenges": [
+          "高并发课堂场景下的多模型实例负载均衡与音频预处理异步吞吐优化。"
+        ],
+        "outcomes": [
+          "上线微信小程序、H5 与 iOS 多端，累计 115 万次打分且持续稳定运营。"
+        ]
+      }
     },
     {
-      "label": "生产系统",
-      "value": "6",
-      "unit": "套"
-    },
-    {
-      "label": "视唱打分",
-      "value": "115",
-      "unit": "万次"
-    },
-    {
-      "label": "自研代码",
-      "value": "13.5",
-      "unit": "万行"
+      "id": "frontier-infra-lab",
+      "name": "底层算子、SDR 与垂类工具实验室",
+      "category": "engineering",
+      "pillar": "ecosystem",
+      "team_scope": "team",
+      "featured": false,
+      "role": "团队技术储备（奇点序列实验室）",
+      "period": "2026",
+      "one_liner": "AMD MI210 长上下文推理算子、全功能本地 SDR 工作台、招投标 MCP、生信 GATK 流水线与量子基准。",
+      "highlights": [
+        "MI210：HIP/Triton 长上下文推测解码算子集成 SGLang + ROCm 7.2 llama.cpp/MTP 基准",
+        "RF Forge：纯本地 Electron 全功能 SDR 硬件闭环工作台；BidRadar：招投标 CLI + MCP",
+        "Onco-OV v2（GATK 4.5 + OptiType + Celery）与 20-Spin 量子变分基准（误差 < 6e-14 Eh）"
+      ],
+      "metrics": [
+        {
+          "label": "开源项目",
+          "value": "6 项"
+        },
+        {
+          "label": "硬件闭环",
+          "value": "MI210 / SDR"
+        }
+      ],
+      "stack": [
+        "HIP/Triton",
+        "ROCm",
+        "SGLang",
+        "Python",
+        "Electron",
+        "MCP",
+        "GATK/Celery",
+        "SciPy"
+      ],
+      "tags": [
+        "GPU 算子",
+        "MCP",
+        "SDR",
+        "生信",
+        "开源",
+        "工程效率"
+      ],
+      "links": [
+        {
+          "label": "MI210 LongCtx",
+          "url": "https://github.com/weihaoyang/mi210-longctx"
+        },
+        {
+          "label": "RF Forge SDR",
+          "url": "https://github.com/weihaoyang/rf-forge"
+        },
+        {
+          "label": "BidRadar MCP",
+          "url": "https://github.com/weihaoyang/BidRadar"
+        },
+        {
+          "label": "QAT 量子基准",
+          "url": "https://github.com/weihaoyang/qat-twisted-j1j2-benchmark"
+        }
+      ],
+      "detail": {
+        "summary": "奇点序列团队围绕 GPU 推理加速、软件无线电硬件闭环、招投标数据 Agent、个性化溶瘤病毒生信设计、量子多体基准与 Codex 工程工作流沉淀的高含金量工具集。",
+        "role_note": "团队技术储备仓库（魏浩阳主导底层实现与开源发布，杨福康协同工程体系与场景应用整理），可按目标岗位方向灵活选用。",
+        "architecture": [
+          "算力与底层：mi210-longctx（HIP/Triton 推测解码核）+ mi210-qwen-deploy（ROCm 7.2 单卡部署）+ qat-twisted-j1j2-benchmark（20-spin 阻挫海森堡变分基准）。",
+          "工具与垂类 SaaS：rf-forge（纯本地 Electron SDR 控制台）、BidRadar（SQLite + CLI + MCP 招采监控）、个性化溶瘤病毒设计 v2（GATK 4.5 Mutect2 + OptiType + Celery 异步队列）及 project-operating-system。"
+        ],
+        "challenges": [
+          "全部追求真实硬件闭环、可复现基准与低耦合可插拔工程边界。"
+        ],
+        "outcomes": [
+          "5 个核心底层/工具项目已全面开源，覆盖 AI 算子、无线电、招采 MCP 与科学计算基准。"
+        ]
+      }
     }
   ],
   "publications": [
@@ -540,46 +1002,46 @@ window.PORTFOLIO_DATA = {
   ],
   "skills": [
     {
-      "group": "工程",
+      "group": "Agent 与大模型应用",
       "items": [
-        "Java / Spring",
-        "并发编程",
-        "MySQL",
-        "Redis",
-        "RabbitMQ",
-        "ElasticSearch",
-        "Dubbo / Nacos",
-        "Docker / Nginx / K8s"
+        "MCP 工具与网关架构",
+        "LangGraph / 多智能体编排",
+        "防幻觉确定性校验（Decimal / RuleGuard）",
+        "多模态视觉直连与防注入",
+        "记忆截断/压缩策略",
+        "DeepSeek / Qwen2.5-VL"
       ]
     },
     {
-      "group": "AI",
+      "group": "后端、量化与工程",
       "items": [
-        "PyTorch",
-        "深度学习训练与部署",
-        "大模型应用",
-        "Agent / LangGraph",
-        "MCP",
-        "多模态评测"
+        "Python / DuckDB / Polars",
+        "Java / Spring Boot",
+        "MySQL / MariaDB / Redis",
+        "RabbitMQ / ElasticSearch",
+        "Qlib / Nautilus / Barra CNE6",
+        "HIP / ROCm / SGLang"
       ]
     },
     {
-      "group": "全栈",
+      "group": "全栈与云原生运维",
       "items": [
         "TypeScript / Node.js",
-        "React",
-        "微信小程序",
-        "Python",
-        "PostgreSQL / SQLite"
+        "React / Next.js / Electron",
+        "微信小程序 / Capacitor 8",
+        "Kubernetes (k3s / k3d)",
+        "Argo CD / Traefik / BuildKit",
+        "Casdoor / Kill Bill"
       ]
     },
     {
-      "group": "科研",
+      "group": "科研与学术",
       "items": [
         "多模态大模型",
-        "视觉语言模型",
-        "评测协议设计",
-        "论文写作",
+        "视觉语言模型与 KV 前缀复用",
+        "可控视频编辑",
+        "评测协议与因果干预设计",
+        "PyTorch / PINNs",
         "LaTeX"
       ]
     }

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>杨福康 · 作品集</title>
-  <meta name="description" content="杨福康的个人作品集：多模态研究、全栈工程与 Agent 落地。" />
+  <title>杨福康 · 作品集与团队全栈矩阵</title>
+  <meta name="description" content="杨福康作品集：CVPR 2027 一作在投多模态研究、奇点序列核心创业项目（幻流 OminiFlow · 天枢量化 QuantStudio · 观象发声科学）及全栈工程交付。" />
   <meta name="theme-color" content="#f5f3ee" />
-  <meta property="og:title" content="杨福康 · 作品集" />
-  <meta property="og:description" content="多模态研究、全栈工程与 Agent 落地。" />
+  <meta property="og:title" content="杨福康 · 作品集与团队全栈矩阵" />
+  <meta property="og:description" content="多模态研究 · AI Agent 系统 · 量化基础设施 · 全栈工程与云原生运维。" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5d52'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fffdfa' font-family='Georgia,serif'%3EY%3C/text%3E%3C/svg%3E" />
@@ -19,9 +19,9 @@
   <div class="wrap nav">
     <a class="brand" href="#top">杨福康<span>.</span></a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="#work" data-nav="work">项目</a>
+      <a href="#work" data-nav="work">代表作</a>
+      <a href="#catalog" data-nav="catalog">全景库</a>
       <a href="#research" data-nav="research">科研</a>
-      <a href="#engineering" data-nav="engineering">工程</a>
       <a href="#experience" data-nav="experience">经历</a>
       <a href="#contact" data-nav="contact">联系</a>
     </nav>
@@ -32,15 +32,16 @@
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">2027 届春招 · 人工智能与自动化 硕士</div>
+        <div class="eyebrow">2027 届春招 · 华中科技大学 · 人工智能与自动化硕士</div>
         <h1 class="name">杨福康</h1>
-        <p class="hero-role">多模态研究 <em>·</em> 全栈工程 <em>·</em> Agent 落地</p>
+        <p class="hero-role">多模态研究 <em>·</em> AI Agent 架构 <em>·</em> 奇点序列联合创业</p>
         <p class="hero-intro">
-          华中科技大学人工智能与自动化硕士。一作在投 CVPR 2027 三篇，做多模态视觉绑定、视频编辑与推理加速；
-          同时把研究落到生产系统——舞会运营平台、试卷审核助手、量化研究与供应链 Agent。
+          一作在投 CVPR 2027 三篇，主攻多模态视觉绑定、可控视频编辑与前缀复用推理加速；
+          同时作为奇点序列联合创业团队核心，参与推进<strong>幻流 OminiFlow</strong>、<strong>天枢量化 QuantStudio</strong>、<strong>观象发声科学</strong>三大核心引擎，以及 HBDC 舞会助手、本地试卷审核助手 RA 等全栈生产系统落地。
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">查看项目</a>
+          <a class="btn btn-primary" href="#work">查看核心代表作</a>
+          <a class="btn btn-ghost" href="#catalog">浏览 14 项全景库</a>
           <a class="btn btn-ghost" href="assets/resume-2027-spring.pdf" download>下载简历</a>
           <a class="btn btn-ghost" href="mailto:M202373774@hust.edu.cn">邮件联系</a>
         </div>
@@ -56,32 +57,33 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="section-num">01</span>
-        <h2 class="section-title">精选项目</h2>
-        <span class="section-desc">研究、工程与生产系统的代表作</span>
+        <h2 class="section-title">核心代表作</h2>
+        <span class="section-desc">三大创业支柱 · 个人科研与主导工程（点击卡片查看深度详情）</span>
       </div>
       <div class="cards" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="block" id="catalog">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2 class="section-title">全景项目库</h2>
+        <span class="section-desc">个人主导与奇点序列团队矩阵按实证归属清晰标注</span>
+      </div>
+      <div class="filter-tabs reveal" id="catalog-filters" role="tablist" aria-label="项目分类筛选"></div>
+      <div class="rows" id="catalog-list"></div>
     </div>
   </section>
 
   <section class="block" id="research">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="section-num">02</span>
+        <span class="section-num">03</span>
         <h2 class="section-title">科研与论文</h2>
-        <span class="section-desc">一作 5 篇，三篇 CVPR 2027 在投</span>
+        <span class="section-desc">一作 5 篇（含在投），兼顾评测协议与可信工程链路</span>
       </div>
       <div class="rows" id="publications"></div>
-    </div>
-  </section>
-
-  <section class="block" id="engineering">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="section-num">03</span>
-        <h2 class="section-title">工程与平台</h2>
-        <span class="section-desc">不只是写代码，也对线上结果负责</span>
-      </div>
-      <div class="rows" id="engineering-list"></div>
     </div>
   </section>
 
@@ -101,7 +103,7 @@
       <div class="section-head reveal">
         <span class="section-num">05</span>
         <h2 class="section-title">技能与荣誉</h2>
-        <span class="section-desc">从底层服务到模型训练</span>
+        <span class="section-desc">从多模态研究、Agent 网关到云原生与量化底座</span>
       </div>
       <div class="split">
         <div class="skill-groups reveal" id="skills-list"></div>
@@ -118,16 +120,30 @@
     <div class="footer-grid">
       <div>
         <h2>聊聊有意思的问题。</h2>
-        <p>如果你在做多模态、Agent 或需要能把系统真正跑起来的人，欢迎联系。</p>
+        <p>如果你在做多模态、Agent 系统、量化/科学计算基础设施，或需要把复杂系统真正跑起来，欢迎联系。</p>
       </div>
       <div class="contact">
         <a href="mailto:M202373774@hust.edu.cn">M202373774@hust.edu.cn</a>
-        <span style="color: var(--faint); font-size: 13px;">武汉 · 可远程</span>
+        <span style="color: var(--faint); font-size: 13px;">武汉 · 华中科技大学 · 可远程/现场交流</span>
       </div>
     </div>
-    <div class="copyright">© 2026 杨福康 · 本页由作品集仓库自动生成</div>
+    <div class="copyright">© 2026 杨福康 · 个人与奇点序列团队实证档案自动构建</div>
   </div>
 </footer>
+
+<div class="drawer-backdrop" id="project-drawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div class="drawer-meta" id="drawer-meta"></div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="关闭详情">✕</button>
+    </div>
+    <h2 class="drawer-title" id="drawer-title"></h2>
+    <p class="drawer-one-liner" id="drawer-one-liner"></p>
+    <div class="drawer-role-note" id="drawer-role-note"></div>
+    <div class="drawer-metrics" id="drawer-metrics"></div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </div>
+</div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
