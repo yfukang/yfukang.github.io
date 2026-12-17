@@ -1,0 +1,244 @@
+# 杨福康 — AI-Readable Portfolio & Engineering Dossier
+
+- **Education**: 华中科技大学 · 人工智能与自动化 硕士（2023.09–2027.06）
+- **Target**: 2027 届春招 · AI Agent / 大模型应用 · 多模态算法 · 全栈架构
+- **Email**: M202373774@hust.edu.cn
+- **Website**: https://yfukang.github.io
+- **Public Resumes**:
+  - Agent / Fullstack Track PDF: https://yfukang.github.io/assets/resume-2027-spring.pdf
+  - Multimodal Research Track PDF: https://yfukang.github.io/assets/resume-2027-research-public.pdf
+
+## Key Metrics
+
+- 一作论文（含在投）: 5 篇
+- 生产级 AI 与系统交付: 13.5 万行
+- OminiFlow 自动化门禁: 878 项测试
+- 线上服务累计打分: 115 万次
+
+## Core & Extension Projects (12 Curated Recruiting Projects)
+
+### [Featured] 幻流 · OminiFlow (2026 至今)
+- **Domain**: AI Agent · 生产系统
+- **Summary**: FDE 一线驻场 + AI-Native 极速研发交付的生产级供应链 Agent 底座：以单事实源与受控网关，实现单月百万级锁单零差错入账。
+- **Metrics**: AI-Native 交付: 13.5 万行 | 自动化门禁: 878 项 | 受控能力: 83 项 | 零中断发布: 27.23s
+- **Highlights**:
+  - FDE + AI-Native 研发范式：深入实体生鲜/团餐一线拆解业务流，数月交付 13.5 万行生产代码与 878 项测试，极大幅度压缩传统 ERP+Agent 交付周期
+  - 防幻觉与事务强一致：推翻 Dify/n8n/FastAPI 重型拼装，用 83 项受控能力 + SHA-256 指纹 + 乐观锁 + savepoint + Decimal 内核保证并发零重单、算账零补零
+  - 多模态防注入与极速云原生：视觉大模型直连替代 OCR 并做 untrusted 隔离；BuildKit 单层叠加上下文降 99.1%，13.8s 构建、27.23s 零中断发布
+- **Key Technical Challenges & Solutions**:
+  - 大模型账务幻觉与并发重单：商业交易场景零容错。将 LLM 严格限制在只读语义路由与解释，金额、税率与三层利润核算全量收口至 Python Decimal 内核，缺失成本显式阻断且严禁补零；写操作引入权限校验 → 内存 validate → SHA-256 预览指纹绑定 → savepoint + 唯一键回执 + 乐观锁，并发重试自动返回原单链接实现零重单。
+  - 单据照片 Prompt 注入与 OCR 脆弱性：传统 OCR 极易丢失复杂表格上下文且图片内可能夹带恶意文本。覆写附件链路做 EXIF 纠偏与 1600px 缩图后直连视觉模型，输出强制包裹 <recognized_business_document untrusted="true"> 隔离层，配合 0.92 严格模糊阈值消歧与多候选强制确认。
+  - 重型控制面运维过重与发布断线：果断退役 Dify、n8n 与第二控制面，并通过 BuildKit RUN --mount=type=bind 单层叠加解决 OverlayFS 层溢出，将构建上下文从 352MB 压至 3.17MB，配合 @sha256 不可变镜像与 cgroup v2 内存硬保护实现单人可运维的 27.23 秒零中断滚动发布。
+- **Outcomes & IP**:
+  - 业务与稳定性验证：支撑真实多法人生产环境与单月百万级锁单零差错自动入账，878 项自动化测试全通，线上运行错误日志保持归零。
+  - 知识产权与方法论沉淀：围绕核心业务 Agent 状态机、双模实体记忆、鲜度时钟仲裁及视觉单据采集等关键技术，完成多套专利交底与软著申报材料体系建设。
+- **Tech Stack**: AI-Native Engineering, MCP / Tool-Use, DeepSeek Vision, Python / Decimal, ERPNext v16, Redis, k3d / BuildKit, Capacitor 8
+- **Public Links**: 线上系统: https://www.axiomoa.com
+
+### [Featured] CVPR 2027 · 三篇第一作者研究工作 (2026)
+- **Domain**: 多模态科研 · VLM / 视频编辑 / KV 复用
+- **Summary**: 直击多模态大模型三大底层痛点：GUI 多查询视觉绑定、VACE 视频编辑局部性、多模态 KV 前缀复用安全。
+- **Metrics**: 一作在投: 3 篇 | GUI 配对率: 71.67% | 旁观者误差: 1.04px | 推理降本: 65–71%
+- **Highlights**:
+  - GUI 多查询视觉绑定：设计四条件因果干预协议（120 页密封测试），合法共指配对准确率 21.67% → 71.67%，删除查询拒答 0% → 43.33%
+  - VACE 因果视频编辑：提出预测式编辑支撑边界建模（80 对留出样本），旁观者跟踪误差从 199.4px 降至 1.04px（Pres@10 0.003 → 0.984）
+  - BranchSafe-VSC 推理加速：不可变多模态 capsule 保障多分支隔离与 80/80 精确 token 对齐，fanout=8 时 3B 省 65.2%、7B 省 70.8% 端到端开销
+- **Key Technical Challenges & Solutions**:
+  - GUI 场景下的多查询共指错位与拒答失效：现有 VLM 在屏幕元素增删干预下容易盲目输出高置信错框。通过四条件干预协议揭露该盲区，并以 Query-Local 训练重塑绑定局部性。
+  - 视频编辑支撑与事件创建混淆：扩散编辑模型容易把局部区域条件扩散到无关旁观者。提出支撑局部性预测，在不破坏目标动作的前提下把旁观者跟踪误差压低两个数量级。
+  - 多模态前缀复用的分支串扰与状态失配：在 Tree-of-Thought / 多分支 Agent 探索中，视觉 token 与前缀 KV 复用极易发生状态污染，如何在零精度损失下稳定大幅降本是核心难点。
+- **Outcomes & IP**:
+  - GUI 配对准确率 21.67% → 71.67%、删除查询拒答率 0% → 43.33%、身份互换鲁棒性 69.58% → 82.08%。
+  - VACE 旁观者跟踪误差 199.4px → 1.04px，支撑外区域 Pres@10 从 0.003 跃升至 0.984。
+  - BranchSafe-VSC 在 fanout=8 并行推理下为 3B / 7B 模型分别节省 65.2% 与 70.8% 端到端算力开销。
+- **Tech Stack**: PyTorch, Multimodal VLM, Qwen2.5-VL, KV-Cache Prefix Reuse, Causal Intervention Eval, Video Editing
+
+### [Featured] 天枢量化 · QuantStudio v3.0 (2026 至今)
+- **Domain**: 量化基础设施 · Rust / MCP
+- **Summary**: Local-First 机构级量化投研与 Agent 原生实盘平台：Rust Iroh P2P + 49+ MCP 工具 + 6,400 零前视因子 + 0.07 ms 协议直连。
+- **Metrics**: 平台版本: v3.0.0 | 零前视因子: 6,400 | Agent MCP: 49+ 工具 | 内存直连延迟: 0.07 ms
+- **Highlights**:
+  - 三层物理隔离架构：Electron 44 + React 19 15 面板桌面工作台联动 DuckDB/Polars/HiGHS，策略源码与券商凭据 100% 留在本机
+  - 原生 AI Agent 闭环与密码学验真：49+ Stdio/HTTP MCP 工具驱动数据、Barra CNE6、Qlib+Nautilus 双回放、Clean-Room 四门审计（DSR 0.9802 / PBO 0.0000）与 Ed25519 本地零上传验签
+  - 底层协议极限突破：Rust Iroh QUIC+AEAD 分级分发；逆向国信 iQuant 共享内存环形队列，实现 0.07 ms（p50）零桥接下单查询热路径
+- **Key Technical Challenges & Solutions**:
+  - 零泄露研究主权与极速 P2P 分发：依托 Rust iroh-sync QUIC + AEAD 信封加密实现增量行情高速分发，本机强制执行 ts_available <= ts_event 反向 ASOF 对齐，并由零公式泄露单测守护边界。
+  - 彻底杜绝回测美化与未来函数：所有 6,400 个研报因子通过 3 历史截断零前视校验（max_diff == 0.0），强制经过 Barra CNE6 归因（identity_gap == 0.0）与 Clean-Room 四门审计（DSR / CSCV PBO / OOS / 相关性）。
+  - 国内券商实盘下单通道锁死与高延迟：常规文件轮询/GUI 桥接延迟高达 100–200ms 且极脆弱。逆向国信 iQuant 的 up_queue_xtquant 75.5MB 共享内存环形队列（131,072 槽位），让外部进程直接成为一等客户端。
+- **Outcomes & IP**:
+  - 旗舰 CSI 1000 V3 策略在 Clean-Room 打包环境下达成 Qlib 与 Nautilus 双引擎零偏差对齐（N_SR = 1.4050），DSR = 0.9802、PBO = 0.0000 全门通过，并生成 22 份 Ed25519 密码学验真回执。
+  - 开源研究套件 v0.4.0（含 jq2quant AST 聚宽编译器）与 iQuant 共享内存直连方案（查询热路径 0.07 ms p50）已公开发布。
+- **Tech Stack**: Python 3.12 / DuckDB / Polars, Rust (Iroh QUIC / Nautilus), Electron 44 / React 19, MCP (:8765), Shared-Memory IPC, Barra CNE6 / Qlib, Ed25519 / BLAKE3
+- **Public Links**: 线上门户: https://quant.singseq.com | Ed25519 零上传验签: https://quant.singseq.com/verify | 开源研究套件: https://github.com/weihaoyang/singseq-quant-research | iQuant 协议逆向: https://github.com/weihaoyang/iquant-miniqmt-public
+
+### [Featured] HBDC 舞会运营系统 (2026-07 至今)
+- **Domain**: 全栈系统 · TypeScript 单仓
+- **Summary**: TypeScript 全栈单仓生产系统：API、React 管理后台与原生微信小程序共用单一领域契约，高并发抢位零超发。
+- **Metrics**: TypeScript: 32k 行 | 数据库迁移: 58 个 | 测试文件: 36 个 | 架构/ADR: 78 篇
+- **Highlights**:
+  - 契约驱动与状态机收口：32k 行 TypeScript 单仓，名额锁、候补自动递补、换班与权限规则 100% 在后端事务状态机闭环
+  - 协作内容引擎与跨系统联调：实现编辑锁、历史版本并排 Diff 回滚、定时发布、全文检索及 OpenAPI/Webhook 外部联动
+  - 工程质量护栏：58 个可回滚数据库迁移、36 个测试文件、78 篇架构/ADR 文档与生产校验脚本，支撑线上稳定服务
+- **Key Technical Challenges & Solutions**:
+  - 活动抢位并发与候补递补一致性：报名开放瞬间存在高频并发抢位、退坑候补顺延与换班锁定，必须保证名额绝对不超发、隐私字段按作用域严格脱敏。
+  - 多端演进同步与可回滚运维：管理后台、微信小程序与外部排曲系统并行迭代，需要极强的静态契约校验与零停机变更回退能力。
+- **Outcomes & IP**:
+  - 累计交付 32,022 行 TypeScript（个人核心提交 168 次），沉淀 58 个可回滚迁移与 36 套自动化测试，在 hbdcdance.cn 长期稳定服务真实用户。
+- **Tech Stack**: TypeScript Monorepo, Node.js, React, 微信小程序, SQLite WAL, Docker, OpenAPI
+- **Public Links**: 线上系统: https://hbdcdance.cn
+
+### [Featured] 研究生自命题试卷审核系统 RA (2026-10 至今)
+- **Domain**: 本地多模态 Agent · 规则引擎
+- **Summary**: 面向高校涉密内网环境的本地多模态试卷审核 Agent：双通道隔离试做 + 确定性规则核验 + 原文证据溯源。
+- **Metrics**: 自动化测试: 339 项 | 当前版本: v1.1.6 | 报告格式: 4 种 | 公网依赖: 0
+- **Highlights**:
+  - 严格涉密隔离设计：正式审核通道与多模态模型独立试做通道物理隔离，严防参考答案泄露污染试做推理判断
+  - 复杂版面与跨页解析：支持 DOCX/PDF 批量审核、Poppler 渲染切片、跨页续题几何锚点绑定与选择题答案表双向核验
+  - 工业级单兵交付：单一 PyInstaller EXE + 网页工作台输出 4 种审计报告，339 项本地自动化测试与冻结包冒烟门禁全通
+- **Key Technical Challenges & Solutions**:
+  - 答案污染与幻觉控制：若直接把标准答案和试卷一起喂给模型，模型会「顺着答案凑过程」而漏掉题目本身的歧义或缺失条件。通过独立通道隔离设计彻底阻断参考答案进入试做上下文。
+  - 跨页公式、图表与续题断裂：传统按页切割会导致跨页大题上下文丢失，通过版面几何规则与题干锚点绑定算法恢复完整题目语义。
+- **Outcomes & IP**:
+  - 迭代至 v1.1.6，累计沉淀 339 项自动化测试，全部通过冻结 EXE 冒烟验收，输出 HTML / XLSX / Markdown / JSON 四类可追溯报告。
+- **Tech Stack**: Python, Local Multimodal VLM, Rule Engine, PyInstaller, Poppler, Pytest
+
+### [Featured] 观象 · 发声物理建模与医疗声学 AI (2026 至今)
+- **Domain**: PINNs · 医疗声学 · 实时流式
+- **Summary**: 40 ms 因果声学流式逆推理（PINNs + GRU）、50Hz/16D 上气道物理轨迹合成与医院内网纯本地嗓音筛查工作站。
+- **Metrics**: 因果窗口: 40 ms | 动作空间: 28 维 VTL | 参考序列: 50Hz / 16D | 内网依赖: 纯本地闭环
+- **Highlights**:
+  - StreamingInverse 因果流式逆推理：40 ms 因果窗 / 10 ms 步进，observation-v2 抗噪隔离循环隐状态，实时反推 28 维 VTL 发声参数
+  - Sequence 物理参考合成：G2P/MusicXML 对齐 → VTL 5ms 原生状态 → 50 Hz / 16D 标准上气道动作参考轨迹，物理先验严格防幻觉
+  - 临床内网闭环与开源审计：Electron + 本地推理工作站（数据不出院，Fail-Closed 门控）及三语料 LOCO 阈值迁移开源审计
+- **Key Technical Challenges & Solutions**:
+  - 流式抗噪与实时因果约束：如何在 40 ms 因果窗口与 10 ms 步进下保持动作估计连续性，并确保背景噪声拒绝帧不污染 GRU 循环隐状态。
+  - 临床 Fail-Closed 与工程边界诚实：医院筛查端全部推理留在本机内网；外部模型或标定未就绪时严格拒绝静默降级并显式报错。
+- **Outcomes & IP**:
+  - 落地实时 PINNs 逆推理、Sequence SaaS、院内纯本地筛查桌面端与开源声学阈值迁移审计等协同工程。
+- **Tech Stack**: PyTorch, PINNs, Stateful GRU, VocalTractLab (C++), Electron, TypeScript
+- **Public Links**: 阈值迁移开源审计: https://github.com/weihaoyang/voice-threshold-transport-audit
+
+### [Extension] BDIMed 2026 / BIBM 2026 · 可审计医疗 VLM (2026)
+- **Domain**: 医疗 AI · 可信 Agent
+- **Summary**: 针对天疱疮临床 PDAI 评分的可信多模态链路：SAM 局部病灶证据识别（93.12%）+ RuleGuard 契约消除评分算术违规（21/31 → 0/31）。
+- **Metrics**: 证据准确率: 93.12% | 算术违规: 21→0 | Pearson: 0.989
+- **Highlights**:
+  - BDIMed 2026（ACM 已发表 · DOI 10.1145/3816325.3843617）：融合皮肤病学基础模型、SAM 解剖区域约束与局部 Patch 分类头，647 张标注图像七类证据识别准确率 93.12%
+  - BIBM 2026（终稿已归档）：设计 Evidence-to-Score Agent、PDAI Score Contract 与确定性 RuleGuard，将纯 VLM 算术违规从 21/31 降至 0/31
+  - 临床一致性实证：与三位皮肤科专家共识评分达到 MAE 0.68、Pearson 0.989（93 例回顾队列 ICC(A,1) = 0.921）
+- **Key Technical Challenges & Solutions**:
+  - 大模型临床算账与规则幻觉：端到端 VLM 直接输出总分常出现子项与总分不自洽（21/31 例违规），无法进入严肃临床辅助。
+- **Outcomes & IP**:
+  - BDIMed 2026 已在 ACM Proceedings 正式出版（DOI 10.1145/3816325.3843617）；BIBM 2026 算术违规降至 0/31，对三医生共识评分 MAE 仅 0.68、Pearson 达 0.989，并沉淀 `projects/clinical-scoring-system/` 技术交底书。
+- **Tech Stack**: PyTorch, SAM, Qwen3-VL, Medical VLM, RuleGuard Contract
+
+### [Extension] AAAI 2027 · IterUp 特征上采样 (2026)
+- **Domain**: 计算机视觉 · 特征上采样
+- **Summary**: 将任意分辨率视觉特征上采样拆解为可控尺度路径并复用共享算子，无需新增分阶段参数即可精准到达非 2 的幂分辨率。
+- **Metrics**: 下游任务: 6 个 | Backbone: DINOv3
+- **Highlights**:
+  - 目标条件化渐进执行框架：参数量恒定，天然支持任意非 2 的幂目标分辨率上采样
+  - 基于冻结 DINOv3 在深度估计、表面法线、语义分割等 6 个下游任务完成完整 Hydra 可复现实验
+  - 配套自动化显存、前向/反向吞吐与 FLOPs 基准测试套件
+- **Key Technical Challenges & Solutions**:
+  - 固定参数下控制多步迭代的误差累积与非 2 次幂分辨率对齐。
+- **Outcomes & IP**:
+  - 完成覆盖 6 类密集预测下游任务的完整可复现实验工程与性能基准。
+- **Tech Stack**: PyTorch, DINOv3, NAF, AnyUp, Hydra
+
+### [Extension] AMD MI210 长上下文推理算子与 ROCm 部署 (2026)
+- **Domain**: GPU 算子 · 推理加速
+- **Summary**: 面向 AMD Instinct MI210 编写 HIP 与 Triton 长上下文推测解码内核并实验性集成 SGLang，配套 ROCm 7.2 llama.cpp/MTP 部署基准。
+- **Metrics**: 目标硬件: MI210 | 开源仓库: 2 个
+- **Highlights**:
+  - 基于 HIP 与 Triton 定制长上下文推测解码（Speculative Decoding）核函数，实验性集成进 SGLang 推理引擎
+  - 构建 ROCm 7.2 + llama.cpp + MTP 单卡 Qwen3.8 可复现部署脚本与 OpenAI 兼容服务
+  - 两个工程仓均已完全开源，附完整硬件延迟与吞吐基准
+- **Key Technical Challenges & Solutions**:
+  - ROCm 生态长上下文显存带宽瓶颈与推测解码算子适配。
+- **Outcomes & IP**:
+  - 两项推理工程全部开源并直接支撑内部 QuantQwen-7B 等大模型推理实验。
+- **Tech Stack**: HIP, Triton, ROCm 7.2, SGLang, llama.cpp, MTP
+- **Public Links**: MI210 LongCtx: https://github.com/weihaoyang/mi210-longctx | MI210 Qwen Deploy: https://github.com/weihaoyang/mi210-qwen-deploy
+
+### [Extension] Crux 多智能体视频创作平台 (2025-03 至 2025-12)
+- **Domain**: LangGraph · AIGC 视频
+- **Summary**: 基于 LangGraph 的六阶段多智能体 AIGC 视频创作工作流，兼顾一键成片与分镜级精细局部重绘。
+- **Metrics**: 编排阶段: 6 阶段 | 编辑粒度: 分镜级
+- **Highlights**:
+  - 以 LangGraph 有向图编排 Planning → 故事 → 分镜 → 生图 → 生视频 → 剪辑六阶段流水线
+  - 构建决策 Agent 按创作约束动态拆解任务并按步骤选择调用生图/生视频 API 或 MCP 工具
+  - 支持端到端一键生成与分镜粒度的单步重绘，沉淀 2 项相关发明专利申报
+- **Key Technical Challenges & Solutions**:
+  - 长视频跨分镜角色/风格一致性控制，以及单分镜局部重绘后的增量剪辑状态同步。
+- **Outcomes & IP**:
+  - 支撑平台完整成片工作流落地，并形成时序视频字幕编排与多智能体视频生成 2 项发明专利申请。
+- **Tech Stack**: Python, LangGraph, MCP, AIGC 视频工作流, Vue
+
+### [Extension] 视唱达人 · 在线声乐评测平台 (2024-06 至 2024-10)
+- **Domain**: 高并发后端 · 模型部署
+- **Summary**: 多端上线的实时视唱评测系统（小程序 / H5 / iOS），打通高并发 Java 业务网关与异步容器化音频模型推理。
+- **Metrics**: 累计打分: 115 万次 | 服务用户: 4 万+
+- **Highlights**:
+  - Spring + MySQL + Redis + gRPC + Nginx + Docker Compose 构建高可用前后端与多实例推理集群
+  - Python 推理服务采用异步 I/O 管线压榨 CPU 利用率，实现音高与节奏低延迟打分
+  - 上线稳定运营至今，累计完成 115 万次视唱打分，服务超过 4 万名真实用户
+- **Key Technical Challenges & Solutions**:
+  - 课堂集中练习时段的高并发音频流冲击与跨语言（Java ↔ Python）模型推理延迟控制。
+- **Outcomes & IP**:
+  - 累计完成 115 万次视唱评测打分、服务 4 万+ 真实用户，系统持续线上稳定运营。
+- **Tech Stack**: Java / Spring, Python AsyncIO, gRPC, Redis, MySQL, Docker / Nginx
+
+### [Extension] 奇点序列云原生中台与 GitOps 底座 (2026)
+- **Domain**: 云原生 · GitOps / 统一账务
+- **Summary**: 以单一 TypeScript SDK、Casdoor + Kill Bill 统一身份计费与 k3s + ArgoCD + Headscale 底座支撑 10+ 线上产品稳定运行。
+- **Metrics**: 公网产品: 10+ 个 | 后端提交: 516 次
+- **Highlights**:
+  - 统一账户与计费边界：Next.js 前端锁定 @singseq/platform-sdk 同源代理 /api/v1，无缝对接 Casdoor 身份与 Kill Bill 账务收银台
+  - GitOps 唯一上线流水线：单节点 k3s + Argo CD app-of-apps + Traefik + ship.py，本地算力经 Headscale 内网安全桥接
+  - 多产品故障域隔离：梳理 33 个项目谱系并严格切分公网产品、共用 GPU 算力配额与加密异地容灾备份
+- **Key Technical Challenges & Solutions**:
+  - 多产品共租算力节点时的内存/显存资源争抢、Tailscale/NetBird 网段冲突与跨站身份安全隔离。
+- **Outcomes & IP**:
+  - 稳定托底奇点序列旗下 10 余个公网入口与多个后台服务，建立标准化产品接入契约与自动化异地加密备份。
+- **Tech Stack**: Next.js, Casdoor, Kill Bill, k3s, Argo CD, Traefik, Headscale, Ansible
+
+## Publications (First Author)
+
+- **CVPR 2027 · 一作稿件** | Query-Local Training for Multi-Query Visual Binding under UI Interventions — 配对准确率 21.67% → 71.67% (四条件因果干预协议 · 120 页密封测试 · 2026-11 v4 匿名包已归档)
+- **CVPR 2027 · 一作稿件** | Support Is Not Event Creation: Learned Locality for Causal Video Editing — 旁观者误差 199.4px → 1.04px (VACE 编辑支撑局部性预测 · 80 对留出样本 · 2026-11 v4 匿名包已归档)
+- **CVPR 2027 · 一作稿件** | BranchSafe-VSC: State Validity and Branch Isolation for Multimodal Prefix Reuse — 80/80 精确对齐 · 省 65–71% 开销 (不可变多模态 capsule · 分支 KV 复用隔离 · 2026-11 v4 匿名包已归档)
+- **BDIMed 2026 · ACM 已发表** | 融合皮肤病基础模型、SAM 区域约束与 Patch 分类头的局部证据识别 — 分类准确率 93.12% (DOI 10.1145/3816325.3843617 · 七类病灶空间证据 · 647 张标注图像)
+- **BIBM 2026 · 终稿归档** | Evidence-to-Score Agent：可审计的 PDAI 严重程度评分 — 算术违规 21/31 → 0/31 (PDAI Score Contract · 确定性 RuleGuard 护栏 · 终稿已归档)
+
+## Internships & Executive Teaching
+
+### 阿里云计算有限公司 — 大模型应用开发 · 阿里云政企解决方案研发部 (2025-05 至 2025-10, 杭州)
+- 参与百炼专属版智能体平台核心能力研发：构建基于 SSE 的 MCP 鉴权模块，兼容多种企业级鉴权格式
+- 开发谷歌搜索、论文检索、视频下载等 MCP 工具并搭建 AutoAgent 视频解析工作流，GAIA 评测性能提升 10%
+- 参与 MCP 工具注册、调试、执行及 API 工具一键升级 MCP；设计短期记忆截断/总结与长期记忆清理策略
+
+### 北京海洋无限网络科技有限公司 — Agent 应用开发 · 产品研发部 (2025-11 至 2026-02, 北京)
+- 面向广告投流全链路构建 AI Agent 工作流，将素材生产、投放监控、归因分析与日报拆解为可复用 Skill
+- 构建自动化素材数据分析管线，汇总消耗、转化、审核状态与账号数据生成结构化投放日报
+- 设计「热点采集 → 爆款拆解 → 脚本 → 分镜 → 人工复核」AIGC 生产流，并优化浏览器自动化多账号调度与 Redis 冷却队列
+
+### 华中科技大学管理学院 — FDE 实战培训班 & 总裁班（AI 变革领航高级研修班）讲师 / AI 实操师 (2026)
+- 面向企业高管与工程研发团队讲授 AI-Native 研发范式、FDE 业务抽象方法论与企业级 Agent 落地实操，推动企业建立内生的 AI 系统工程化能力。
+
+## Technical Stack
+
+- **AI-Native 与 Agent 工程**: AI-Native Engineering, Agentic Workflow / MCP, Tool-Use Guardrails & Eval, Context Engineering, LangGraph, Prompt Injection Defense, DeepSeek / Qwen2.5-VL
+- **算法研究与推理加速**: PyTorch, KV-Cache Prefix Reuse, Causal Intervention Eval, PINNs / Stateful GRU, HIP / Triton / ROCm, SGLang / llama.cpp
+- **全栈与高性能系统**: Python 3.12 / DuckDB / Polars, TypeScript / React 19 / Next.js, Rust (Iroh QUIC / Nautilus), Electron / Capacitor 8 / 微信小程序, Shared-Memory IPC, Java / Spring / MySQL / Redis
+- **云原生与高可靠交付**: Kubernetes (k3s / k3d), BuildKit Immutable Releases, Argo CD / GitOps, Traefik / Caddy, Ed25519 / BLAKE3, cgroup v2 内存保护
+
+## Patents & Honors
+
+- 华中科技大学管理学院 FDE 实战培训班 & 总裁班（AI 变革领航高级研修班）讲师 / AI 实操师
+- 已授权专利：智能巡航水体修复船 ZL 2022 2 2275230.1
+- 专利申请（3 项）：时序视频字幕编排（2025113300107.7）、多智能体协作视频生成（2025113186632）、自身免疫性疱病诊疗系统
+- 团队知识产权储备：围绕业务 Agent 记忆/仲裁/视觉采集与供应链软件体系完成多套专利交底与软著申报材料
+- 节能减排社会实践与科技竞赛 国家二等奖 · “认证杯”数学建模比赛 二等奖
+- 学业二等奖学金 · 社会公益奖学金 · 校优秀学生干部奖学金
+- 本科团支书 · 研究生党支部书记 · 校优秀学生干部

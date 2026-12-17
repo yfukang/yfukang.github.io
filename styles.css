@@ -336,6 +336,7 @@ section.block { padding: 68px 0; border-top: 1px solid var(--line); }
   border-bottom: 1px solid var(--line);
   transition: background 0.18s ease;
 }
+.row[hidden] { display: none; }
 .row:hover { background: rgba(255, 253, 250, 0.72); }
 .row.is-clickable { cursor: pointer; }
 .row.is-clickable:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

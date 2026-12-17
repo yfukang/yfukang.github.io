@@ -4,14 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>杨福康 · 作品集</title>
-  <meta name="description" content="杨福康作品集：AI-Native Agent 系统研发、CVPR 2027 一作多模态研究、量化基础设施与高可靠全栈工程。" />
+  <meta name="description" content="杨福康作品集：AI-Native Agent 系统研发、CVPR 2027 一作多模态研究、量化基础设施、高可靠全栈工程及华科管院 FDE 实战讲师。" />
   <meta name="theme-color" content="#f5f3ee" />
   <meta property="og:title" content="杨福康 · 作品集" />
   <meta property="og:description" content="AI-Native Engineering · Multimodal Research · Production Agent Systems." />
   <meta property="og:type" content="website" />
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM / AI Agent Readable Profile" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b5d52'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fffdfa' font-family='Georgia,serif'%3EY%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "杨福康",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "华中科技大学"
+  },
+  "jobTitle": "AI-Native Agent System Engineer & Multimodal Researcher",
+  "email": "mailto:M202373774@hust.edu.cn",
+  "url": "https://yfukang.github.io",
+  "sameAs": [
+    "https://github.com/yfukang"
+  ],
+  "knowsAbout": [
+    "AI-Native Engineering",
+    "Agentic Workflow / MCP",
+    "Tool-Use Guardrails & Eval",
+    "Context Engineering",
+    "LangGraph",
+    "Prompt Injection Defense",
+    "DeepSeek / Qwen2.5-VL",
+    "PyTorch",
+    "KV-Cache Prefix Reuse",
+    "Causal Intervention Eval",
+    "PINNs / Stateful GRU",
+    "HIP / Triton / ROCm",
+    "SGLang / llama.cpp",
+    "Python 3.12 / DuckDB / Polars",
+    "TypeScript / React 19 / Next.js",
+    "Rust (Iroh QUIC / Nautilus)",
+    "Electron / Capacitor 8 / 微信小程序",
+    "Shared-Memory IPC",
+    "Java / Spring / MySQL / Redis",
+    "Kubernetes (k3s / k3d)"
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -22,7 +62,7 @@
       <a href="#work" data-nav="work">核心项目</a>
       <a href="#catalog" data-nav="catalog">延伸工程</a>
       <a href="#research" data-nav="research">论文与专利</a>
-      <a href="#experience" data-nav="experience">实习经历</a>
+      <a href="#experience" data-nav="experience">实习与授课</a>
       <a href="#skills" data-nav="skills">技术栈</a>
       <a href="#contact" data-nav="contact">联系</a>
     </nav>
@@ -37,7 +77,7 @@
         <h1 class="name">杨福康</h1>
         <p class="hero-role">AI-Native 工程 <em>·</em> 多模态科研 <em>·</em> 生产级 Agent 系统</p>
         <p class="hero-intro">
-          前阿里云百炼 Agent 平台实习生，一作在投 CVPR 2027 三篇（多模态视觉绑定 / 视频编辑局部性 / KV 前缀安全复用）。
+          前阿里云百炼 Agent 平台实习生，一作在投 CVPR 2027 三篇（多模态视觉绑定 / 视频编辑局部性 / KV 前缀安全复用）；同时担任<strong>华中科技大学管理学院 FDE 实战培训班与总裁班讲师 / AI 实操师</strong>。
           擅长以 <strong>FDE 一线深潜 + AI-Native 高杠杆开发</strong>把大模型关进确定性工程边界——交付过生产级供应链 Agent 底座（OminiFlow）、Local-First 量化 MCP 平台（QuantStudio）及多端全栈系统。
         </p>
         <div class="hero-actions">
@@ -49,67 +89,208 @@
       </div>
       <aside class="hero-panel" aria-label="关键数据">
         <h3>Key Numbers</h3>
-        <div id="hero-stats"></div>
+        <div id="hero-stats">
+          <div class="stat-row"><span class="stat-label">一作论文（含在投）</span><span class="stat-value">5<small>篇</small></span></div>
+          <div class="stat-row"><span class="stat-label">生产级 AI 与系统交付</span><span class="stat-value">13.5<small>万行</small></span></div>
+          <div class="stat-row"><span class="stat-label">OminiFlow 自动化门禁</span><span class="stat-value">878<small>项测试</small></span></div>
+          <div class="stat-row"><span class="stat-label">线上服务累计打分</span><span class="stat-value">115<small>万次</small></span></div>
+        </div>
       </aside>
     </div>
   </section>
 
   <section class="block" id="work">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <span class="section-num">01</span>
         <h2 class="section-title">核心代表作</h2>
         <span class="section-desc">聚焦技术难点、架构权衡与可验证成果（点击查看架构图与深水区细节）</span>
       </div>
-      <div class="cards" id="featured"></div>
+      <div class="cards" id="featured">
+        <article class="card" data-project-id="ominiflow">
+          <div class="card-top">
+            <div class="card-badges"><span class="chip">AI Agent · 生产系统</span><span class="chip has-diagram">含架构图</span></div>
+            <span class="card-period">2026 至今</span>
+          </div>
+          <h3>幻流 · OminiFlow</h3>
+          <p>FDE 一线驻场 + AI-Native 极速研发交付的生产级供应链 Agent 底座：以单事实源与受控网关，实现单月百万级锁单零差错入账。</p>
+          <div class="metrics"><div class="metric"><span class="metric-value">13.5 万行</span><span class="metric-label">AI-Native 交付</span></div><div class="metric"><span class="metric-value">878 项</span><span class="metric-label">自动化门禁</span></div><div class="metric"><span class="metric-value">83 项</span><span class="metric-label">受控能力</span></div><div class="metric"><span class="metric-value">27.23s</span><span class="metric-label">零中断发布</span></div></div>
+          <ul><li>FDE + AI-Native 研发范式：深入实体生鲜/团餐一线拆解业务流，数月交付 13.5 万行生产代码与 878 项测试，极大幅度压缩传统 ERP+Agent 交付周期</li><li>防幻觉与事务强一致：推翻 Dify/n8n/FastAPI 重型拼装，用 83 项受控能力 + SHA-256 指纹 + 乐观锁 + savepoint + Decimal 内核保证并发零重单、算账零补零</li><li>多模态防注入与极速云原生：视觉大模型直连替代 OCR 并做 untrusted 隔离；BuildKit 单层叠加上下文降 99.1%，13.8s 构建、27.23s 零中断发布</li></ul>
+          <div class="tags"><span class="tag">AI-Native Engineering</span><span class="tag">MCP / Tool-Use</span><span class="tag">DeepSeek Vision</span><span class="tag">Python / Decimal</span><span class="tag">ERPNext v16</span></div>
+          <div class="card-footer"><div class="card-links"><a href="https://www.axiomoa.com" target="_blank" rel="noopener noreferrer">线上系统 ↗</a></div><button type="button" class="card-action-btn" data-open-project="ominiflow">架构图与难点详情 →</button></div>
+        </article>
+        <article class="card" data-project-id="cvpr2027">
+          <div class="card-top">
+            <div class="card-badges"><span class="chip research">多模态科研 · VLM / 视频编辑 / KV 复用</span></div>
+            <span class="card-period">2026</span>
+          </div>
+          <h3>CVPR 2027 · 三篇第一作者研究工作</h3>
+          <p>直击多模态大模型三大底层痛点：GUI 多查询视觉绑定、VACE 视频编辑局部性、多模态 KV 前缀复用安全。</p>
+          <div class="metrics"><div class="metric"><span class="metric-value">3 篇</span><span class="metric-label">一作在投</span></div><div class="metric"><span class="metric-value">71.67%</span><span class="metric-label">GUI 配对率</span></div><div class="metric"><span class="metric-value">1.04px</span><span class="metric-label">旁观者误差</span></div><div class="metric"><span class="metric-value">65–71%</span><span class="metric-label">推理降本</span></div></div>
+          <ul><li>GUI 多查询视觉绑定：设计四条件因果干预协议（120 页密封测试），合法共指配对准确率 21.67% → 71.67%，删除查询拒答 0% → 43.33%</li><li>VACE 因果视频编辑：提出预测式编辑支撑边界建模（80 对留出样本），旁观者跟踪误差从 199.4px 降至 1.04px（Pres@10 0.003 → 0.984）</li><li>BranchSafe-VSC 推理加速：不可变多模态 capsule 保障多分支隔离与 80/80 精确 token 对齐，fanout=8 时 3B 省 65.2%、7B 省 70.8% 端到端开销</li></ul>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">Multimodal VLM</span><span class="tag">Qwen2.5-VL</span><span class="tag">KV-Cache Prefix Reuse</span><span class="tag">Causal Intervention Eval</span></div>
+          <div class="card-footer"><button type="button" class="card-action-btn" data-open-project="cvpr2027">技术难点与成果 →</button></div>
+        </article>
+        <article class="card" data-project-id="singseq-quant">
+          <div class="card-top">
+            <div class="card-badges"><span class="chip">量化基础设施 · Rust / MCP</span><span class="chip has-diagram">含架构图</span></div>
+            <span class="card-period">2026 至今</span>
+          </div>
+          <h3>天枢量化 · QuantStudio v3.0</h3>
+          <p>Local-First 机构级量化投研与 Agent 原生实盘平台：Rust Iroh P2P + 49+ MCP 工具 + 6,400 零前视因子 + 0.07 ms 协议直连。</p>
+          <div class="metrics"><div class="metric"><span class="metric-value">v3.0.0</span><span class="metric-label">平台版本</span></div><div class="metric"><span class="metric-value">6,400</span><span class="metric-label">零前视因子</span></div><div class="metric"><span class="metric-value">49+ 工具</span><span class="metric-label">Agent MCP</span></div><div class="metric"><span class="metric-value">0.07 ms</span><span class="metric-label">内存直连延迟</span></div></div>
+          <ul><li>三层物理隔离架构：Electron 44 + React 19 15 面板桌面工作台联动 DuckDB/Polars/HiGHS，策略源码与券商凭据 100% 留在本机</li><li>原生 AI Agent 闭环与密码学验真：49+ Stdio/HTTP MCP 工具驱动数据、Barra CNE6、Qlib+Nautilus 双回放、Clean-Room 四门审计（DSR 0.9802 / PBO 0.0000）与 Ed25519 本地零上传验签</li><li>底层协议极限突破：Rust Iroh QUIC+AEAD 分级分发；逆向国信 iQuant 共享内存环形队列，实现 0.07 ms（p50）零桥接下单查询热路径</li></ul>
+          <div class="tags"><span class="tag">Python 3.12 / DuckDB / Polars</span><span class="tag">Rust (Iroh QUIC / Nautilus)</span><span class="tag">Electron 44 / React 19</span><span class="tag">MCP (:8765)</span><span class="tag">Shared-Memory IPC</span></div>
+          <div class="card-footer"><div class="card-links"><a href="https://quant.singseq.com" target="_blank" rel="noopener noreferrer">线上门户 ↗</a><a href="https://quant.singseq.com/verify" target="_blank" rel="noopener noreferrer">Ed25519 零上传验签 ↗</a></div><button type="button" class="card-action-btn" data-open-project="singseq-quant">架构图与难点详情 →</button></div>
+        </article>
+        <article class="card" data-project-id="hbdc-dance-assistant">
+          <div class="card-top">
+            <div class="card-badges"><span class="chip">全栈系统 · TypeScript 单仓</span><span class="chip has-diagram">含架构图</span></div>
+            <span class="card-period">2026-07 至今</span>
+          </div>
+          <h3>HBDC 舞会运营系统</h3>
+          <p>TypeScript 全栈单仓生产系统：API、React 管理后台与原生微信小程序共用单一领域契约，高并发抢位零超发。</p>
+          <div class="metrics"><div class="metric"><span class="metric-value">32k 行</span><span class="metric-label">TypeScript</span></div><div class="metric"><span class="metric-value">58 个</span><span class="metric-label">数据库迁移</span></div><div class="metric"><span class="metric-value">36 个</span><span class="metric-label">测试文件</span></div><div class="metric"><span class="metric-value">78 篇</span><span class="metric-label">架构/ADR</span></div></div>
+          <ul><li>契约驱动与状态机收口：32k 行 TypeScript 单仓，名额锁、候补自动递补、换班与权限规则 100% 在后端事务状态机闭环</li><li>协作内容引擎与跨系统联调：实现编辑锁、历史版本并排 Diff 回滚、定时发布、全文检索及 OpenAPI/Webhook 外部联动</li><li>工程质量护栏：58 个可回滚数据库迁移、36 个测试文件、78 篇架构/ADR 文档与生产校验脚本，支撑线上稳定服务</li></ul>
+          <div class="tags"><span class="tag">TypeScript Monorepo</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">微信小程序</span><span class="tag">SQLite WAL</span></div>
+          <div class="card-footer"><div class="card-links"><a href="https://hbdcdance.cn" target="_blank" rel="noopener noreferrer">线上系统 ↗</a></div><button type="button" class="card-action-btn" data-open-project="hbdc-dance-assistant">架构图与难点详情 →</button></div>
+        </article>
+        <article class="card" data-project-id="grad-exam-ra">
+          <div class="card-top">
+            <div class="card-badges"><span class="chip">本地多模态 Agent · 规则引擎</span><span class="chip has-diagram">含架构图</span></div>
+            <span class="card-period">2026-10 至今</span>
+          </div>
+          <h3>研究生自命题试卷审核系统 RA</h3>
+          <p>面向高校涉密内网环境的本地多模态试卷审核 Agent：双通道隔离试做 + 确定性规则核验 + 原文证据溯源。</p>
+          <div class="metrics"><div class="metric"><span class="metric-value">339 项</span><span class="metric-label">自动化测试</span></div><div class="metric"><span class="metric-value">v1.1.6</span><span class="metric-label">当前版本</span></div><div class="metric"><span class="metric-value">4 种</span><span class="metric-label">报告格式</span></div><div class="metric"><span class="metric-value">0</span><span class="metric-label">公网依赖</span></div></div>
+          <ul><li>严格涉密隔离设计：正式审核通道与多模态模型独立试做通道物理隔离，严防参考答案泄露污染试做推理判断</li><li>复杂版面与跨页解析：支持 DOCX/PDF 批量审核、Poppler 渲染切片、跨页续题几何锚点绑定与选择题答案表双向核验</li><li>工业级单兵交付：单一 PyInstaller EXE + 网页工作台输出 4 种审计报告，339 项本地自动化测试与冻结包冒烟门禁全通</li></ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Local Multimodal VLM</span><span class="tag">Rule Engine</span><span class="tag">PyInstaller</span><span class="tag">Poppler</span></div>
+          <div class="card-footer"><button type="button" class="card-action-btn" data-open-project="grad-exam-ra">架构图与难点详情 →</button></div>
+        </article>
+        <article class="card" data-project-id="guanxiang-vocal">
+          <div class="card-top">
+            <div class="card-badges"><span class="chip research">PINNs · 医疗声学 · 实时流式</span><span class="chip has-diagram">含架构图</span></div>
+            <span class="card-period">2026 至今</span>
+          </div>
+          <h3>观象 · 发声物理建模与医疗声学 AI</h3>
+          <p>40 ms 因果声学流式逆推理（PINNs + GRU）、50Hz/16D 上气道物理轨迹合成与医院内网纯本地嗓音筛查工作站。</p>
+          <div class="metrics"><div class="metric"><span class="metric-value">40 ms</span><span class="metric-label">因果窗口</span></div><div class="metric"><span class="metric-value">28 维 VTL</span><span class="metric-label">动作空间</span></div><div class="metric"><span class="metric-value">50Hz / 16D</span><span class="metric-label">参考序列</span></div><div class="metric"><span class="metric-value">纯本地闭环</span><span class="metric-label">内网依赖</span></div></div>
+          <ul><li>StreamingInverse 因果流式逆推理：40 ms 因果窗 / 10 ms 步进，observation-v2 抗噪隔离循环隐状态，实时反推 28 维 VTL 发声参数</li><li>Sequence 物理参考合成：G2P/MusicXML 对齐 → VTL 5ms 原生状态 → 50 Hz / 16D 标准上气道动作参考轨迹，物理先验严格防幻觉</li><li>临床内网闭环与开源审计：Electron + 本地推理工作站（数据不出院，Fail-Closed 门控）及三语料 LOCO 阈值迁移开源审计</li></ul>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">PINNs</span><span class="tag">Stateful GRU</span><span class="tag">VocalTractLab (C++)</span><span class="tag">Electron</span></div>
+          <div class="card-footer"><div class="card-links"><a href="https://github.com/weihaoyang/voice-threshold-transport-audit" target="_blank" rel="noopener noreferrer">阈值迁移开源审计 ↗</a></div><button type="button" class="card-action-btn" data-open-project="guanxiang-vocal">架构图与难点详情 →</button></div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="block" id="catalog">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <span class="section-num">02</span>
         <h2 class="section-title">延伸工程与开源矩阵</h2>
-        <span class="section-desc">GPU 推理算子 · 开源研究工具 · 云原生底座与历史实战</span>
+        <span class="section-desc">GPU 推理算子 · 医学/视觉科研 · AIGC 工作流与云原生底座</span>
       </div>
-      <div class="filter-tabs reveal" id="catalog-filters" role="tablist" aria-label="项目分类筛选"></div>
-      <div class="rows" id="catalog-list"></div>
+      <div class="filter-tabs" id="catalog-filters" role="tablist" aria-label="项目分类筛选"></div>
+      <div class="rows" id="catalog-list">
+        <div class="row is-clickable" tabindex="0" role="button" data-project-id="medical-papers" aria-label="查看项目详情：BDIMed 2026 / BIBM 2026 · 可审计医疗 VLM">
+          <div class="row-venue">2026</div>
+          <div class="row-main"><h3>BDIMed 2026 / BIBM 2026 · 可审计医疗 VLM <span class="chip research">医疗 AI · 可信 Agent</span></h3><p>针对天疱疮临床 PDAI 评分的可信多模态链路：SAM 局部病灶证据识别（93.12%）+ RuleGuard 契约消除评分算术违规（21/31 → 0/31）。</p><div class="row-meta-chips"><span class="tag">PyTorch</span><span class="tag">SAM</span><span class="tag">Qwen3-VL</span><span class="tag">Medical VLM</span><span class="tag">RuleGuard Contract</span></div></div>
+          <div class="row-result">93.12% · 证据准确率<span class="row-more">查看难点与成果 →</span></div>
+        </div>
+        <div class="row is-clickable" tabindex="0" role="button" data-project-id="iterup" aria-label="查看项目详情：AAAI 2027 · IterUp 特征上采样">
+          <div class="row-venue">2026</div>
+          <div class="row-main"><h3>AAAI 2027 · IterUp 特征上采样 <span class="chip research">计算机视觉 · 特征上采样</span></h3><p>将任意分辨率视觉特征上采样拆解为可控尺度路径并复用共享算子，无需新增分阶段参数即可精准到达非 2 的幂分辨率。</p><div class="row-meta-chips"><span class="tag">PyTorch</span><span class="tag">DINOv3</span><span class="tag">NAF</span><span class="tag">AnyUp</span><span class="tag">Hydra</span></div></div>
+          <div class="row-result">6 个 · 下游任务<span class="row-more">查看难点与成果 →</span></div>
+        </div>
+        <div class="row is-clickable" tabindex="0" role="button" data-project-id="mi210-inference" aria-label="查看项目详情：AMD MI210 长上下文推理算子与 ROCm 部署">
+          <div class="row-venue">2026</div>
+          <div class="row-main"><h3>AMD MI210 长上下文推理算子与 ROCm 部署 <span class="chip">GPU 算子 · 推理加速</span></h3><p>面向 AMD Instinct MI210 编写 HIP 与 Triton 长上下文推测解码内核并实验性集成 SGLang，配套 ROCm 7.2 llama.cpp/MTP 部署基准。</p><div class="row-meta-chips"><span class="tag">HIP</span><span class="tag">Triton</span><span class="tag">ROCm 7.2</span><span class="tag">SGLang</span><span class="tag">llama.cpp</span></div></div>
+          <div class="row-result">MI210 · 目标硬件<span class="row-more">查看难点与成果 →</span></div>
+        </div>
+        <div class="row is-clickable" tabindex="0" role="button" data-project-id="crux-video" aria-label="查看项目详情：Crux 多智能体视频创作平台">
+          <div class="row-venue">2025-03 至 2025-12</div>
+          <div class="row-main"><h3>Crux 多智能体视频创作平台 <span class="chip">LangGraph · AIGC 视频</span></h3><p>基于 LangGraph 的六阶段多智能体 AIGC 视频创作工作流，兼顾一键成片与分镜级精细局部重绘。</p><div class="row-meta-chips"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">AIGC 视频工作流</span><span class="tag">Vue</span></div></div>
+          <div class="row-result">6 阶段 · 编排阶段<span class="row-more">查看难点与成果 →</span></div>
+        </div>
+        <div class="row is-clickable" tabindex="0" role="button" data-project-id="singing-tutor" aria-label="查看项目详情：视唱达人 · 在线声乐评测平台">
+          <div class="row-venue">2024-06 至 2024-10</div>
+          <div class="row-main"><h3>视唱达人 · 在线声乐评测平台 <span class="chip">高并发后端 · 模型部署</span></h3><p>多端上线的实时视唱评测系统（小程序 / H5 / iOS），打通高并发 Java 业务网关与异步容器化音频模型推理。</p><div class="row-meta-chips"><span class="tag">Java / Spring</span><span class="tag">Python AsyncIO</span><span class="tag">gRPC</span><span class="tag">Redis</span><span class="tag">MySQL</span></div></div>
+          <div class="row-result">115 万次 · 累计打分<span class="row-more">查看难点与成果 →</span></div>
+        </div>
+        <div class="row is-clickable" tabindex="0" role="button" data-project-id="singseq-platform" aria-label="查看项目详情：奇点序列云原生中台与 GitOps 底座">
+          <div class="row-venue">2026</div>
+          <div class="row-main"><h3>奇点序列云原生中台与 GitOps 底座 <span class="chip ops">云原生 · GitOps / 统一账务</span></h3><p>以单一 TypeScript SDK、Casdoor + Kill Bill 统一身份计费与 k3s + ArgoCD + Headscale 底座支撑 10+ 线上产品稳定运行。</p><div class="row-meta-chips"><span class="tag">Next.js</span><span class="tag">Casdoor</span><span class="tag">Kill Bill</span><span class="tag">k3s</span><span class="tag">Argo CD</span></div></div>
+          <div class="row-result">10+ 个 · 公网产品<span class="row-more">查看难点与成果 →</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="block" id="research">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <span class="section-num">03</span>
         <h2 class="section-title">论文与知识产权</h2>
         <span class="section-desc">一作 5 篇（含在投）· 可复现基准与专利体系沉淀</span>
       </div>
-      <div class="rows" id="publications"></div>
+      <div class="rows" id="publications">
+        <div class="row"><div class="row-venue">CVPR 2027 · 一作稿件</div><div class="row-main"><h3>Query-Local Training for Multi-Query Visual Binding under UI Interventions</h3><p>四条件因果干预协议 · 120 页密封测试 · 2026-11 v4 匿名包已归档</p></div><div class="row-result">配对准确率 21.67% → 71.67%</div></div>
+        <div class="row"><div class="row-venue">CVPR 2027 · 一作稿件</div><div class="row-main"><h3>Support Is Not Event Creation: Learned Locality for Causal Video Editing</h3><p>VACE 编辑支撑局部性预测 · 80 对留出样本 · 2026-11 v4 匿名包已归档</p></div><div class="row-result">旁观者误差 199.4px → 1.04px</div></div>
+        <div class="row"><div class="row-venue">CVPR 2027 · 一作稿件</div><div class="row-main"><h3>BranchSafe-VSC: State Validity and Branch Isolation for Multimodal Prefix Reuse</h3><p>不可变多模态 capsule · 分支 KV 复用隔离 · 2026-11 v4 匿名包已归档</p></div><div class="row-result">80/80 精确对齐 · 省 65–71% 开销</div></div>
+        <div class="row"><div class="row-venue">BDIMed 2026 · ACM 已发表</div><div class="row-main"><h3>融合皮肤病基础模型、SAM 区域约束与 Patch 分类头的局部证据识别</h3><p>DOI 10.1145/3816325.3843617 · 七类病灶空间证据 · 647 张标注图像</p></div><div class="row-result">分类准确率 93.12%</div></div>
+        <div class="row"><div class="row-venue">BIBM 2026 · 终稿归档</div><div class="row-main"><h3>Evidence-to-Score Agent：可审计的 PDAI 严重程度评分</h3><p>PDAI Score Contract · 确定性 RuleGuard 护栏 · 终稿已归档</p></div><div class="row-result">算术违规 21/31 → 0/31</div></div>
+      </div>
     </div>
   </section>
 
   <section class="block" id="experience">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <span class="section-num">04</span>
-        <h2 class="section-title">实习经历</h2>
-        <span class="section-desc">大模型平台底座与 Agent 应用落地</span>
+        <h2 class="section-title">实习与实战授课</h2>
+        <span class="section-desc">大模型平台底座 · Agent 应用 · 企业 AI-Native 赋能</span>
       </div>
-      <div class="timeline" id="timeline"></div>
+      <div class="timeline" id="timeline">
+        <div class="job">
+          <div class="job-period"><strong>2025-05 至 2025-10</strong>杭州</div>
+          <div><h3>阿里云计算有限公司</h3><div class="job-role">大模型应用开发 · 阿里云政企解决方案研发部</div><ul><li>参与百炼专属版智能体平台核心能力研发：构建基于 SSE 的 MCP 鉴权模块，兼容多种企业级鉴权格式</li><li>开发谷歌搜索、论文检索、视频下载等 MCP 工具并搭建 AutoAgent 视频解析工作流，GAIA 评测性能提升 10%</li><li>参与 MCP 工具注册、调试、执行及 API 工具一键升级 MCP；设计短期记忆截断/总结与长期记忆清理策略</li></ul></div>
+        </div>
+        <div class="job">
+          <div class="job-period"><strong>2025-11 至 2026-02</strong>北京</div>
+          <div><h3>北京海洋无限网络科技有限公司</h3><div class="job-role">Agent 应用开发 · 产品研发部</div><ul><li>面向广告投流全链路构建 AI Agent 工作流，将素材生产、投放监控、归因分析与日报拆解为可复用 Skill</li><li>构建自动化素材数据分析管线，汇总消耗、转化、审核状态与账号数据生成结构化投放日报</li><li>设计「热点采集 → 爆款拆解 → 脚本 → 分镜 → 人工复核」AIGC 生产流，并优化浏览器自动化多账号调度与 Redis 冷却队列</li></ul></div>
+        </div>
+        <div class="job">
+          <div class="job-period"><strong>2026</strong>武汉</div>
+          <div><h3>华中科技大学管理学院</h3><div class="job-role">FDE 实战培训班 &amp; 总裁班（AI 变革领航高级研修班）讲师 / AI 实操师</div><ul><li>面向企业高管与工程研发团队讲授 AI-Native 研发范式、FDE 业务抽象方法论与企业级 Agent 落地实操，推动企业建立内生的 AI 系统工程化能力。</li></ul></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="block" id="skills">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <span class="section-num">05</span>
         <h2 class="section-title">技术栈与荣誉</h2>
         <span class="section-desc">AI-Native 工程 · 多模态研究 · 推理加速 · 云原生</span>
       </div>
       <div class="split">
-        <div class="skill-groups reveal" id="skills-list"></div>
-        <div class="reveal">
-          <ul class="honors" id="honors-list"></ul>
+        <div class="skill-groups" id="skills-list">
+          <div class="skill-group"><h4>AI-Native 与 Agent 工程</h4><div class="chips"><span>AI-Native Engineering</span><span>Agentic Workflow / MCP</span><span>Tool-Use Guardrails &amp; Eval</span><span>Context Engineering</span><span>LangGraph</span><span>Prompt Injection Defense</span><span>DeepSeek / Qwen2.5-VL</span></div></div>
+          <div class="skill-group"><h4>算法研究与推理加速</h4><div class="chips"><span>PyTorch</span><span>KV-Cache Prefix Reuse</span><span>Causal Intervention Eval</span><span>PINNs / Stateful GRU</span><span>HIP / Triton / ROCm</span><span>SGLang / llama.cpp</span></div></div>
+          <div class="skill-group"><h4>全栈与高性能系统</h4><div class="chips"><span>Python 3.12 / DuckDB / Polars</span><span>TypeScript / React 19 / Next.js</span><span>Rust (Iroh QUIC / Nautilus)</span><span>Electron / Capacitor 8 / 微信小程序</span><span>Shared-Memory IPC</span><span>Java / Spring / MySQL / Redis</span></div></div>
+          <div class="skill-group"><h4>云原生与高可靠交付</h4><div class="chips"><span>Kubernetes (k3s / k3d)</span><span>BuildKit Immutable Releases</span><span>Argo CD / GitOps</span><span>Traefik / Caddy</span><span>Ed25519 / BLAKE3</span><span>cgroup v2 内存保护</span></div></div>
+        </div>
+        <div>
+          <ul class="honors" id="honors-list">
+            <li>华中科技大学管理学院 FDE 实战培训班 &amp; 总裁班（AI 变革领航高级研修班）讲师 / AI 实操师</li>
+            <li>已授权专利：智能巡航水体修复船 ZL 2022 2 2275230.1</li>
+            <li>专利申请（3 项）：时序视频字幕编排（2025113300107.7）、多智能体协作视频生成（2025113186632）、自身免疫性疱病诊疗系统</li>
+            <li>团队知识产权储备：围绕业务 Agent 记忆/仲裁/视觉采集与供应链软件体系完成多套专利交底与软著申报材料</li>
+            <li>节能减排社会实践与科技竞赛 国家二等奖 · “认证杯”数学建模比赛 二等奖</li>
+            <li>学业二等奖学金 · 社会公益奖学金 · 校优秀学生干部奖学金</li>
+            <li>本科团支书 · 研究生党支部书记 · 校优秀学生干部</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -125,6 +306,7 @@
       </div>
       <div class="contact">
         <a href="mailto:M202373774@hust.edu.cn">M202373774@hust.edu.cn</a>
+        <a href="llms.txt">AI / Agent 结构化档案 (llms.txt)</a>
         <span style="color: var(--faint); font-size: 13px;">华中科技大学 · 武汉 · 苏州</span>
       </div>
     </div>

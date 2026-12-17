@@ -48,7 +48,7 @@
   <text x="620" y="179" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">扫码签到 · 候补推送 · 隐私合规授权入口</text>
 
   <rect x="604" y="202" width="248" height="54" rx="5" fill="#f6e9e4" stroke="#b23a1e" stroke-opacity="0.35"/>
-  <text x="620" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#b23a1e">SongList 排曲系统 OpenAPI 联调</text>
+  <text x="620" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#b23a1e">外部排曲系统 OpenAPI 联调</text>
   <text x="620" y="244" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" fill="#61666e">扫码统一身份 · 舞会快照 · 换班 Webhook</text>
 
   <!-- Bottom Strip -->

@@ -1,8 +1,9 @@
-/* 作品集渲染：数据与内联架构图来自 data.js（面向 HR 与技术面试官） */
+/* 作品集交互水合：SSG 预渲染 HTML 已包含全部语义内容，此处绑定筛选、抽屉与内联 SVG 灯箱 */
 (function () {
   const DATA = window.PORTFOLIO_DATA || {};
   const DIAGRAMS = window.PORTFOLIO_DIAGRAMS || {};
   const projects = DATA.projects || [];
+  const projectMap = new Map(projects.map((p) => [p.id, p]));
 
   const $ = (sel, root) => (root || document).querySelector(sel);
 
@@ -68,6 +69,7 @@
   }
 
   function openDrawer(p, triggerEl) {
+    if (!p) return;
     currentProject = p;
     lastTrigger = triggerEl || document.activeElement;
 
@@ -198,92 +200,15 @@
     }
   });
 
-  /* ---------- hero stats ---------- */
-  const statsBox = $("#hero-stats");
-  (DATA.heroStats || []).forEach((s) => {
-    const row = el("div", "stat-row");
-    row.append(el("span", "stat-label", s.label));
-    const value = el("span", "stat-value", s.value);
-    if (s.unit) value.append(el("small", null, s.unit));
-    row.append(value);
-    statsBox.append(row);
+  /* ---------- hydrate featured cards ---------- */
+  document.querySelectorAll("[data-open-project]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pid = btn.getAttribute("data-open-project");
+      openDrawer(projectMap.get(pid), btn);
+    });
   });
 
-  /* ---------- featured cards ---------- */
-  const featured = $("#featured");
-  projects
-    .filter((p) => p.featured)
-    .forEach((p) => {
-      const card = el("article", "card reveal");
-
-      const top = el("div", "card-top");
-      const badges = el("div", "card-badges");
-      badges.append(
-        el(
-          "span",
-          "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""),
-          p.domain_label || categoryLabel[p.category] || p.category
-        )
-      );
-      if (p.diagram && DIAGRAMS[p.diagram]) {
-        badges.append(el("span", "chip has-diagram", "含架构图"));
-      }
-      top.append(badges);
-      top.append(el("span", "card-period", p.period || ""));
-      card.append(top);
-
-      card.append(el("h3", null, p.name));
-      card.append(el("p", null, p.one_liner));
-
-      if (p.metrics && p.metrics.length) {
-        const metrics = el("div", "metrics");
-        p.metrics.slice(0, 4).forEach((m) => {
-          const box = el("div", "metric");
-          box.append(el("span", "metric-value", m.value));
-          box.append(el("span", "metric-label", m.label));
-          metrics.append(box);
-        });
-        card.append(metrics);
-      }
-
-      if (p.highlights && p.highlights.length) {
-        const ul = el("ul");
-        p.highlights.slice(0, 3).forEach((h) => ul.append(el("li", null, h)));
-        card.append(ul);
-      }
-
-      if (p.stack && p.stack.length) {
-        const tags = el("div", "tags");
-        p.stack.slice(0, 5).forEach((s) => tags.append(el("span", "tag", s)));
-        card.append(tags);
-      }
-
-      const footer = el("div", "card-footer");
-      if (p.links && p.links.length) {
-        const links = el("div", "card-links");
-        p.links.slice(0, 2).forEach((l) => {
-          const a = el("a", null, l.label + " ↗");
-          a.href = l.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          links.append(a);
-        });
-        footer.append(links);
-      }
-      const detailBtn = el(
-        "button",
-        "card-action-btn",
-        p.diagram && DIAGRAMS[p.diagram] ? "架构图与难点详情 →" : "技术难点与成果 →"
-      );
-      detailBtn.type = "button";
-      detailBtn.addEventListener("click", () => openDrawer(p, detailBtn));
-      footer.append(detailBtn);
-      card.append(footer);
-
-      featured.append(card);
-    });
-
-  /* ---------- secondary catalog (non-featured) ---------- */
+  /* ---------- hydrate & filter catalog rows ---------- */
   const secondaryProjects = projects.filter((p) => !p.featured);
   const filterBar = $("#catalog-filters");
   const catalogList = $("#catalog-list");
@@ -304,48 +229,26 @@
     return true;
   }
 
-  function renderCatalog() {
-    catalogList.replaceChildren();
-    secondaryProjects
-      .filter((p) => matchesCatalog(p, activeFilter))
-      .forEach((p) => {
-        const row = el("div", "row is-clickable");
-        row.tabIndex = 0;
-        row.setAttribute("role", "button");
-        row.setAttribute("aria-label", "查看项目详情：" + p.name);
-
-        row.append(el("div", "row-venue", p.period || ""));
-
-        const main = el("div", "row-main");
-        const title = el("h3");
-        title.append(document.createTextNode(p.name));
-        if (p.domain_label) title.append(el("span", "chip " + (p.category === "research" ? "research" : p.category === "ops" ? "ops" : ""), p.domain_label));
-        main.append(title);
-        main.append(el("p", null, p.one_liner));
-
-        if (p.stack && p.stack.length) {
-          const chips = el("div", "row-meta-chips");
-          p.stack.slice(0, 5).forEach((s) => chips.append(el("span", "tag", s)));
-          main.append(chips);
-        }
-        row.append(main);
-
-        const right = el("div", "row-result");
-        const highlightMetric = p.metrics && p.metrics.length ? p.metrics[0].value + " · " + p.metrics[0].label : "";
-        right.append(document.createTextNode(highlightMetric));
-        right.append(el("span", "row-more", "查看难点与成果 →"));
-        row.append(right);
-
-        row.addEventListener("click", () => openDrawer(p, row));
-        row.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openDrawer(p, row);
-          }
-        });
-        catalogList.append(row);
-      });
+  function applyCatalogFilter() {
+    const visibleIds = new Set(
+      secondaryProjects.filter((p) => matchesCatalog(p, activeFilter)).map((p) => p.id)
+    );
+    catalogList.querySelectorAll("[data-project-id]").forEach((row) => {
+      row.hidden = !visibleIds.has(row.getAttribute("data-project-id"));
+    });
   }
+
+  catalogList.querySelectorAll("[data-project-id]").forEach((row) => {
+    const pid = row.getAttribute("data-project-id");
+    const proj = projectMap.get(pid);
+    row.addEventListener("click", () => openDrawer(proj, row));
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openDrawer(proj, row);
+      }
+    });
+  });
 
   catalogFilters.forEach((f) => {
     const count = secondaryProjects.filter((p) => matchesCatalog(p, f.key)).length;
@@ -360,85 +263,21 @@
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
-      renderCatalog();
+      applyCatalogFilter();
     });
     filterBar.append(btn);
   });
-  renderCatalog();
+  applyCatalogFilter();
 
-  /* ---------- publications ---------- */
-  const pubs = $("#publications");
-  (DATA.publications || []).forEach((pub) => {
-    const row = el("div", "row reveal");
-    row.append(el("div", "row-venue", pub.venue));
-
-    const main = el("div", "row-main");
-    main.append(el("h3", null, pub.title));
-    if (pub.note) main.append(el("p", null, pub.note));
-    row.append(main);
-
-    row.append(el("div", "row-result", pub.result));
-    pubs.append(row);
-  });
-
-  /* ---------- experience ---------- */
-  const timeline = $("#timeline");
-  (DATA.experience || []).forEach((job) => {
-    const wrap = el("div", "job reveal");
-
-    const period = el("div", "job-period");
-    period.append(el("strong", null, job.period));
-    period.append(document.createTextNode(job.location || ""));
-    wrap.append(period);
-
-    const body = el("div");
-    body.append(el("h3", null, job.company));
-    body.append(el("div", "job-role", job.role));
-    const ul = el("ul");
-    (job.bullets || []).forEach((b) => ul.append(el("li", null, b)));
-    body.append(ul);
-    wrap.append(body);
-
-    timeline.append(wrap);
-  });
-
-  /* ---------- skills ---------- */
-  const skills = $("#skills-list");
-  (DATA.skills || []).forEach((group) => {
-    const box = el("div", "skill-group");
-    box.append(el("h4", null, group.group));
-    const chips = el("div", "chips");
-    (group.items || []).forEach((item) => chips.append(el("span", null, item)));
-    box.append(chips);
-    skills.append(box);
-  });
-
-  /* ---------- honors ---------- */
-  const honors = $("#honors-list");
-  (DATA.honors || []).forEach((h) => honors.append(el("li", null, h)));
-
-  /* ---------- header + nav + scroll reveal ---------- */
+  /* ---------- header + nav ---------- */
   const header = $(".site-header");
   const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
-  const revealNodes = Array.from(document.querySelectorAll(".reveal"));
-
-  function revealVisibleOrPassed() {
-    const thresholdY = window.innerHeight * 0.98;
-    revealNodes.forEach((node) => {
-      if (node.classList.contains("visible")) return;
-      const rect = node.getBoundingClientRect();
-      if (rect.top <= thresholdY) {
-        node.classList.add("visible");
-      }
-    });
-  }
 
   const onScroll = () => {
     header.classList.toggle("scrolled", window.scrollY > 8);
     if (window.scrollY < 140) {
       navLinks.forEach((a) => a.classList.remove("active"));
     }
-    revealVisibleOrPassed();
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -459,20 +298,5 @@
       { rootMargin: "-45% 0px -50% 0px" }
     );
     sections.forEach((s) => navObserver.observe(s));
-
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -5% 0px", threshold: 0.01 }
-    );
-    revealNodes.forEach((node) => revealObserver.observe(node));
-  } else {
-    revealNodes.forEach((node) => node.classList.add("visible"));
   }
 })();

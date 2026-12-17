@@ -107,7 +107,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": "cvpr2027",
-      "name": "CVPR 2027 · 三篇一作在投",
+      "name": "CVPR 2027 · 三篇第一作者研究工作",
       "category": "research",
       "pillar": "research",
       "domain_label": "多模态科研 · VLM / 视频编辑 / KV 复用",
@@ -405,8 +405,8 @@ window.PORTFOLIO_DATA = {
       "one_liner": "40 ms 因果声学流式逆推理（PINNs + GRU）、50Hz/16D 上气道物理轨迹合成与医院内网纯本地嗓音筛查工作站。",
       "highlights": [
         "StreamingInverse 因果流式逆推理：40 ms 因果窗 / 10 ms 步进，observation-v2 抗噪隔离循环隐状态，实时反推 28 维 VTL 发声参数",
-        "Sequence 物理参考合成：G2P/MusicXML 对齐 → VTL 5ms 原生状态 → 50 Hz / 16D 标准上气道动作参考轨迹（严格界定参考与控制边界）",
-        "临床内网闭环与开源审计：Electron + 本地推理工作站（数据不出院）、声带流固耦合 FEM v2 原型与 LOCO 阈值迁移开源审计"
+        "Sequence 物理参考合成：G2P/MusicXML 对齐 → VTL 5ms 原生状态 → 50 Hz / 16D 标准上气道动作参考轨迹，物理先验严格防幻觉",
+        "临床内网闭环与开源审计：Electron + 本地推理工作站（数据不出院，Fail-Closed 门控）及三语料 LOCO 阈值迁移开源审计"
       ],
       "metrics": [
         {
@@ -422,8 +422,8 @@ window.PORTFOLIO_DATA = {
           "value": "50Hz / 16D"
         },
         {
-          "label": "协同系统",
-          "value": "6 套"
+          "label": "内网依赖",
+          "value": "纯本地闭环"
         }
       ],
       "stack": [
@@ -431,7 +431,6 @@ window.PORTFOLIO_DATA = {
         "PINNs",
         "Stateful GRU",
         "VocalTractLab (C++)",
-        "CUDA",
         "Electron",
         "TypeScript"
       ],
@@ -440,7 +439,7 @@ window.PORTFOLIO_DATA = {
         "PINNs",
         "实时流式推理",
         "医疗声学",
-        "物理仿真",
+        "物理先验约束",
         "开源审计"
       ],
       "links": [
@@ -450,17 +449,17 @@ window.PORTFOLIO_DATA = {
         }
       ],
       "detail": {
-        "summary": "把不可见的声带与上气道发声运动转化为可实时反推、可确定性物理合成、可在医院内网闭环筛查的声学智能工作流，涵盖实时逆推理、Sequence 参考合成、院内筛查端、有限元仿真与跨语料迁移审计。",
+        "summary": "把物理规律编码进神经网络（PINNs）并与实时流式声学结合，落地为可 40 ms 因果反推、可确定性物理合成、可在医院内网闭环筛查的声学智能工作流，覆盖实时逆推理、Sequence 参考合成、院内筛查端与跨语料迁移审计。",
         "challenges": [
           "流式抗噪与实时因果约束：如何在 40 ms 因果窗口与 10 ms 步进下保持动作估计连续性，并确保背景噪声拒绝帧不污染 GRU 循环隐状态。",
-          "临床 Fail-Closed 与科学边界诚实：医院筛查端必须全部推理留在本机内网；外部模型或几何服务未就绪时严格拒绝静默降级并显式报错。"
+          "临床 Fail-Closed 与工程边界诚实：医院筛查端全部推理留在本机内网；外部模型或标定未就绪时严格拒绝静默降级并显式报错。"
         ],
         "architecture": [
           "六大固定工作区工作站（Lab / Coach / Clinic / Sequence / Analysis / System），统一反推入口仅接纳 PINNs 与 Physical 引擎。",
           "跨语料库 LOCO 审计工具严谨分离排序迁移（ranking transport）与固定阈值迁移（fixed-threshold transport），避免临床假阳性盲区。"
         ],
         "outcomes": [
-          "落地实时 PINNs 逆推理、Sequence SaaS、院内筛查桌面端、FEM v2 声带仿真及开源声学阈值迁移审计等 6 套协同工程。"
+          "落地实时 PINNs 逆推理、Sequence SaaS、院内纯本地筛查桌面端与开源声学阈值迁移审计等协同工程。"
         ]
       }
     },
@@ -475,8 +474,8 @@ window.PORTFOLIO_DATA = {
       "period": "2026",
       "one_liner": "针对天疱疮临床 PDAI 评分的可信多模态链路：SAM 局部病灶证据识别（93.12%）+ RuleGuard 契约消除评分算术违规（21/31 → 0/31）。",
       "highlights": [
-        "BDIMed 2026：融合皮肤病学基础模型、SAM 解剖区域约束与局部 Patch 分类头，647 张标注图像七类证据识别准确率 93.12%",
-        "BIBM 2026：设计 Evidence-to-Score Agent、PDAI Score Contract 与确定性 RuleGuard，将纯 VLM 算术违规从 21/31 降至 0/31",
+        "BDIMed 2026（ACM 已发表 · DOI 10.1145/3816325.3843617）：融合皮肤病学基础模型、SAM 解剖区域约束与局部 Patch 分类头，647 张标注图像七类证据识别准确率 93.12%",
+        "BIBM 2026（终稿已归档）：设计 Evidence-to-Score Agent、PDAI Score Contract 与确定性 RuleGuard，将纯 VLM 算术违规从 21/31 降至 0/31",
         "临床一致性实证：与三位皮肤科专家共识评分达到 MAE 0.68、Pearson 0.989（93 例回顾队列 ICC(A,1) = 0.921）"
       ],
       "metrics": [
@@ -516,7 +515,7 @@ window.PORTFOLIO_DATA = {
           "SAM 区域约束 + 皮肤病基础模型输出七类局部病灶 Patch 证据 → Qwen3-VL 在 PDAI Score Contract 与 RuleGuard 校验护栏下输出结构化分项与总分。"
         ],
         "outcomes": [
-          "算术违规降至 0/31，对三医生共识评分 MAE 仅 0.68、Pearson 达 0.989，并支撑相关诊疗系统发明专利申报。"
+          "BDIMed 2026 已在 ACM Proceedings 正式出版（DOI 10.1145/3816325.3843617）；BIBM 2026 算术违规降至 0/31，对三医生共识评分 MAE 仅 0.68、Pearson 达 0.989，并沉淀 `projects/clinical-scoring-system/` 技术交底书。"
         ]
       }
     },
@@ -792,214 +791,37 @@ window.PORTFOLIO_DATA = {
           "稳定托底奇点序列旗下 10 余个公网入口与多个后台服务，建立标准化产品接入契约与自动化异地加密备份。"
         ]
       }
-    },
-    {
-      "id": "qimen-llm-chart",
-      "name": "知几排盘（QMDJ）25 仓开源计算矩阵",
-      "category": "engineering",
-      "pillar": "ecosystem",
-      "domain_label": "开源工程矩阵 · TypeScript",
-      "featured": false,
-      "role": "开源矩阵与上线运维",
-      "period": "2026",
-      "one_liner": "将传统古典排盘重构为 25 个独立 TypeScript 开源引擎与 Vitest 可复算测试基准，实现古籍异文溯源与结构化导出。",
-      "highlights": [
-        "高度模块化拆分：主工作台联动 22 个独立 *-core 计算包及 2 个历法/排盘修补库，全量支持 JSON 结构化导出",
-        "文献级可复算审计：将古籍版本分歧显式落入 Vitest 单元测试，消除流派规则混算却无提示的黑盒缺陷"
-      ],
-      "metrics": [
-        {
-          "label": "开源矩阵",
-          "value": "25 仓库"
-        },
-        {
-          "label": "测试护栏",
-          "value": "Vitest"
-        }
-      ],
-      "stack": [
-        "TypeScript",
-        "Next.js",
-        "Vitest",
-        "PostgreSQL"
-      ],
-      "tags": [
-        "开源矩阵",
-        "规则引擎",
-        "测试工程"
-      ],
-      "links": [
-        {
-          "label": "在线体验",
-          "url": "https://qmdj.singseq.com/paipan"
-        },
-        {
-          "label": "开源主仓",
-          "url": "https://github.com/weihaoyang/qimen-llm-chart"
-        }
-      ],
-      "detail": {
-        "summary": "用现代类型系统与测试工程重构传统数术计算规则，完整开源 25 个高内聚 TypeScript 计算包。",
-        "challenges": [
-          "多古籍版本规则冲突的显式建模与高精度天文历法交节边界校验。"
-        ],
-        "architecture": [
-          "主站 qimen-llm-chart 与底层 22 个独立 *-core 引擎解耦，对外提供可复算盘面案例与审计论文对照。"
-        ],
-        "outcomes": [
-          "25 个仓库全面开源并上线公开工作台 qmdj.singseq.com。"
-        ]
-      }
-    },
-    {
-      "id": "shengtian-banzi",
-      "name": "胜天半子（STBZ）决策推演平台",
-      "category": "engineering",
-      "pillar": "ecosystem",
-      "domain_label": "Next.js · 端到端回归",
-      "featured": false,
-      "role": "平台接入与部署",
-      "period": "2026",
-      "one_liner": "面向复杂决策的现实推演 SaaS：结构化事实/资源/风险断路器闭环，配合上帝之眼多瓦片源自动兜底与无头浏览器 E2E 回归。",
-      "highlights": [
-        "严格边界建模：聚焦事实盘点、约束建模、行动拆解与风险断路器复盘，不把 AI 输出当作现实保证",
-        "多源瓦片兜底与 E2E 门禁：predev 探测瓦片可达性并在浏览器自动切源，无头浏览器回归拦截「单测全绿但页面异常」隐患"
-      ],
-      "metrics": [
-        {
-          "label": "核心模式",
-          "value": "决策状态机"
-        },
-        {
-          "label": "质量门禁",
-          "value": "Headless E2E"
-        }
-      ],
-      "stack": [
-        "TypeScript",
-        "Next.js",
-        "SingSeq SDK",
-        "Headless E2E"
-      ],
-      "tags": [
-        "Next.js",
-        "决策推演",
-        "端到端测试"
-      ],
-      "links": [],
-      "detail": {
-        "summary": "结构化辅助复杂商业与战略推演的独立 SaaS 产品，直连 SingSeq Platform 统一账户与 AI 计量结算。",
-        "challenges": [
-          "地理态势视图外部瓦片服务波动下的自动兜底与端到端渲染可用性保障。"
-        ],
-        "architecture": [
-          "Next.js 全栈架构，与排盘仓库物理隔离，建立独立无头浏览器回归测试流水线。"
-        ],
-        "outcomes": [
-          "完成 Next.js 重构并稳定接入统一身份与计费中台。"
-        ]
-      }
-    },
-    {
-      "id": "frontier-infra-lab",
-      "name": "SDR 硬件工作台、招采 MCP 与垂类工具集",
-      "category": "engineering",
-      "pillar": "ecosystem",
-      "domain_label": "开源工具 · 生信 · 量子基准",
-      "featured": false,
-      "role": "工程与工具集成",
-      "period": "2026",
-      "one_liner": "RF Forge 全功能本地 SDR 工作台、BidRadar 招投标 MCP Server、GATK 生信异步流水线、Codex 工程 OS 与 20-Spin 量子变分基准。",
-      "highlights": [
-        "RF Forge（开源）：纯本地 Electron 软件无线电工作台，覆盖频谱、星座图/EVM、SSB、APRS 与真实硬件 TX/RX 环回闭环",
-        "BidRadar（开源）：SQLite + CLI + MCP Server 统一海内外招采检索、增量监控与 Webhook 推送",
-        "生信与科学计算：GATK 4.5 + OptiType + Celery 个性化溶瘤病毒流水线、20-Spin 量子优势变分基准（误差 < 6e-14 Eh）及 Project Operating System"
-      ],
-      "metrics": [
-        {
-          "label": "开源工具",
-          "value": "4 项"
-        },
-        {
-          "label": "基准精度",
-          "value": "6e-14 Eh"
-        }
-      ],
-      "stack": [
-        "Electron",
-        "Python / MCP",
-        "GNU Radio",
-        "GATK / Celery",
-        "PostgreSQL 16",
-        "SciPy"
-      ],
-      "tags": [
-        "开源工具",
-        "MCP Server",
-        "SDR 硬件闭环",
-        "科学计算"
-      ],
-      "links": [
-        {
-          "label": "RF Forge SDR",
-          "url": "https://github.com/weihaoyang/rf-forge"
-        },
-        {
-          "label": "BidRadar MCP",
-          "url": "https://github.com/weihaoyang/BidRadar"
-        },
-        {
-          "label": "Project OS",
-          "url": "https://github.com/weihaoyang/project-operating-system"
-        },
-        {
-          "label": "QAT 量子基准",
-          "url": "https://github.com/weihaoyang/qat-twisted-j1j2-benchmark"
-        }
-      ],
-      "detail": {
-        "summary": "围绕软件无线电硬件闭环、招投标数据 Agent、生信分析流水线、低 Token 工程工作流与量子多体数值基准沉淀的开源及研究工具集。",
-        "challenges": [
-          "追求真实硬件 TX/RX 闭环验证、异步生信计算容错与低耦合可插拔 MCP 接口标准。"
-        ],
-        "architecture": [
-          "RF Forge（Electron + GNU Radio）、BidRadar（SQLite + MCP）、Project Operating System（Codex 证据驱动工作流）与 QAT 20-Spin 稀疏矩阵变分校验。"
-        ],
-        "outcomes": [
-          "4 个独立工程与科学工具已开源，均附可复现基准与实测文档。"
-        ]
-      }
     }
   ],
   "publications": [
     {
-      "venue": "CVPR 2027 · 在投",
+      "venue": "CVPR 2027 · 一作稿件",
       "title": "Query-Local Training for Multi-Query Visual Binding under UI Interventions",
-      "note": "四条件因果干预协议 · 120 页密封测试",
+      "note": "四条件因果干预协议 · 120 页密封测试 · 2026-11 v4 匿名包已归档",
       "result": "配对准确率 21.67% → 71.67%"
     },
     {
-      "venue": "CVPR 2027 · 在投",
+      "venue": "CVPR 2027 · 一作稿件",
       "title": "Support Is Not Event Creation: Learned Locality for Causal Video Editing",
-      "note": "VACE 编辑支撑局部性预测 · 80 对留出样本",
+      "note": "VACE 编辑支撑局部性预测 · 80 对留出样本 · 2026-11 v4 匿名包已归档",
       "result": "旁观者误差 199.4px → 1.04px"
     },
     {
-      "venue": "CVPR 2027 · 在投",
+      "venue": "CVPR 2027 · 一作稿件",
       "title": "BranchSafe-VSC: State Validity and Branch Isolation for Multimodal Prefix Reuse",
-      "note": "不可变多模态 capsule · 分支 KV 复用隔离",
+      "note": "不可变多模态 capsule · 分支 KV 复用隔离 · 2026-11 v4 匿名包已归档",
       "result": "80/80 精确对齐 · 省 65–71% 开销"
     },
     {
-      "venue": "BDIMed 2026",
+      "venue": "BDIMed 2026 · ACM 已发表",
       "title": "融合皮肤病基础模型、SAM 区域约束与 Patch 分类头的局部证据识别",
-      "note": "七类病灶空间证据 · 647 张医生标注图像",
+      "note": "DOI 10.1145/3816325.3843617 · 七类病灶空间证据 · 647 张标注图像",
       "result": "分类准确率 93.12%"
     },
     {
-      "venue": "BIBM 2026",
+      "venue": "BIBM 2026 · 终稿归档",
       "title": "Evidence-to-Score Agent：可审计的 PDAI 严重程度评分",
-      "note": "PDAI Score Contract · 确定性 RuleGuard 护栏",
+      "note": "PDAI Score Contract · 确定性 RuleGuard 护栏 · 终稿已归档",
       "result": "算术违规 21/31 → 0/31"
     }
   ],
@@ -1074,7 +896,16 @@ window.PORTFOLIO_DATA = {
       ]
     }
   ],
+  "teaching": [
+    {
+      "org": "华中科技大学管理学院",
+      "role": "FDE 实战培训班 & 总裁班（AI 变革领航高级研修班）讲师 / AI 实操师",
+      "period": "2026",
+      "summary": "面向企业高管与工程研发团队讲授 AI-Native 研发范式、FDE 业务抽象方法论与企业级 Agent 落地实操，推动企业建立内生的 AI 系统工程化能力。"
+    }
+  ],
   "honors": [
+    "华中科技大学管理学院 FDE 实战培训班 & 总裁班（AI 变革领航高级研修班）讲师 / AI 实操师",
     "已授权专利：智能巡航水体修复船 ZL 2022 2 2275230.1",
     "专利申请（3 项）：时序视频字幕编排（2025113300107.7）、多智能体协作视频生成（2025113186632）、自身免疫性疱病诊疗系统",
     "团队知识产权储备：围绕业务 Agent 记忆/仲裁/视觉采集与供应链软件体系完成多套专利交底与软著申报材料",
@@ -1085,8 +916,8 @@ window.PORTFOLIO_DATA = {
 };
 window.PORTFOLIO_DIAGRAMS = {
   "assets/diagrams/grad-exam-ra.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 340\" role=\"img\" aria-label=\"研究生自命题试卷审核系统 RA 双通道隔离架构图\">\n  <defs>\n    <marker id=\"r-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0b5d52\"/>\n    </marker>\n  </defs>\n  <rect width=\"880\" height=\"340\" rx=\"8\" fill=\"#f5f3ee\"/>\n  <text x=\"28\" y=\"34\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0b5d52\" letter-spacing=\"1.2\">EXAM AUDIT RA · DUAL-CHANNEL ISOLATED LOCAL WORKBENCH</text>\n  <text x=\"852\" y=\"34\" text-anchor=\"end\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" fill=\"#61666e\">v1.1.6 · Single PyInstaller EXE · 339 Automated Tests</text>\n  <line x1=\"28\" y1=\"46\" x2=\"852\" y2=\"46\" stroke=\"#ddd7cb\" stroke-width=\"1\"/>\n\n  <!-- Left: Document Parsing -->\n  <rect x=\"28\" y=\"72\" width=\"186\" height=\"184\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"28\" y=\"72\" width=\"186\" height=\"28\" rx=\"6\" fill=\"#17191c\"/>\n  <text x=\"121\" y=\"91\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">1. 试卷版面解析</text>\n  <text x=\"44\" y=\"122\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">DOCX / PDF 批量导入</text>\n  <text x=\"44\" y=\"140\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">Poppler 页面渲染切片</text>\n  <line x1=\"44\" y1=\"156\" x2=\"198\" y2=\"156\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"44\" y=\"176\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">跨页续题几何绑定</text>\n  <text x=\"44\" y=\"194\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">题干锚点 · 选择题答案表</text>\n  <rect x=\"44\" y=\"210\" width=\"154\" height=\"32\" rx=\"4\" fill=\"#e6efec\"/>\n  <text x=\"121\" y=\"230\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0b5d52\">100% 内网离线运行</text>\n\n  <line x1=\"214\" y1=\"120\" x2=\"252\" y2=\"120\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#r-arr)\"/>\n  <line x1=\"214\" y1=\"210\" x2=\"252\" y2=\"210\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#r-arr)\"/>\n\n  <!-- Middle: Isolated Dual Channels -->\n  <rect x=\"258\" y=\"72\" width=\"310\" height=\"84\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#0b5d52\" stroke-width=\"1.4\"/>\n  <text x=\"274\" y=\"96\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">通道 A：确定性规则引擎正式审核</text>\n  <text x=\"274\" y=\"116\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#17191c\">分值加总校验 · 题号连续性 · 格式与答题卡一致性核验</text>\n  <text x=\"274\" y=\"136\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">输出精确题号、页码与原文截图证据</text>\n\n  <rect x=\"258\" y=\"172\" width=\"310\" height=\"84\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#b23a1e\" stroke-width=\"1.3\"/>\n  <text x=\"274\" y=\"196\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#b23a1e\">通道 B：独立试做通道（答案严格隔离）</text>\n  <text x=\"274\" y=\"216\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#17191c\">内网多模态大模型逐题独立试做 PDF，严禁参考答案泄漏</text>\n  <text x=\"274\" y=\"236\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">保留模型推理耗时、重试状态与调用诊断轨迹</text>\n\n  <line x1=\"568\" y1=\"114\" x2=\"606\" y2=\"144\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#r-arr)\"/>\n  <line x1=\"568\" y1=\"214\" x2=\"606\" y2=\"184\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#r-arr)\"/>\n\n  <!-- Right: Reports & Packaging -->\n  <rect x=\"612\" y=\"72\" width=\"240\" height=\"184\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"612\" y=\"72\" width=\"240\" height=\"28\" rx=\"6\" fill=\"#e6efec\"/>\n  <text x=\"732\" y=\"91\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">3. 可追溯交付输出</text>\n  <text x=\"628\" y=\"122\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">4 种标准化审计报告</text>\n  <text x=\"628\" y=\"140\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">HTML 交互台 · XLSX · MD · JSON</text>\n  <line x1=\"628\" y1=\"156\" x2=\"836\" y2=\"156\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"628\" y=\"176\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">冻结 EXE 单文件交付</text>\n  <text x=\"628\" y=\"194\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">免环境开箱即用 + ZIP 完整性校验</text>\n  <rect x=\"626\" y=\"210\" width=\"212\" height=\"32\" rx=\"4\" fill=\"#f5f3ee\" stroke=\"#c9c2b3\"/>\n  <text x=\"732\" y=\"230\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#17191c\">339 项单测 + EXE 冒烟门禁</text>\n\n  <!-- Bottom Strip -->\n  <rect x=\"28\" y=\"276\" width=\"824\" height=\"44\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#ddd7cb\"/>\n  <text x=\"48\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0b5d52\">涉密隔离原则</text>\n  <text x=\"156\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#61666e\">命题教师本机工作台，无公网上传 · 每条缺陷提示均可一键定位原文证据与模型诊断日志</text>\n</svg>",
-  "assets/diagrams/guanxiang.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 340\" role=\"img\" aria-label=\"观象发声科学与医疗声学 AI 架构图\">\n  <defs>\n    <marker id=\"g-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0b5d52\"/>\n    </marker>\n  </defs>\n  <rect width=\"880\" height=\"340\" rx=\"8\" fill=\"#f5f3ee\"/>\n  <text x=\"28\" y=\"34\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#b23a1e\" letter-spacing=\"1.2\">GUANXIANG · VOCAL SCIENCE &amp; CLINICAL ACOUSTIC MATRIX</text>\n  <text x=\"852\" y=\"34\" text-anchor=\"end\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" fill=\"#61666e\">40ms Causal Window · 28D VTL · 50Hz/16D Reference · Local Clinic</text>\n  <line x1=\"28\" y1=\"46\" x2=\"852\" y2=\"46\" stroke=\"#ddd7cb\" stroke-width=\"1\"/>\n\n  <!-- Input Column -->\n  <rect x=\"28\" y=\"68\" width=\"166\" height=\"190\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"28\" y=\"68\" width=\"166\" height=\"28\" rx=\"6\" fill=\"#17191c\"/>\n  <text x=\"111\" y=\"87\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">多模态发声输入</text>\n  <text x=\"44\" y=\"122\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">实时声学流 / 临床录音</text>\n  <text x=\"44\" y=\"140\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">麦克风 · 采集质量门控</text>\n  <line x1=\"44\" y1=\"160\" x2=\"178\" y2=\"160\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"44\" y=\"182\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">文本 / 歌词 / 乐谱</text>\n  <text x=\"44\" y=\"200\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">MIDI · MusicXML · G2P</text>\n  <rect x=\"42\" y=\"216\" width=\"138\" height=\"28\" rx=\"4\" fill=\"#f6e9e4\"/>\n  <text x=\"111\" y=\"234\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b23a1e\">Fail-Closed 门控校验</text>\n\n  <!-- Two parallel pipes -->\n  <line x1=\"194\" y1=\"120\" x2=\"232\" y2=\"120\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#g-arr)\"/>\n  <line x1=\"194\" y1=\"210\" x2=\"232\" y2=\"210\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#g-arr)\"/>\n\n  <!-- Top Pipe: StreamingInverse PINNs -->\n  <rect x=\"238\" y=\"68\" width=\"320\" height=\"88\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#0b5d52\" stroke-width=\"1.3\"/>\n  <text x=\"254\" y=\"92\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">实时发音逆推理 · StreamingInverse (PINNs + GRU)</text>\n  <text x=\"254\" y=\"114\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#17191c\">40 ms 因果窗 / 10 ms 步进 · observation-v2 抗噪隔离隐状态</text>\n  <text x=\"254\" y=\"134\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">输出固定 VTL 28 维参数（19 声道 + 9 声源）与误差区间</text>\n\n  <!-- Bottom Pipe: Sequence SaaS -->\n  <rect x=\"238\" y=\"170\" width=\"320\" height=\"88\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <text x=\"254\" y=\"194\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#b23a1e\">观象 Sequence SaaS · 上气道参考轨迹合成</text>\n  <text x=\"254\" y=\"216\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#17191c\">G2P/乐谱对齐 → IPA/F0 → VTL GesturalScore (5 ms)</text>\n  <text x=\"254\" y=\"236\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">输出 50 Hz / 16D 标准上气道 reference（非硬件执行命令）</text>\n\n  <line x1=\"558\" y1=\"112\" x2=\"596\" y2=\"112\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#g-arr)\"/>\n  <line x1=\"558\" y1=\"214\" x2=\"596\" y2=\"214\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#g-arr)\"/>\n\n  <!-- Right Column: Workstations & Clinical -->\n  <rect x=\"602\" y=\"68\" width=\"250\" height=\"190\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"602\" y=\"68\" width=\"250\" height=\"28\" rx=\"6\" fill=\"#e6efec\"/>\n  <text x=\"727\" y=\"87\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">产品工作站 &amp; 院内闭环</text>\n  <text x=\"618\" y=\"116\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">观象 6 大固定工作区</text>\n  <text x=\"618\" y=\"134\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">Lab / Coach / Clinic / Sequence / Analysis / System</text>\n  <line x1=\"618\" y1=\"148\" x2=\"836\" y2=\"148\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"618\" y=\"168\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">声诊助手 · 院内筛查工作站</text>\n  <text x=\"618\" y=\"186\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">Electron + 本机 127.0.0.1:8099 · 数据不出院</text>\n  <rect x=\"616\" y=\"202\" width=\"222\" height=\"40\" rx=\"4\" fill=\"#f5f3ee\" stroke=\"#c9c2b3\"/>\n  <text x=\"727\" y=\"219\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0b5d52\">严格科学诚实边界</text>\n  <text x=\"727\" y=\"234\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">区分固定 VTL 空间与患者解剖测量</text>\n\n  <!-- Bottom Research Strip -->\n  <rect x=\"28\" y=\"276\" width=\"824\" height=\"44\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#ddd7cb\"/>\n  <text x=\"48\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0b5d52\">底层仿真与开源审计</text>\n  <text x=\"200\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#61666e\">声带病理流固耦合仿真 FEM v2（CUDA/C++ 研究原型） · voice-threshold-transport-audit（三语料 LOCO 排序 vs 阈值迁移开源审计）</text>\n</svg>",
-  "assets/diagrams/hbdc.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 340\" role=\"img\" aria-label=\"HBDC 舞会助手 TypeScript 单仓架构图\">\n  <defs>\n    <marker id=\"h-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0b5d52\"/>\n    </marker>\n  </defs>\n  <rect width=\"880\" height=\"340\" rx=\"8\" fill=\"#f5f3ee\"/>\n  <text x=\"28\" y=\"34\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0b5d52\" letter-spacing=\"1.2\">HBDC · TYPESCRIPT MONOREPO &amp; UNIFIED CONTRACT</text>\n  <text x=\"852\" y=\"34\" text-anchor=\"end\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" fill=\"#61666e\">32k LOC · 58 Migrations · 36 Test Files · 168/286 Commits</text>\n  <line x1=\"28\" y1=\"46\" x2=\"852\" y2=\"46\" stroke=\"#ddd7cb\" stroke-width=\"1\"/>\n\n  <!-- Left: Shared Contracts -->\n  <rect x=\"28\" y=\"72\" width=\"194\" height=\"184\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#0b5d52\" stroke-width=\"1.4\"/>\n  <rect x=\"28\" y=\"72\" width=\"194\" height=\"28\" rx=\"6\" fill=\"#0b5d52\"/>\n  <text x=\"125\" y=\"91\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">packages/contracts</text>\n  <text x=\"44\" y=\"122\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">全端共享单一契约</text>\n  <text x=\"44\" y=\"142\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">DTO · 权限枚举 · 状态码</text>\n  <text x=\"44\" y=\"160\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">业务规则绝不落前端</text>\n  <rect x=\"44\" y=\"182\" width=\"162\" height=\"54\" rx=\"4\" fill=\"#e6efec\"/>\n  <text x=\"125\" y=\"203\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0b5d52\">78 篇架构 / ADR 文档</text>\n  <text x=\"125\" y=\"220\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">架构约束自动校验脚本</text>\n\n  <line x1=\"222\" y1=\"164\" x2=\"262\" y2=\"164\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#h-arr)\"/>\n\n  <!-- Middle: Modular Backend -->\n  <rect x=\"268\" y=\"72\" width=\"290\" height=\"184\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"268\" y=\"72\" width=\"290\" height=\"28\" rx=\"6\" fill=\"#17191c\"/>\n  <text x=\"413\" y=\"91\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">Node.js / SQLite 核心后端状态机</text>\n  <text x=\"284\" y=\"122\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">事务化舞会运营核心</text>\n  <text x=\"284\" y=\"140\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">名额锁 · 候补自动递补 · 换班 · 现场签到 · 隐私脱敏</text>\n  <line x1=\"284\" y1=\"154\" x2=\"542\" y2=\"154\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"284\" y=\"174\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">攻略内容协作 CMS</text>\n  <text x=\"284\" y=\"192\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">编辑锁 · 版本并排 Diff · 定时发布 · 全文检索 · CLI v2</text>\n  <rect x=\"284\" y=\"206\" width=\"258\" height=\"34\" rx=\"4\" fill=\"#f5f3ee\" stroke=\"#c9c2b3\"/>\n  <text x=\"413\" y=\"227\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0b5d52\">58 个可回滚迁移 · 36 测试文件 · Docker 部署校验</text>\n\n  <line x1=\"558\" y1=\"116\" x2=\"598\" y2=\"116\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#h-arr)\"/>\n  <line x1=\"558\" y1=\"164\" x2=\"598\" y2=\"164\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#h-arr)\"/>\n  <line x1=\"558\" y1=\"212\" x2=\"598\" y2=\"212\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#h-arr)\"/>\n\n  <!-- Right: Clients & External Integration -->\n  <rect x=\"604\" y=\"72\" width=\"248\" height=\"54\" rx=\"5\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <text x=\"620\" y=\"96\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">React 协会管理后台</text>\n  <text x=\"620\" y=\"114\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">黑名单作用域修复 · 攻略审核 · 会话校验</text>\n\n  <rect x=\"604\" y=\"137\" width=\"248\" height=\"54\" rx=\"5\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <text x=\"620\" y=\"161\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">原生微信小程序（hbdcdance.cn）</text>\n  <text x=\"620\" y=\"179\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">扫码签到 · 候补推送 · 隐私合规授权入口</text>\n\n  <rect x=\"604\" y=\"202\" width=\"248\" height=\"54\" rx=\"5\" fill=\"#f6e9e4\" stroke=\"#b23a1e\" stroke-opacity=\"0.35\"/>\n  <text x=\"620\" y=\"226\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#b23a1e\">SongList 排曲系统 OpenAPI 联调</text>\n  <text x=\"620\" y=\"244\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">扫码统一身份 · 舞会快照 · 换班 Webhook</text>\n\n  <!-- Bottom Strip -->\n  <rect x=\"28\" y=\"276\" width=\"824\" height=\"44\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#ddd7cb\"/>\n  <text x=\"48\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0b5d52\">生产可观测</text>\n  <text x=\"136\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#61666e\">真实协会舞会活动上线运行 · 香港与国内验证环境脚本 · 端到端状态检查（production-verification）</text>\n</svg>",
+  "assets/diagrams/guanxiang.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 340\" role=\"img\" aria-label=\"观象发声科学与医疗声学 AI 架构图\">\n  <defs>\n    <marker id=\"g-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0b5d52\"/>\n    </marker>\n  </defs>\n  <rect width=\"880\" height=\"340\" rx=\"8\" fill=\"#f5f3ee\"/>\n  <text x=\"28\" y=\"34\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#b23a1e\" letter-spacing=\"1.2\">GUANXIANG · VOCAL SCIENCE &amp; CLINICAL ACOUSTIC MATRIX</text>\n  <text x=\"852\" y=\"34\" text-anchor=\"end\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" fill=\"#61666e\">40ms Causal Window · 28D VTL · 50Hz/16D Reference · Local Clinic</text>\n  <line x1=\"28\" y1=\"46\" x2=\"852\" y2=\"46\" stroke=\"#ddd7cb\" stroke-width=\"1\"/>\n\n  <rect x=\"28\" y=\"68\" width=\"166\" height=\"190\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"28\" y=\"68\" width=\"166\" height=\"28\" rx=\"6\" fill=\"#17191c\"/>\n  <text x=\"111\" y=\"87\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">多模态发声输入</text>\n  <text x=\"44\" y=\"122\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">实时声学流 / 临床录音</text>\n  <text x=\"44\" y=\"140\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">麦克风 · 采集质量门控</text>\n  <line x1=\"44\" y1=\"160\" x2=\"178\" y2=\"160\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"44\" y=\"182\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">文本 / 歌词 / 乐谱</text>\n  <text x=\"44\" y=\"200\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">MIDI · MusicXML · G2P</text>\n  <rect x=\"42\" y=\"216\" width=\"138\" height=\"28\" rx=\"4\" fill=\"#f6e9e4\"/>\n  <text x=\"111\" y=\"234\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b23a1e\">Fail-Closed 门控校验</text>\n\n  <line x1=\"194\" y1=\"120\" x2=\"232\" y2=\"120\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#g-arr)\"/>\n  <line x1=\"194\" y1=\"210\" x2=\"232\" y2=\"210\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#g-arr)\"/>\n\n  <rect x=\"238\" y=\"68\" width=\"320\" height=\"88\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#0b5d52\" stroke-width=\"1.3\"/>\n  <text x=\"254\" y=\"92\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">实时发音逆推理 · StreamingInverse (PINNs + GRU)</text>\n  <text x=\"254\" y=\"114\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#17191c\">40 ms 因果窗 / 10 ms 步进 · observation-v2 抗噪隔离隐状态</text>\n  <text x=\"254\" y=\"134\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">输出固定 VTL 28 维参数（19 声道 + 9 声源）与误差区间</text>\n\n  <rect x=\"238\" y=\"170\" width=\"320\" height=\"88\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <text x=\"254\" y=\"194\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#b23a1e\">观象 Sequence SaaS · 上气道参考轨迹合成</text>\n  <text x=\"254\" y=\"216\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#17191c\">G2P/乐谱对齐 → IPA/F0 → VTL GesturalScore (5 ms)</text>\n  <text x=\"254\" y=\"236\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">输出 50 Hz / 16D 标准上气道 reference（非硬件执行命令）</text>\n\n  <line x1=\"558\" y1=\"112\" x2=\"596\" y2=\"112\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#g-arr)\"/>\n  <line x1=\"558\" y1=\"214\" x2=\"596\" y2=\"214\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#g-arr)\"/>\n\n  <rect x=\"602\" y=\"68\" width=\"250\" height=\"190\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"602\" y=\"68\" width=\"250\" height=\"28\" rx=\"6\" fill=\"#e6efec\"/>\n  <text x=\"727\" y=\"87\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">产品工作站 &amp; 院内闭环</text>\n  <text x=\"618\" y=\"116\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">观象 6 大固定工作区</text>\n  <text x=\"618\" y=\"134\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">Lab / Coach / Clinic / Sequence / Analysis / System</text>\n  <line x1=\"618\" y1=\"148\" x2=\"836\" y2=\"148\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"618\" y=\"168\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">声诊助手 · 院内筛查工作站</text>\n  <text x=\"618\" y=\"186\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">Electron + 本机 127.0.0.1:8099 · 数据不出院</text>\n  <rect x=\"616\" y=\"202\" width=\"222\" height=\"40\" rx=\"4\" fill=\"#f5f3ee\" stroke=\"#c9c2b3\"/>\n  <text x=\"727\" y=\"219\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0b5d52\">严格科学诚实边界</text>\n  <text x=\"727\" y=\"234\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">区分固定 VTL 空间与患者解剖测量</text>\n\n  <rect x=\"28\" y=\"276\" width=\"824\" height=\"44\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#ddd7cb\"/>\n  <text x=\"48\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0b5d52\">物理先验与开源审计</text>\n  <text x=\"200\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#61666e\">物理先验约束防幻觉 · 院内纯本地部署 · voice-threshold-transport-audit（三语料 LOCO 开源审计）</text>\n</svg>",
+  "assets/diagrams/hbdc.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 340\" role=\"img\" aria-label=\"HBDC 舞会助手 TypeScript 单仓架构图\">\n  <defs>\n    <marker id=\"h-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0b5d52\"/>\n    </marker>\n  </defs>\n  <rect width=\"880\" height=\"340\" rx=\"8\" fill=\"#f5f3ee\"/>\n  <text x=\"28\" y=\"34\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0b5d52\" letter-spacing=\"1.2\">HBDC · TYPESCRIPT MONOREPO &amp; UNIFIED CONTRACT</text>\n  <text x=\"852\" y=\"34\" text-anchor=\"end\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" fill=\"#61666e\">32k LOC · 58 Migrations · 36 Test Files · 168/286 Commits</text>\n  <line x1=\"28\" y1=\"46\" x2=\"852\" y2=\"46\" stroke=\"#ddd7cb\" stroke-width=\"1\"/>\n\n  <!-- Left: Shared Contracts -->\n  <rect x=\"28\" y=\"72\" width=\"194\" height=\"184\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#0b5d52\" stroke-width=\"1.4\"/>\n  <rect x=\"28\" y=\"72\" width=\"194\" height=\"28\" rx=\"6\" fill=\"#0b5d52\"/>\n  <text x=\"125\" y=\"91\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">packages/contracts</text>\n  <text x=\"44\" y=\"122\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">全端共享单一契约</text>\n  <text x=\"44\" y=\"142\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">DTO · 权限枚举 · 状态码</text>\n  <text x=\"44\" y=\"160\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">业务规则绝不落前端</text>\n  <rect x=\"44\" y=\"182\" width=\"162\" height=\"54\" rx=\"4\" fill=\"#e6efec\"/>\n  <text x=\"125\" y=\"203\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0b5d52\">78 篇架构 / ADR 文档</text>\n  <text x=\"125\" y=\"220\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">架构约束自动校验脚本</text>\n\n  <line x1=\"222\" y1=\"164\" x2=\"262\" y2=\"164\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#h-arr)\"/>\n\n  <!-- Middle: Modular Backend -->\n  <rect x=\"268\" y=\"72\" width=\"290\" height=\"184\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"268\" y=\"72\" width=\"290\" height=\"28\" rx=\"6\" fill=\"#17191c\"/>\n  <text x=\"413\" y=\"91\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">Node.js / SQLite 核心后端状态机</text>\n  <text x=\"284\" y=\"122\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">事务化舞会运营核心</text>\n  <text x=\"284\" y=\"140\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">名额锁 · 候补自动递补 · 换班 · 现场签到 · 隐私脱敏</text>\n  <line x1=\"284\" y1=\"154\" x2=\"542\" y2=\"154\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"284\" y=\"174\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">攻略内容协作 CMS</text>\n  <text x=\"284\" y=\"192\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">编辑锁 · 版本并排 Diff · 定时发布 · 全文检索 · CLI v2</text>\n  <rect x=\"284\" y=\"206\" width=\"258\" height=\"34\" rx=\"4\" fill=\"#f5f3ee\" stroke=\"#c9c2b3\"/>\n  <text x=\"413\" y=\"227\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"600\" fill=\"#0b5d52\">58 个可回滚迁移 · 36 测试文件 · Docker 部署校验</text>\n\n  <line x1=\"558\" y1=\"116\" x2=\"598\" y2=\"116\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#h-arr)\"/>\n  <line x1=\"558\" y1=\"164\" x2=\"598\" y2=\"164\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#h-arr)\"/>\n  <line x1=\"558\" y1=\"212\" x2=\"598\" y2=\"212\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#h-arr)\"/>\n\n  <!-- Right: Clients & External Integration -->\n  <rect x=\"604\" y=\"72\" width=\"248\" height=\"54\" rx=\"5\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <text x=\"620\" y=\"96\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">React 协会管理后台</text>\n  <text x=\"620\" y=\"114\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">黑名单作用域修复 · 攻略审核 · 会话校验</text>\n\n  <rect x=\"604\" y=\"137\" width=\"248\" height=\"54\" rx=\"5\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <text x=\"620\" y=\"161\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">原生微信小程序（hbdcdance.cn）</text>\n  <text x=\"620\" y=\"179\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">扫码签到 · 候补推送 · 隐私合规授权入口</text>\n\n  <rect x=\"604\" y=\"202\" width=\"248\" height=\"54\" rx=\"5\" fill=\"#f6e9e4\" stroke=\"#b23a1e\" stroke-opacity=\"0.35\"/>\n  <text x=\"620\" y=\"226\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#b23a1e\">外部排曲系统 OpenAPI 联调</text>\n  <text x=\"620\" y=\"244\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">扫码统一身份 · 舞会快照 · 换班 Webhook</text>\n\n  <!-- Bottom Strip -->\n  <rect x=\"28\" y=\"276\" width=\"824\" height=\"44\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#ddd7cb\"/>\n  <text x=\"48\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0b5d52\">生产可观测</text>\n  <text x=\"136\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#61666e\">真实协会舞会活动上线运行 · 香港与国内验证环境脚本 · 端到端状态检查（production-verification）</text>\n</svg>",
   "assets/diagrams/ominiflow.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 340\" role=\"img\" aria-label=\"幻流 OminiFlow 受控单 Agent 交易架构图\">\n  <defs>\n    <marker id=\"arr-teal\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0b5d52\"/>\n    </marker>\n    <marker id=\"arr-red\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#b23a1e\"/>\n    </marker>\n  </defs>\n  <rect width=\"880\" height=\"340\" rx=\"8\" fill=\"#f5f3ee\"/>\n  <text x=\"28\" y=\"34\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0b5d52\" letter-spacing=\"1.2\">OMINIFLOW · SINGLE-SOURCE &amp; GUARDED AGENT ARCHITECTURE</text>\n  <text x=\"852\" y=\"34\" text-anchor=\"end\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" fill=\"#61666e\">FDE + AI-Native · 878 Tests · 27.23s Zero-Downtime</text>\n  <line x1=\"28\" y1=\"46\" x2=\"852\" y2=\"46\" stroke=\"#ddd7cb\" stroke-width=\"1\"/>\n\n  <!-- Column 1: Multimodal Intake -->\n  <rect x=\"28\" y=\"68\" width=\"176\" height=\"190\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"28\" y=\"68\" width=\"176\" height=\"28\" rx=\"6\" fill=\"#e6efec\"/>\n  <text x=\"116\" y=\"87\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">1. 多端与视觉输入</text>\n  <text x=\"44\" y=\"116\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">Capacitor 8 双端 + PWA</text>\n  <text x=\"44\" y=\"134\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">IndexedDB 离线 · 证据先入库</text>\n  <line x1=\"44\" y1=\"148\" x2=\"188\" y2=\"148\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"44\" y=\"168\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">DeepSeek Vision 直连</text>\n  <text x=\"44\" y=\"186\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">EXIF 纠偏 + 1600px 缩图</text>\n  <rect x=\"42\" y=\"202\" width=\"148\" height=\"40\" rx=\"4\" fill=\"#f6e9e4\" stroke=\"#b23a1e\" stroke-opacity=\"0.35\"/>\n  <text x=\"116\" y=\"219\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#b23a1e\">untrusted=\"true\" 隔离</text>\n  <text x=\"116\" y=\"234\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">别名库 + 0.92 阈值消歧</text>\n\n  <line x1=\"204\" y1=\"163\" x2=\"236\" y2=\"163\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#arr-teal)\"/>\n\n  <!-- Column 2: Single Flow Agent -->\n  <rect x=\"242\" y=\"68\" width=\"170\" height=\"190\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"242\" y=\"68\" width=\"170\" height=\"28\" rx=\"6\" fill=\"#e6efec\"/>\n  <text x=\"327\" y=\"87\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">2. 单一 Flow Agent</text>\n  <text x=\"258\" y=\"116\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">RBAC 动态能力投影</text>\n  <text x=\"258\" y=\"134\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">83 项登记能力 · 56 @tool</text>\n  <line x1=\"258\" y1=\"148\" x2=\"396\" y2=\"148\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"258\" y=\"168\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">只读语义路由与解释</text>\n  <text x=\"258\" y=\"186\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">禁止任意 SQL / 通用 CRUD</text>\n  <rect x=\"256\" y=\"202\" width=\"142\" height=\"40\" rx=\"4\" fill=\"#f5f3ee\" stroke=\"#c9c2b3\"/>\n  <text x=\"327\" y=\"219\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#17191c\">隔离 LLM 与账务写入</text>\n  <text x=\"327\" y=\"234\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">25 核心诊断工具收口</text>\n\n  <line x1=\"412\" y1=\"163\" x2=\"444\" y2=\"163\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#arr-teal)\"/>\n\n  <!-- Column 3: Guarded Gateway & Deterministic Kernel -->\n  <rect x=\"450\" y=\"68\" width=\"194\" height=\"190\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#0b5d52\" stroke-width=\"1.4\"/>\n  <rect x=\"450\" y=\"68\" width=\"194\" height=\"28\" rx=\"6\" fill=\"#0b5d52\"/>\n  <text x=\"547\" y=\"87\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">3. 受控网关与确定性内核</text>\n  <text x=\"464\" y=\"116\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">四阶段写操作状态机</text>\n  <text x=\"464\" y=\"134\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">鉴权 → validate → 指纹 → 回执</text>\n  <text x=\"464\" y=\"150\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#0b5d52\">SHA-256 + 乐观锁 + savepoint</text>\n  <line x1=\"464\" y1=\"164\" x2=\"630\" y2=\"164\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"464\" y=\"184\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">Python Decimal 算账内核</text>\n  <text x=\"464\" y=\"202\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">缺失成本显式阻断 · 禁补零</text>\n  <rect x=\"464\" y=\"214\" width=\"166\" height=\"28\" rx=\"4\" fill=\"#e6efec\"/>\n  <text x=\"547\" y=\"232\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0b5d52\">多单位与三层利润零误差</text>\n\n  <line x1=\"644\" y1=\"163\" x2=\"676\" y2=\"163\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#arr-teal)\"/>\n\n  <!-- Column 4: ERPNext Single Source of Truth -->\n  <rect x=\"682\" y=\"68\" width=\"170\" height=\"190\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"682\" y=\"68\" width=\"170\" height=\"28\" rx=\"6\" fill=\"#17191c\"/>\n  <text x=\"767\" y=\"87\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">4. ERPNext v16 事实源</text>\n  <text x=\"698\" y=\"116\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">原生草稿 / 审批 / 总账</text>\n  <text x=\"698\" y=\"134\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">MariaDB + Redis 幂等重放</text>\n  <line x1=\"698\" y1=\"148\" x2=\"836\" y2=\"148\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n  <text x=\"698\" y=\"168\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"600\" fill=\"#17191c\">Batchwell + Workflow</text>\n  <text x=\"698\" y=\"186\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">FEFO 批次追溯 + 10 模块对齐</text>\n  <rect x=\"696\" y=\"202\" width=\"142\" height=\"40\" rx=\"4\" fill=\"#f5f3ee\" stroke=\"#c9c2b3\"/>\n  <text x=\"767\" y=\"219\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#17191c\">单一事实源架构收敛</text>\n  <text x=\"767\" y=\"234\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">百万级锁单零差错入账</text>\n\n  <!-- Bottom Infra Strip -->\n  <rect x=\"28\" y=\"276\" width=\"824\" height=\"44\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#ddd7cb\"/>\n  <text x=\"48\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#b23a1e\">不可变交付底座</text>\n  <text x=\"166\" y=\"302\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" fill=\"#61666e\">BuildKit 单层挂载（上下文 352MB → 3.17MB） · 暖缓存构建 13.8s · @sha256 RollingUpdate 27.23s · cgroup v2 memory.min=12G</text>\n</svg>",
   "assets/diagrams/quantstudio.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 340\" role=\"img\" aria-label=\"天枢量化 QuantStudio v3.0 三层解耦架构图\">\n  <defs>\n    <marker id=\"q-arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0b5d52\"/>\n    </marker>\n  </defs>\n  <rect width=\"880\" height=\"340\" rx=\"8\" fill=\"#f5f3ee\"/>\n  <text x=\"28\" y=\"34\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0b5d52\" letter-spacing=\"1.2\">QUANTSTUDIO v3.0 · LOCAL-FIRST THREE-TIER ARCHITECTURE</text>\n  <text x=\"852\" y=\"34\" text-anchor=\"end\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" fill=\"#61666e\">6,400 Zero-Lookahead Factors · 49+ MCP Tools · Ed25519 Verify</text>\n  <line x1=\"28\" y1=\"46\" x2=\"852\" y2=\"46\" stroke=\"#ddd7cb\" stroke-width=\"1\"/>\n\n  <!-- Left Zone: Local Workspace (100% Sovereignty) -->\n  <rect x=\"28\" y=\"64\" width=\"356\" height=\"256\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#0b5d52\" stroke-width=\"1.5\"/>\n  <rect x=\"28\" y=\"64\" width=\"356\" height=\"30\" rx=\"6\" fill=\"#0b5d52\"/>\n  <text x=\"206\" y=\"84\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">本机研究主权区（源码 / 因子 / 券商凭据不出本机）</text>\n\n  <rect x=\"44\" y=\"108\" width=\"154\" height=\"72\" rx=\"5\" fill=\"#f5f3ee\" stroke=\"#ddd7cb\"/>\n  <text x=\"56\" y=\"128\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">Electron 44 桌面</text>\n  <text x=\"56\" y=\"146\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">React 19 · 15 面板</text>\n  <text x=\"56\" y=\"162\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#0b5d52\">Ctrl+K · AI Copilot</text>\n\n  <rect x=\"214\" y=\"108\" width=\"154\" height=\"72\" rx=\"5\" fill=\"#f5f3ee\" stroke=\"#ddd7cb\"/>\n  <text x=\"226\" y=\"128\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">Python + Rust 引擎</text>\n  <text x=\"226\" y=\"146\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">DuckDB + Polars + HiGHS</text>\n  <text x=\"226\" y=\"162\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#0b5d52\">Qlib + Nautilus 双回放</text>\n\n  <rect x=\"44\" y=\"194\" width=\"324\" height=\"54\" rx=\"5\" fill=\"#e6efec\"/>\n  <text x=\"56\" y=\"215\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0b5d52\">Alpha Research · 6,400 零前视因子 &amp; Barra CNE6</text>\n  <text x=\"56\" y=\"233\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#17191c\">3 截断 max_diff==0.0 · DSR 0.9802 / PBO 0.0000 · N_SR 1.4050</text>\n\n  <rect x=\"44\" y=\"260\" width=\"324\" height=\"46\" rx=\"5\" fill=\"#f6e9e4\" stroke=\"#b23a1e\" stroke-opacity=\"0.35\"/>\n  <text x=\"56\" y=\"280\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#b23a1e\">风控 &amp; iQuant 直连：8 门预检 · BLAKE3 审计链</text>\n  <text x=\"56\" y=\"296\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">up_queue_xtquant 共享内存逆向 · 查询热路径 0.07 ms (p50)</text>\n\n  <!-- Center Zone: Distribution & Agent Bridge -->\n  <line x1=\"384\" y1=\"150\" x2=\"424\" y2=\"150\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#q-arr)\"/>\n  <line x1=\"424\" y1=\"230\" x2=\"384\" y2=\"230\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#q-arr)\"/>\n\n  <rect x=\"430\" y=\"64\" width=\"186\" height=\"256\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"430\" y=\"64\" width=\"186\" height=\"30\" rx=\"6\" fill=\"#e6efec\"/>\n  <text x=\"523\" y=\"84\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0b5d52\">P2P 分发与 MCP 桥</text>\n\n  <text x=\"444\" y=\"118\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">Rust Iroh QUIC + AEAD</text>\n  <text x=\"444\" y=\"136\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">加密分片 + 短效 DEK</text>\n  <text x=\"444\" y=\"152\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">ts_available ≤ ts_event</text>\n  <line x1=\"444\" y1=\"168\" x2=\"602\" y2=\"168\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n\n  <text x=\"444\" y=\"188\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">49+ Stdio/HTTP MCP</text>\n  <text x=\"444\" y=\"206\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">盘后 DAG · 赛马 · 远端 GPU</text>\n  <line x1=\"444\" y1=\"222\" x2=\"602\" y2=\"222\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n\n  <text x=\"444\" y=\"244\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">.qspkg 安全封包</text>\n  <text x=\"444\" y=\"262\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">AST 安全扫描 + 路径剥离</text>\n  <text x=\"444\" y=\"278\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#0b5d52\">Ed25519 签名回执 (22+)</text>\n\n  <!-- Right Zone: Cloud Portal & Verification -->\n  <line x1=\"616\" y1=\"192\" x2=\"646\" y2=\"192\" stroke=\"#0b5d52\" stroke-width=\"1.6\" marker-end=\"url(#q-arr)\"/>\n\n  <rect x=\"652\" y=\"64\" width=\"200\" height=\"256\" rx=\"6\" fill=\"#fffdfa\" stroke=\"#c9c2b3\"/>\n  <rect x=\"652\" y=\"64\" width=\"200\" height=\"30\" rx=\"6\" fill=\"#17191c\"/>\n  <text x=\"752\" y=\"84\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#fffdfa\">云端协作与零上传验真</text>\n\n  <text x=\"668\" y=\"120\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">quant.singseq.com</text>\n  <text x=\"668\" y=\"138\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">标准化数据湖与脱敏特征流</text>\n  <line x1=\"668\" y1=\"154\" x2=\"836\" y2=\"154\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n\n  <text x=\"668\" y=\"176\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#17191c\">独立四门过拟合复核</text>\n  <text x=\"668\" y=\"194\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10.5\" fill=\"#61666e\">30 日前瞻信号市场与天梯</text>\n  <line x1=\"668\" y1=\"210\" x2=\"836\" y2=\"210\" stroke=\"#ddd7cb\" stroke-dasharray=\"3 3\"/>\n\n  <rect x=\"666\" y=\"226\" width=\"172\" height=\"76\" rx=\"5\" fill=\"#e6efec\"/>\n  <text x=\"752\" y=\"248\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0b5d52\">/verify 本地零上传验签</text>\n  <text x=\"752\" y=\"266\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#17191c\">浏览器端直接校验 Ed25519</text>\n  <text x=\"752\" y=\"282\" text-anchor=\"middle\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"10\" fill=\"#61666e\">含开源研究套件 v0.4.0</text>\n</svg>"
 };
